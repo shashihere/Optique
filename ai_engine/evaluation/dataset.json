@@ -1,0 +1,17 @@
+[
+  {"query": "round glasses under ₹2000", "expected_shape": "round", "expected_max_price": 2000},
+  {"query": "lightweight rectangular glasses for office use", "expected_shape": "rectangular", "expected_tags": ["office"]},
+  {"query": "black acetate frames", "expected_color": "black", "expected_material": "acetate"},
+  {"query": "gold aviator sunglasses", "expected_shape": "aviator", "expected_category": "sunglasses"},
+  {"query": "titanium frames for daily use", "expected_material": "titanium"},
+  {"query": "tortoise square sunglasses under 2500", "expected_shape": "square", "expected_color": "tortoise", "expected_max_price": 2500},
+  {"query": "blue light computer glasses under 3000", "expected_category": "computer_glasses", "expected_max_price": 3000},
+  {"query": "rose cat-eye eyeglasses", "expected_shape": "cat-eye", "expected_color": "rose"},
+  {"query": "navy wayfarer frames", "expected_shape": "wayfarer", "expected_color": "navy"},
+  {"query": "brown clubmaster frames for office", "expected_shape": "clubmaster", "expected_color": "brown"},
+  {"query": "silver geometric glasses", "expected_shape": "geometric", "expected_color": "silver"},
+  {"query": "lightweight tr90 computer glasses", "expected_material": "tr90", "expected_category": "computer_glasses"},
+  {"query": "reading glasses under 2500", "expected_category": "reading_glasses", "expected_max_price": 2500},
+  {"query": "polarized sunglasses for driving", "expected_category": "sunglasses"},
+  {"query": "classic black round eyeglasses", "expected_shape": "round", "expected_color": "black", "expected_category": "eyeglasses"}
+]
