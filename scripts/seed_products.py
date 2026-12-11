@@ -58,7 +58,7 @@ async def main(
 
             items = generate_curated_lenskart_catalog()
 
-        if save_json and items:
+        if save_json and items and not from_file:
             save_json.parent.mkdir(parents=True, exist_ok=True)
             save_json.write_text(json.dumps(items, indent=2), encoding="utf-8")
             print(f"Saved {len(items)} catalog items to {save_json}")
@@ -95,9 +95,10 @@ if __name__ == "__main__":
     parser.add_argument("--offline", action="store_true", help="Skip live api.sh HTTP calls and use curated catalog.")
     parser.add_argument("--no-enrich", action="store_true", help="Skip per-product /lenskart/v1/product enrichment.")
     parser.add_argument("--replace-curated", action="store_true", help="Delete curated:lenskart_schema dummy items and reset Qdrant.")
-    parser.add_argument("--save-json", type=Path, default=Path(".data/lenskart_catalog.json"))
+    parser.add_argument("--save-json", type=str, default=".data/lenskart_catalog.json")
     parser.add_argument("--from-file", type=Path, default=None, help="Restore normalized products from a saved JSON snapshot.")
     args = parser.parse_args()
+    save_json_path = Path(args.save_json) if args.save_json.strip() else None
     asyncio.run(
         main(
             queries=args.queries,
@@ -106,7 +107,7 @@ if __name__ == "__main__":
             use_live=not args.offline,
             enrich_details=not args.no_enrich,
             replace_curated=args.replace_curated,
-            save_json=args.save_json,
+            save_json=save_json_path,
             from_file=args.from_file,
         )
     )

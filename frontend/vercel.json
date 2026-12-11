@@ -1,10 +1,6 @@
 {
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": "https://<YOUR_HF_USER>-optique-api.hf.space/api/$1"
-    },
-    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

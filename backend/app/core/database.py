@@ -8,6 +8,7 @@ from motor.motor_asyncio import AsyncIOMotorClient, AsyncIOMotorDatabase
 from qdrant_client import QdrantClient
 from qdrant_client.models import Distance, SparseVectorParams, VectorParams
 
+from ai_engine.ingestion.indexing import ensure_payload_indexes
 from backend.app.core.config import Settings
 
 logger = logging.getLogger(__name__)
@@ -102,6 +103,11 @@ class DatabaseManager:
                 collection_name=self.settings.qdrant_image_collection,
                 vectors_config=VectorParams(size=image_dim, distance=Distance.COSINE),
             )
+        ensure_payload_indexes(
+            self.qdrant,
+            self.settings.qdrant_text_collection,
+            self.settings.qdrant_image_collection,
+        )
 
     async def close(self) -> None:
         """Close database connections."""

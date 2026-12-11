@@ -11,6 +11,7 @@ from typing import Any
 from qdrant_client import QdrantClient
 from qdrant_client.models import (
     Distance,
+    PayloadSchemaType,
     PointStruct,
     SparseVector,
     SparseVectorParams,
@@ -23,6 +24,36 @@ from ai_engine.embeddings.text_embeddings import TextEmbedder
 logger = logging.getLogger(__name__)
 
 TOKEN_RE = re.compile(r"[a-z0-9]+")
+
+QDRANT_PAYLOAD_INDEXES: dict[str, PayloadSchemaType] = {
+    "is_active": PayloadSchemaType.BOOL,
+    "category": PayloadSchemaType.KEYWORD,
+    "shape": PayloadSchemaType.KEYWORD,
+    "material": PayloadSchemaType.KEYWORD,
+    "color": PayloadSchemaType.KEYWORD,
+    "price": PayloadSchemaType.FLOAT,
+}
+
+
+def ensure_payload_indexes(qdrant: QdrantClient, *collection_names: str) -> None:
+    """Ensure Qdrant Cloud payload indexes exist for all fields used by build_qdrant_filter."""
+    for name in collection_names:
+        try:
+            existing = set((qdrant.get_collection(name).payload_schema or {}).keys())
+        except Exception as exc:
+            logger.warning("Failed to inspect payload schema for %s: %s", name, exc)
+            existing = set()
+        for field_name, schema in QDRANT_PAYLOAD_INDEXES.items():
+            if field_name in existing:
+                continue
+            try:
+                qdrant.create_payload_index(
+                    collection_name=name,
+                    field_name=field_name,
+                    field_schema=schema,
+                )
+            except Exception as exc:
+                logger.warning("Failed to create payload index %s.%s: %s", name, field_name, exc)
 
 
 def text_to_sparse_vector(text: str) -> SparseVector:
@@ -86,10 +117,12 @@ class ProductIndexer:
             collection_name=self.image_collection,
             vectors_config=VectorParams(size=self.image_embedder.dim, distance=Distance.COSINE),
         )
+        ensure_payload_indexes(self.qdrant, self.text_collection, self.image_collection)
 
     def index_products(self, products: list[dict[str, Any]]) -> dict[str, Any]:
         if not products:
             return {"indexed": 0, "embedding_model_version": self.text_embedder.model_name}
+        ensure_payload_indexes(self.qdrant, self.text_collection, self.image_collection)
 
         texts = [build_product_index_text(p) for p in products]
         dense_vectors = self.text_embedder.embed_documents(texts)
