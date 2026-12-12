@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Camera, Trash2, Upload } from "lucide-react";
+import { Camera, RotateCcw, Search, Trash2, Upload } from "lucide-react";
 import { api } from "@/services/api";
 import { useAuth } from "@/contexts/AuthContext";
 import type { Product, TryOnAlignment, TryOnSession } from "@/types";
@@ -9,20 +9,27 @@ import { Badge, Button, Card } from "@/components/ui/primitives";
 
 export function VirtualTryOn() {
   const { user } = useAuth();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const initialProductId = searchParams.get("productId") || "";
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const faceImgRef = useRef<HTMLImageElement | null>(null);
+  const dragStartRef = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
+
   const [frames, setFrames] = useState<Product[]>([]);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [frameQuery, setFrameQuery] = useState("");
+  const [loadedFrameImg, setLoadedFrameImg] = useState<HTMLImageElement | null>(null);
+  const [loadingFrame, setLoadingFrame] = useState(false);
 
   const [selfieId, setSelfieId] = useState<string | null>(null);
   const [selfieLocalUrl, setSelfieLocalUrl] = useState<string | null>(null);
+  const [faceReadyTick, setFaceReadyTick] = useState(0);
   const [alignment, setAlignment] = useState<TryOnAlignment>({
     center_x: 0.5,
-    eye_y: 0.42,
-    eye_distance: 0.24,
-    frame_width_ratio: 0.5,
+    eye_y: 0.4,
+    eye_distance: 0.2,
+    frame_width_ratio: 0.36,
     angle_deg: 0,
   });
 
@@ -38,11 +45,37 @@ export function VirtualTryOn() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    void api.listProducts({ page_size: 24 }).then((res) => {
-      setFrames(res.items);
-      const match = res.items.find((p) => p.id === initialProductId) || res.items[0] || null;
-      setSelectedProduct(match);
-    });
+    let cancelled = false;
+    const load = async () => {
+      const [listRes, targetedRes] = await Promise.allSettled([
+        api.listProducts({ page_size: 100 }),
+        initialProductId ? api.getProduct(initialProductId) : Promise.resolve(null),
+      ]);
+      if (cancelled) return;
+
+      const listItems = listRes.status === "fulfilled" ? listRes.value.items : [];
+      const targeted = targetedRes.status === "fulfilled" ? targetedRes.value : null;
+
+      let merged = listItems;
+      if (targeted) {
+        const without = listItems.filter((p) => p.id !== targeted.id);
+        merged = [targeted, ...without];
+      }
+      setFrames(merged);
+
+      if (targeted) {
+        setSelectedProduct(targeted);
+      } else if (initialProductId) {
+        const match = merged.find((p) => p.id === initialProductId) || merged[0] || null;
+        setSelectedProduct(match);
+      } else {
+        setSelectedProduct((prev) => prev || merged[0] || null);
+      }
+    };
+    void load();
+    return () => {
+      cancelled = true;
+    };
   }, [initialProductId]);
 
   const loadHistory = async () => {
@@ -55,41 +88,91 @@ export function VirtualTryOn() {
     void loadHistory();
   }, [user]);
 
-  // Render Stage 1 Canvas preview locally (zero API cost)
+  // Decode selfie once whenever uploaded
+  useEffect(() => {
+    if (!selfieLocalUrl) {
+      faceImgRef.current = null;
+      return;
+    }
+    let cancelled = false;
+    const img = new Image();
+    img.onload = () => {
+      if (cancelled) return;
+      faceImgRef.current = img;
+      setFaceReadyTick((t) => t + 1);
+    };
+    img.src = selfieLocalUrl;
+    return () => {
+      cancelled = true;
+    };
+  }, [selfieLocalUrl]);
+
+  // Load transparent front-view PNG cutout for the exact selected product
+  useEffect(() => {
+    if (!selectedProduct) {
+      setLoadedFrameImg(null);
+      return;
+    }
+    let cancelled = false;
+    setLoadingFrame(true);
+
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      if (cancelled) return;
+      setLoadedFrameImg(img);
+      setLoadingFrame(false);
+    };
+    img.onerror = () => {
+      if (cancelled) return;
+      // Only fall back to static shape asset if backend cutout is unavailable
+      const fallback = new Image();
+      fallback.onload = () => {
+        if (cancelled) return;
+        setLoadedFrameImg(fallback);
+        setLoadingFrame(false);
+      };
+      fallback.onerror = () => {
+        if (!cancelled) setLoadingFrame(false);
+      };
+      fallback.src = selectedProduct.images.tryon_asset;
+    };
+    img.src = api.tryOnCutoutUrl(selectedProduct.id);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedProduct?.id]);
+
+  // Render Stage 1 Canvas locally at 60fps without refetching images
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !selfieLocalUrl) return;
+    const faceImg = faceImgRef.current;
+    if (!canvas || !faceImg) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const faceImg = new Image();
-    faceImg.onload = () => {
-      canvas.width = 560;
-      canvas.height = Math.round((faceImg.height / Math.max(1, faceImg.width)) * 560);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(faceImg, 0, 0, canvas.width, canvas.height);
+    canvas.width = 560;
+    canvas.height = Math.round((faceImg.height / Math.max(1, faceImg.width)) * 560);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(faceImg, 0, 0, canvas.width, canvas.height);
 
-      if (!selectedProduct) return;
-      const frameImg = new Image();
-      frameImg.onload = () => {
-        const cx = (alignment.center_x + offsetX) * canvas.width;
-        const cy = (alignment.eye_y + offsetY) * canvas.height;
-        const fw = alignment.frame_width_ratio * scale * canvas.width;
-        const fh = fw * (frameImg.height / Math.max(1, frameImg.width));
+    if (!loadedFrameImg) return;
 
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(((alignment.angle_deg + rotationDeg) * Math.PI) / 180);
-        ctx.shadowColor = "rgba(0,0,0,0.28)";
-        ctx.shadowBlur = 8;
-        ctx.shadowOffsetY = 4;
-        ctx.drawImage(frameImg, -fw / 2, -fh / 2, fw, fh);
-        ctx.restore();
-      };
-      frameImg.src = selectedProduct.images.tryon_asset;
-    };
-    faceImg.src = selfieLocalUrl;
-  }, [selfieLocalUrl, selectedProduct, alignment, scale, offsetX, offsetY, rotationDeg]);
+    const cx = (alignment.center_x + offsetX) * canvas.width;
+    const cy = (alignment.eye_y + offsetY) * canvas.height;
+    const fw = alignment.frame_width_ratio * scale * canvas.width;
+    const fh = fw * (loadedFrameImg.height / Math.max(1, loadedFrameImg.width));
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(((alignment.angle_deg + rotationDeg) * Math.PI) / 180);
+    ctx.shadowColor = "rgba(0,0,0,0.22)";
+    ctx.shadowBlur = 7;
+    ctx.shadowOffsetY = 3;
+    ctx.drawImage(loadedFrameImg, -fw / 2, -fh / 2, fw, fh);
+    ctx.restore();
+  }, [faceReadyTick, loadedFrameImg, alignment, scale, offsetX, offsetY, rotationDeg]);
 
   // Poll Stage 2 async job while queued/processing
   useEffect(() => {
@@ -106,6 +189,11 @@ export function VirtualTryOn() {
     return () => window.clearInterval(timer);
   }, [activeSession]);
 
+  const handleSelectFrame = (frame: Product) => {
+    setSelectedProduct(frame);
+    setSearchParams({ productId: frame.id }, { replace: true });
+  };
+
   const handleUploadSelfie = async (file: File) => {
     setError(null);
     setSelfieLocalUrl(URL.createObjectURL(file));
@@ -113,6 +201,10 @@ export function VirtualTryOn() {
       const res = await api.uploadTryOnSelfie(file);
       setSelfieId(res.selfie_id);
       setAlignment(res.alignment);
+      setScale(1.0);
+      setOffsetX(0.0);
+      setOffsetY(0.0);
+      setRotationDeg(0.0);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to upload portrait");
     }
@@ -132,13 +224,25 @@ export function VirtualTryOn() {
     }
   };
 
+  const filteredFrames = useMemo(() => {
+    const q = frameQuery.trim().toLowerCase();
+    if (!q) return frames;
+    return frames.filter(
+      (f) =>
+        f.name.toLowerCase().includes(q) ||
+        f.brand.toLowerCase().includes(q) ||
+        f.specifications.color.toLowerCase().includes(q) ||
+        f.specifications.shape.toLowerCase().includes(q)
+    );
+  }, [frames, frameQuery]);
+
   if (!user) {
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
         <Card className="rounded-2xl p-8">
-          <Camera className="mx-auto h-6 w-6 text-[#9E6A45]" strokeWidth={1.5} />
-          <h1 className="mt-4 text-2xl font-medium text-[#1F1E1C]">Virtual Try-On Studio</h1>
-          <p className="mt-2 text-sm text-[#5C5750]">
+          <Camera className="mx-auto h-6 w-6 text-[#492FFB]" strokeWidth={1.5} />
+          <h1 className="mt-4 text-2xl font-medium text-[#1A1A1A]">Virtual Try-On Studio</h1>
+          <p className="mt-2 text-sm text-[#6B6B6B]">
             Sign in to align frames locally on canvas and generate studio try-on previews.
           </p>
           <div className="mt-6">
@@ -152,19 +256,26 @@ export function VirtualTryOn() {
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
       <div>
-        <h1 className="text-3xl font-medium text-[#1F1E1C] sm:text-4xl">Virtual Try-On Studio</h1>
-        <p className="mt-1.5 max-w-3xl text-sm text-[#5C5750]">
-          Stage 1 overlays transparent frame assets locally on canvas. Stage 2 renders a generative
-          preview when opted in (stylistic simulation rather than calibrated physical sizing).
+        <h1 className="text-3xl font-medium text-[#1A1A1A] sm:text-4xl">Virtual Try-On Studio</h1>
+        <p className="mt-1.5 max-w-3xl text-sm text-[#6B6B6B]">
+          Stage 1 places the extracted front-view cutout of your selected frame on canvas (drag directly
+          on the photo or use sliders to fine-tune fit). Stage 2 renders a generative preview when opted in.
         </p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Stage 1 Local Canvas + Stage 2 Final Output */}
         <Card className="space-y-4 rounded-2xl p-5 lg:col-span-7">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-medium text-[#1F1E1C]">Stage 1 · Canvas Alignment</h2>
-            <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-[#E6E1DA] bg-[#F3EFE9] px-3 text-xs font-medium text-[#1F1E1C] transition-colors hover:border-[#1F1E1C]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <h2 className="text-lg font-medium text-[#1A1A1A]">Stage 1 · Canvas Alignment</h2>
+              {loadingFrame && (
+                <span className="rounded-md bg-[#F5F4F0] px-2 py-0.5 text-xs text-[#6B6B6B]">
+                  Loading frame...
+                </span>
+              )}
+            </div>
+            <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-black/15 bg-[#F5F4F0] px-3 text-xs font-medium text-[#1A1A1A] transition-colors hover:border-[#1A1A1A]">
               <Upload className="h-4 w-4" strokeWidth={1.5} /> Upload Selfie
               <input
                 type="file"
@@ -178,40 +289,76 @@ export function VirtualTryOn() {
             </label>
           </div>
 
-          <div className="flex min-h-80 items-center justify-center overflow-hidden rounded-xl border border-[#E6E1DA] bg-[#F3EFE9]/60 p-3">
+          <div className="flex min-h-80 items-center justify-center overflow-hidden rounded-xl border border-black/10 bg-[#F5F4F0]/75 p-3">
             {selfieLocalUrl ? (
-              <canvas ref={canvasRef} className="max-h-[460px] w-auto rounded-lg" />
+              <canvas
+                ref={canvasRef}
+                onPointerDown={(e) => {
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                  dragStartRef.current = { x: e.clientX, y: e.clientY, ox: offsetX, oy: offsetY };
+                }}
+                onPointerMove={(e) => {
+                  const start = dragStartRef.current;
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  if (!start || !rect.width || !rect.height) return;
+                  const dx = (e.clientX - start.x) / rect.width;
+                  const dy = (e.clientY - start.y) / rect.height;
+                  setOffsetX(Math.max(-0.2, Math.min(0.2, Number((start.ox + dx).toFixed(3)))));
+                  setOffsetY(Math.max(-0.2, Math.min(0.2, Number((start.oy + dy).toFixed(3)))));
+                }}
+                onPointerUp={() => {
+                  dragStartRef.current = null;
+                }}
+                className="max-h-[460px] w-auto cursor-grab rounded-lg active:cursor-grabbing"
+              />
             ) : (
-              <p className="text-sm text-[#78726A]">Upload a front-facing portrait to align frames</p>
+              <p className="text-sm text-[#6B6B6B]">Upload a front-facing portrait to align frames</p>
             )}
           </div>
 
           {/* Alignment Controls */}
-          <div className="grid grid-cols-2 gap-4 rounded-lg border border-[#E6E1DA] bg-[#FAF8F6] p-4 text-xs sm:grid-cols-4">
-            <label className="space-y-1.5 text-[#5C5750]">
-              <span className="block font-mono tabular-nums">Scale ({scale.toFixed(2)}x)</span>
-              <input type="range" min="0.7" max="1.4" step="0.02" value={scale} onChange={(e) => setScale(Number(e.target.value))} className="w-full accent-[#1F1E1C]" />
-            </label>
-            <label className="space-y-1.5 text-[#5C5750]">
-              <span className="block font-mono tabular-nums">Horizontal ({offsetX.toFixed(2)})</span>
-              <input type="range" min="-0.15" max="0.15" step="0.01" value={offsetX} onChange={(e) => setOffsetX(Number(e.target.value))} className="w-full accent-[#1F1E1C]" />
-            </label>
-            <label className="space-y-1.5 text-[#5C5750]">
-              <span className="block font-mono tabular-nums">Vertical ({offsetY.toFixed(2)})</span>
-              <input type="range" min="-0.15" max="0.15" step="0.01" value={offsetY} onChange={(e) => setOffsetY(Number(e.target.value))} className="w-full accent-[#1F1E1C]" />
-            </label>
-            <label className="space-y-1.5 text-[#5C5750]">
-              <span className="block font-mono tabular-nums">Tilt ({rotationDeg}°)</span>
-              <input type="range" min="-15" max="15" step="1" value={rotationDeg} onChange={(e) => setRotationDeg(Number(e.target.value))} className="w-full accent-[#1F1E1C]" />
-            </label>
+          <div className="space-y-2 rounded-lg border border-black/10 bg-[#F5F4F0]/60 p-4 text-xs">
+            <div className="flex items-center justify-between">
+              <span className="font-medium text-[#1A1A1A]">Fine-Tune Fit (or drag directly on photo)</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setScale(1.0);
+                  setOffsetX(0.0);
+                  setOffsetY(0.0);
+                  setRotationDeg(0.0);
+                }}
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#6B6B6B] hover:text-[#1A1A1A] cursor-pointer"
+              >
+                <RotateCcw className="h-3 w-3" /> Reset
+              </button>
+            </div>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <label className="space-y-1.5 text-[#535353]">
+                <span className="block font-mono tabular-nums">Scale ({scale.toFixed(2)}x)</span>
+                <input type="range" min="0.65" max="1.5" step="0.02" value={scale} onChange={(e) => setScale(Number(e.target.value))} className="w-full accent-[#492FFB]" />
+              </label>
+              <label className="space-y-1.5 text-[#535353]">
+                <span className="block font-mono tabular-nums">Horizontal ({offsetX.toFixed(2)})</span>
+                <input type="range" min="-0.2" max="0.2" step="0.01" value={offsetX} onChange={(e) => setOffsetX(Number(e.target.value))} className="w-full accent-[#492FFB]" />
+              </label>
+              <label className="space-y-1.5 text-[#535353]">
+                <span className="block font-mono tabular-nums">Vertical ({offsetY.toFixed(2)})</span>
+                <input type="range" min="-0.2" max="0.2" step="0.01" value={offsetY} onChange={(e) => setOffsetY(Number(e.target.value))} className="w-full accent-[#492FFB]" />
+              </label>
+              <label className="space-y-1.5 text-[#535353]">
+                <span className="block font-mono tabular-nums">Tilt ({rotationDeg}°)</span>
+                <input type="range" min="-15" max="15" step="1" value={rotationDeg} onChange={(e) => setRotationDeg(Number(e.target.value))} className="w-full accent-[#492FFB]" />
+              </label>
+            </div>
           </div>
 
-          <label className="flex items-start gap-2.5 border-l-2 border-[#C98E63] bg-[#FAF8F6] p-3 text-xs text-[#5C5750]">
+          <label className="flex items-start gap-2.5 border-l-2 border-[#492FFB] bg-[#F5F4F0]/70 p-3 text-xs text-[#535353]">
             <input
               type="checkbox"
               checked={consentExternal}
               onChange={(e) => setConsentExternal(e.target.checked)}
-              className="mt-0.5 accent-[#C98E63]"
+              className="mt-0.5 accent-[#492FFB]"
             />
             <span>
               I consent to sending my uploaded portrait to the configured external AI image service (OpenAI Image API when active) to generate a final try-on preview.
@@ -226,30 +373,89 @@ export function VirtualTryOn() {
             size="lg"
             className="w-full"
           >
-            <Camera className="h-4 w-4 text-[#E4B492]" strokeWidth={1.5} />
+            <Camera className="h-4 w-4 text-[#E5ED49]" strokeWidth={1.5} />
             {generating ? "Generating preview" : "Generate Final Try-On"}
           </Button>
         </Card>
 
-        {/* Frame Selector + Generated Result */}
+        {/* Active Selected Frame + Frame Selector + Stage 2 Result */}
         <div className="space-y-6 lg:col-span-5">
+          {selectedProduct && (
+            <Card className="rounded-2xl p-4">
+              <p className="text-xs font-medium text-[#492FFB]">Active Selected Frame</p>
+              <div className="mt-2.5 flex items-center gap-3.5">
+                <Link
+                  to={`/products/${selectedProduct.id}`}
+                  className="flex h-16 w-24 shrink-0 items-center justify-center rounded-lg bg-[#F5F4F0] p-2"
+                >
+                  <img
+                    src={selectedProduct.images.primary}
+                    alt={selectedProduct.name}
+                    className="h-full w-full object-contain mix-blend-multiply"
+                    onError={(e) => {
+                      e.currentTarget.src = selectedProduct.images.tryon_asset;
+                    }}
+                  />
+                </Link>
+                <div className="min-w-0 flex-1">
+                  <Link to={`/products/${selectedProduct.id}`} className="line-clamp-1 text-sm font-medium text-[#1A1A1A] hover:underline">
+                    {selectedProduct.name}
+                  </Link>
+                  <p className="mt-0.5 text-xs capitalize text-[#6B6B6B]">
+                    {selectedProduct.brand} · {selectedProduct.specifications.color} · {selectedProduct.specifications.shape}
+                  </p>
+                  <div className="mt-1 flex items-center gap-3">
+                    <span className="font-mono text-xs font-medium tabular-nums text-[#1A1A1A]">
+                      {formatINR(selectedProduct.price)}
+                    </span>
+                    <span className="font-mono text-[11px] tabular-nums text-[#6B6B6B]">
+                      {selectedProduct.specifications.lens_width_mm}·{selectedProduct.specifications.bridge_width_mm}·{selectedProduct.specifications.temple_length_mm}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          )}
+
           <Card className="rounded-2xl p-5">
-            <h2 className="text-lg font-medium text-[#1F1E1C]">Select Frame</h2>
-            <div className="mt-3 grid max-h-64 grid-cols-2 gap-2.5 overflow-y-auto pr-1">
-              {frames.map((frame) => (
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-lg font-medium text-[#1A1A1A]">Select Frame</h2>
+              <span className="font-mono text-xs text-[#6B6B6B]">{filteredFrames.length} frames</span>
+            </div>
+            <div className="relative mt-3">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B6B6B]" />
+              <input
+                type="text"
+                value={frameQuery}
+                onChange={(e) => setFrameQuery(e.target.value)}
+                placeholder="Filter frames by name, brand, shape..."
+                className="h-9 w-full rounded-lg border border-black/15 bg-white pl-8 pr-3 text-xs text-[#1A1A1A] placeholder:text-[#8C8C8C] focus:border-[#492FFB] focus:outline-none"
+              />
+            </div>
+            <div className="mt-3 grid max-h-72 grid-cols-2 gap-2.5 overflow-y-auto pr-1">
+              {filteredFrames.map((frame) => (
                 <button
                   key={frame.id}
                   type="button"
-                  onClick={() => setSelectedProduct(frame)}
+                  onClick={() => handleSelectFrame(frame)}
                   className={`rounded-lg border p-2.5 text-left transition-colors duration-150 cursor-pointer ${
                     selectedProduct?.id === frame.id
-                      ? "border-[#1F1E1C] bg-[#F3EFE9]"
-                      : "border-[#E6E1DA] bg-[#FAF8F6] hover:bg-[#F3EFE9]/60"
+                      ? "border-[#492FFB] bg-[#F5F4F0] ring-1 ring-[#492FFB]/30"
+                      : "border-black/10 bg-[#F5F4F0]/45 hover:bg-[#F5F4F0]"
                   }`}
                 >
-                  <img src={frame.images.tryon_asset} alt={frame.name} className="h-10 w-full object-contain" />
-                  <p className="mt-1.5 truncate text-xs font-medium text-[#1F1E1C]">{frame.name}</p>
-                  <p className="font-mono text-xs tabular-nums text-[#78726A]">{formatINR(frame.price)}</p>
+                  <div className="flex h-12 w-full items-center justify-center rounded bg-white p-1">
+                    <img
+                      src={frame.images.primary}
+                      alt={frame.name}
+                      className="h-full w-full object-contain mix-blend-multiply"
+                      onError={(e) => {
+                        e.currentTarget.src = frame.images.tryon_asset;
+                      }}
+                    />
+                  </div>
+                  <p className="mt-1.5 truncate text-xs font-medium text-[#1A1A1A]">{frame.name}</p>
+                  <p className="font-mono text-xs tabular-nums text-[#6B6B6B]">{formatINR(frame.price)}</p>
                 </button>
               ))}
             </div>
@@ -258,40 +464,40 @@ export function VirtualTryOn() {
           {activeSession && (
             <Card className="space-y-3 rounded-2xl p-5">
               <div className="flex items-center justify-between">
-                <h2 className="text-lg font-medium text-[#1F1E1C]">Stage 2 · AI Output</h2>
+                <h2 className="text-lg font-medium text-[#1A1A1A]">Stage 2 · AI Output</h2>
                 <Badge tone="terracotta">{activeSession.status}</Badge>
               </div>
               {activeSession.generated_image_url ? (
                 <img
                   src={activeSession.generated_image_url}
                   alt="Generated virtual try-on"
-                  className="w-full rounded-xl border border-[#E6E1DA]"
+                  className="w-full rounded-xl border border-black/10"
                 />
               ) : (
-                <p className="text-xs text-[#5C5750]">
+                <p className="text-xs text-[#6B6B6B]">
                   {activeSession.error || `Processing with ${activeSession.model}`}
                 </p>
               )}
-              <p className="text-xs text-[#78726A]">{activeSession.disclaimer}</p>
+              <p className="text-xs text-[#6B6B6B]">{activeSession.disclaimer}</p>
             </Card>
           )}
 
           {history.length > 0 && (
             <Card className="rounded-2xl p-5">
-              <h3 className="text-base font-medium text-[#1F1E1C]">Recent Try-On Sessions</h3>
+              <h3 className="text-base font-medium text-[#1A1A1A]">Recent Try-On Sessions</h3>
               <div className="mt-3 space-y-2">
                 {history.slice(0, 5).map((s) => (
                   <div
                     key={s.id}
-                    className="flex h-9 items-center justify-between rounded-lg border border-[#E6E1DA] bg-[#FAF8F6] px-3 text-xs"
+                    className="flex h-9 items-center justify-between rounded-lg border border-black/10 bg-[#F5F4F0]/60 px-3 text-xs"
                   >
-                    <button type="button" onClick={() => setActiveSession(s)} className="text-left font-medium text-[#1F1E1C] cursor-pointer">
-                      {s.status} · <span className="font-mono text-[#78726A]">{s.model}</span>
+                    <button type="button" onClick={() => setActiveSession(s)} className="text-left font-medium text-[#1A1A1A] cursor-pointer">
+                      {s.status} · <span className="font-mono text-[#6B6B6B]">{s.model}</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => void api.deleteTryOnSession(s.id).then(loadHistory)}
-                      className="text-[#78726A] transition-colors hover:text-[#DC2626] cursor-pointer"
+                      className="text-[#6B6B6B] transition-colors hover:text-[#DC2626] cursor-pointer"
                       aria-label="Delete try-on session"
                     >
                       <Trash2 className="h-4 w-4" strokeWidth={1.5} />

@@ -17,6 +17,7 @@ from fastapi import (
 )
 
 from ai_engine.face_analysis.tryon_overlay import compute_tryon_alignment
+from ai_engine.virtual_tryon.frame_cutout import resolve_product_frame_cutout
 from ai_engine.virtual_tryon.pipeline import run_tryon_generation_job
 from backend.app.core.dependencies import get_current_user, get_optional_user
 from backend.app.core.rate_limit import rate_limiter
@@ -200,6 +201,30 @@ async def get_private_tryon_asset(
     data = container.storage.read_private_bytes(owner_id, object_key)
     media_type = "image/png" if object_key.endswith(".png") else ("image/webp" if object_key.endswith(".webp") else "image/jpeg")
     return Response(content=data, media_type=media_type, headers={"Cache-Control": "private, max-age=300"})
+
+
+@router.get("/frame-cutout/{product_id}")
+async def get_product_frame_cutout(
+    product_id: str,
+    container: ServiceContainer = Depends(_container),
+) -> Response:
+    product = await container.product_repo.get_by_id(product_id)
+    if not product or not product.get("is_active", True):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Product not found")
+
+    resolved = await resolve_product_frame_cutout(
+        product,
+        frontend_public_dir=container.frontend_public_dir,
+    )
+    if resolved is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Frame cutout unavailable")
+
+    data, media_type = resolved
+    return Response(
+        content=data,
+        media_type=media_type,
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
 
 
 @router.get("/{session_id}", response_model=TryOnSessionPublic)

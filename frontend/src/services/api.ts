@@ -176,6 +176,7 @@ export const api = {
     request<{ deleted: boolean }>(`/face-analysis/${analysisId}`, { method: "DELETE" }),
 
   // Try-On
+  tryOnCutoutUrl: (productId: string) => `${API_BASE}/tryon/frame-cutout/${encodeURIComponent(productId)}`,
   uploadTryOnSelfie: (file: File) => {
     const fd = new FormData();
     fd.append("file", file);

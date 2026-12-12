@@ -10,6 +10,7 @@ from ai_engine.face_analysis.landmarker import FaceLandmarkerService
 from ai_engine.face_analysis.tryon_overlay import compute_tryon_alignment
 from ai_engine.prompts.templates import TRYON_EDIT_PROMPT_TEMPLATE
 from ai_engine.providers.image_provider import ImageProvider
+from ai_engine.virtual_tryon.frame_cutout import resolve_product_frame_cutout
 from backend.app.core.storage import PrivateStorageService
 from backend.app.repositories.session_repo import SessionRepository
 
@@ -28,13 +29,28 @@ def build_tryon_prompt(product: dict[str, Any]) -> str:
 
 
 def load_frame_reference_bytes(product: dict[str, Any], frontend_public_dir: Path) -> bytes | None:
-    """Resolve local PNG/SVG frame asset bytes if available on disk."""
-    tryon_asset = (product.get("images") or {}).get("tryon_asset") or ""
-    if tryon_asset.startswith("/frames/"):
-        candidate = (frontend_public_dir / tryon_asset.lstrip("/")).resolve()
-        if candidate.is_file() and candidate.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
-            return candidate.read_bytes()
+    """Resolve local PNG/JPG/WEBP frame asset bytes if available on disk."""
+    images = product.get("images") or {}
+    for key in ("primary", "tryon_asset"):
+        val = str(images.get(key) or "")
+        if val.startswith("/frames/"):
+            candidate = (frontend_public_dir / val.lstrip("/")).resolve()
+            if candidate.is_file() and candidate.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
+                return candidate.read_bytes()
     return None
+
+
+async def resolve_frame_reference_bytes(product: dict[str, Any], frontend_public_dir: Path) -> bytes | None:
+    """Resolve raster PNG cutout of the exact selected frame for Stage 2 generation."""
+    resolved = await resolve_product_frame_cutout(
+        product,
+        frontend_public_dir=frontend_public_dir,
+    )
+    if resolved is not None:
+        raw, media_type = resolved
+        if media_type in ("image/png", "image/jpeg", "image/webp"):
+            return raw
+    return load_frame_reference_bytes(product, frontend_public_dir)
 
 
 async def run_tryon_generation_job(
@@ -56,7 +72,7 @@ async def run_tryon_generation_job(
         face_bytes = storage.read_private_bytes(user_id, selfie_object_key)
         measurements, _ = landmarker.analyze_image(face_bytes)
         overlay_hint = compute_tryon_alignment(measurements)
-        frame_bytes = load_frame_reference_bytes(product, frontend_public_dir)
+        frame_bytes = await resolve_frame_reference_bytes(product, frontend_public_dir)
         prompt = build_tryon_prompt(product)
 
         result = await image_provider.edit_image(

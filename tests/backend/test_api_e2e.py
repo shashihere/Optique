@@ -170,6 +170,13 @@ async def test_tryon_privacy_isolation_signed_urls_and_deletion(app_ctx):
     assert up.status_code == 200
     selfie_id = up.json()["selfie_id"]
 
+    # Stage 1 cutout endpoint returns product cutout and 404s for invalid ID
+    cutout_resp = await client.get(f"/api/v1/tryon/frame-cutout/{product_id}")
+    assert cutout_resp.status_code == 200
+    assert cutout_resp.headers["content-type"].startswith(("image/png", "image/svg+xml"))
+    bad_cutout = await client.get("/api/v1/tryon/frame-cutout/507f1f77bcf86cd799439011")
+    assert bad_cutout.status_code == 404
+
     # Stage 1 local preview metadata
     prev = await client.post(
         "/api/v1/tryon/preview",

@@ -155,25 +155,55 @@ class FaceLandmarkerService:
 
     @staticmethod
     def _pillow_geometry(rgb_arr: np.ndarray) -> dict[str, float]:
-        """Analyze portrait contrast/edge bounds deterministically when CV libs are absent."""
+        """Analyze portrait skin/contrast bounds deterministically when CV libs are absent."""
         h, w, _ = rgb_arr.shape
-        gray = rgb_arr.mean(axis=2)
+        arr_f = rgb_arr.astype(np.float32)
+        gray = arr_f.mean(axis=2)
         gy = np.abs(np.diff(gray, axis=0, prepend=gray[:1, :]))
         gx = np.abs(np.diff(gray, axis=1, prepend=gray[:, :1]))
         grad = gx + gy
         thresh = float(np.percentile(grad, 72))
         mask = grad > max(8.0, thresh)
 
-        ys, xs = np.where(mask)
-        if len(xs) > 20:
-            x_min, x_max = int(np.percentile(xs, 12)), int(np.percentile(xs, 88))
-            y_min, y_max = int(np.percentile(ys, 10)), int(np.percentile(ys, 90))
-        else:
-            x_min, x_max = int(w * 0.25), int(w * 0.75)
-            y_min, y_max = int(h * 0.15), int(h * 0.85)
+        # Skin-chroma localization avoids wide torso/suit/background distortion in chest-up portraits
+        r, g, b = arr_f[:, :, 0], arr_f[:, :, 1], arr_f[:, :, 2]
+        cb = 128.0 - 0.168736 * r - 0.331264 * g + 0.5 * b
+        cr = 128.0 + 0.5 * r - 0.418688 * g - 0.081312 * b
+        skin = (cr >= 133) & (cr <= 178) & (cb >= 77) & (cb <= 130) & (r > 50) & (r > b)
+        skin[int(h * 0.78) :, :] = False
+        skin_ys, skin_xs = np.where(skin)
 
-        fw = max(24, x_max - x_min)
-        fh = max(24, y_max - y_min)
+        if len(skin_xs) >= max(60, int(w * h * 0.015)):
+            x_min, x_max = int(np.percentile(skin_xs, 6)), int(np.percentile(skin_xs, 94))
+            y_min = int(np.percentile(skin_ys, 3))
+            fw = max(24, x_max - x_min)
+            y_max = min(h, y_min + int(fw * 1.38))
+            fh = max(24, y_max - y_min)
+
+            eb_y0 = min(h - 4, y_min + int(fw * 0.14))
+            eb_y1 = min(h, y_min + int(fw * 0.55))
+            lx0, lx1 = max(0, x_min + int(fw * 0.12)), min(w, x_min + int(fw * 0.44))
+            rx0, rx1 = max(0, x_min + int(fw * 0.56)), min(w, x_min + int(fw * 0.88))
+            if eb_y1 > eb_y0 + 2 and lx1 > lx0 and rx1 > rx0:
+                l_band = gray[eb_y0:eb_y1, lx0:lx1]
+                r_band = gray[eb_y0:eb_y1, rx0:rx1]
+                row_darkness = -(l_band.mean(axis=1) + r_band.mean(axis=1))
+                eye_y = min(0.85, (eb_y0 + int(np.argmax(row_darkness)) + fw * 0.03) / h)
+            else:
+                eye_y = (y_min + fh * 0.32) / h
+            half_eye = (fw * 0.24) / w
+        else:
+            ys, xs = np.where(mask)
+            if len(xs) > 20:
+                x_min, x_max = int(np.percentile(xs, 12)), int(np.percentile(xs, 88))
+                y_min, y_max = int(np.percentile(ys, 10)), int(np.percentile(ys, 90))
+            else:
+                x_min, x_max = int(w * 0.25), int(w * 0.75)
+                y_min, y_max = int(h * 0.15), int(h * 0.85)
+            fw = max(24, x_max - x_min)
+            fh = max(24, y_max - y_min)
+            eye_y = (y_min + fh * 0.38) / h
+            half_eye = (fw * 0.21) / w
 
         def _row_spread(y_start: int, y_end: int, default_ratio: float) -> float:
             sub = mask[max(0, y_start) : min(h, y_end), max(0, x_min) : min(w, x_max)]
@@ -187,8 +217,6 @@ class FaceLandmarkerService:
         mid = _row_spread(y_min + fh // 3, y_min + 2 * fh // 3, 0.94)
         lower = _row_spread(y_min + 2 * fh // 3, y_max, 0.78)
         cx = (x_min + x_max) / (2.0 * w)
-        eye_y = (y_min + fh * 0.38) / h
-        half_eye = (fw * 0.21) / w
 
         return {
             "face_length_ratio": round(max(1.02, min(1.55, fh / max(1, fw))), 3),

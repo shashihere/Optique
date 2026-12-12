@@ -284,3 +284,72 @@ async def test_langgraph_stylist_multiturn_and_eval_runner(app_ctx):
     report = evaluate_retrieval(container.hybrid_searcher, by_id)
     assert report["hybrid"]["queries_evaluated"] >= 10
     assert report["hybrid"]["precision_at_5"] > 0.5
+
+
+def test_frame_cutout_transparency_and_front_scoring():
+    import io
+
+    from PIL import Image, ImageDraw
+
+    from ai_engine.virtual_tryon.frame_cutout import (
+        extract_transparent_frame_png,
+        score_front_candidate,
+    )
+
+    # Draw a symmetrical dark eyeglass front view on solid white background
+    front = Image.new("RGB", (320, 200), (255, 255, 255))
+    d = ImageDraw.Draw(front)
+    d.rectangle([25, 70, 145, 135], outline=(20, 20, 20), width=10)
+    d.rectangle([175, 70, 295, 135], outline=(20, 20, 20), width=10)
+    d.rectangle([145, 86, 175, 96], fill=(20, 20, 20))
+    f_buf = io.BytesIO()
+    front.save(f_buf, format="PNG")
+
+    # Draw an asymmetrical angled shot
+    side = Image.new("RGB", (320, 200), (255, 255, 255))
+    ds = ImageDraw.Draw(side)
+    ds.polygon([(20, 75), (220, 65), (220, 140), (20, 130)], outline=(20, 20, 20), width=10)
+    s_buf = io.BytesIO()
+    side.save(s_buf, format="PNG")
+
+    front_score, front_aspect, front_sym = score_front_candidate(f_buf.getvalue())
+    side_score, _, _ = score_front_candidate(s_buf.getvalue())
+    assert front_aspect > 2.0
+    assert front_sym < 0.05
+    assert front_score < side_score
+
+    cutout_bytes = extract_transparent_frame_png(f_buf.getvalue())
+    with Image.open(io.BytesIO(cutout_bytes)) as cut:
+        assert cut.mode == "RGBA"
+        # Inside left clear lens center should be transparent/sheen (< 40 alpha)
+        cw, ch = cut.size
+        assert cut.getpixel((cw // 4, ch // 2))[3] < 40
+        # Top frame rim pixel should remain opaque (> 200 alpha)
+        assert cut.getpixel((cw // 4, 4))[3] > 200
+
+
+def test_landmarker_skin_localization_chest_up_portrait():
+    import io
+
+    from PIL import Image, ImageDraw
+
+    from ai_engine.face_analysis.landmarker import FaceLandmarkerService
+    from ai_engine.face_analysis.tryon_overlay import compute_tryon_alignment
+
+    # Simulate a 300x360 chest-up suit portrait: dark suit bottom, small centered skin head
+    img = Image.new("RGB", (300, 360), (225, 225, 225))
+    d = ImageDraw.Draw(img)
+    d.rectangle([30, 230, 270, 360], fill=(25, 35, 65))  # wide navy suit shoulders
+    d.ellipse([105, 85, 195, 205], fill=(210, 165, 135))  # skin face (width 90 = 0.30 of image)
+    d.ellipse([122, 128, 136, 138], fill=(30, 25, 22))  # left eye
+    d.ellipse([164, 128, 178, 138], fill=(30, 25, 22))  # right eye
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+
+    lm = FaceLandmarkerService()
+    measurements, _ = lm.analyze_image(buf.getvalue())
+    align = compute_tryon_alignment(measurements)
+    # Eyes sit around y = 133/360 = 0.369, and frame matches ~0.30 head width (not 0.65 suit shoulders)
+    assert 0.28 <= align["eye_y"] <= 0.44
+    assert 0.24 <= align["frame_width_ratio"] <= 0.42
+

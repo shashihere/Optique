@@ -55,6 +55,7 @@ describe("Optique App", () => {
 
   beforeEach(() => {
     fetchSpy.mockClear();
+    window.localStorage.clear();
     window.history.pushState({}, "", "/");
     vi.stubGlobal("fetch", fetchSpy);
     vi.stubGlobal("scrollTo", vi.fn());
@@ -106,5 +107,52 @@ describe("Optique App", () => {
     fireEvent.click(screen.getAllByRole("link", { name: "Shop" })[0]);
     expect(await screen.findByText("Explore Eyewear")).toBeInTheDocument();
     expect(container.querySelector('[data-transition="clip-reveal"]')).toHaveClass("optique-clip-curtain");
+  });
+
+  it("preserves targeted productId on Virtual Try-On even when absent from initial catalog slice", async () => {
+    const targetedProduct = {
+      ...mockProduct,
+      id: "prod_099",
+      name: "Titanium Emerald Round Spec",
+      brand: "John Jacobs",
+      price: 3200,
+      images: {
+        primary: "https://static5.lenskart.com/targeted-frame.jpg",
+        gallery: ["https://static5.lenskart.com/targeted-frame.jpg"],
+        tryon_asset: "/frames/round-black.svg",
+      },
+    };
+
+    window.localStorage.setItem("lensly_access_token", "test-token");
+    window.localStorage.setItem("lensly_refresh_token", "test-refresh");
+    fetchSpy.mockImplementation(async (url: string | URL) => {
+      const s = String(url);
+      if (s.includes("/auth/me")) {
+        return new Response(
+          JSON.stringify({ id: "u1", name: "Shashi", email: "shashi@example.com", role: "customer", preferences: {} }),
+          { status: 200 }
+        );
+      }
+      if (s.includes("/products/prod_099")) {
+        return new Response(JSON.stringify(targetedProduct), { status: 200 });
+      }
+      if (s.includes("/tryon/history")) {
+        return new Response(JSON.stringify([]), { status: 200 });
+      }
+      if (s.includes("/wishlist")) {
+        return new Response(JSON.stringify({ product_ids: [], products: [] }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ items: [mockProduct], total: 1, page: 1, page_size: 100 }), {
+        status: 200,
+      });
+    });
+
+    window.history.pushState({}, "", "/try-on?productId=prod_099");
+    render(<App />);
+
+    expect(await screen.findByText("Active Selected Frame")).toBeInTheDocument();
+    expect((await screen.findAllByText("Titanium Emerald Round Spec")).length).toBeGreaterThanOrEqual(1);
+    const activeThumb = screen.getAllByAltText("Titanium Emerald Round Spec")[0] as HTMLImageElement;
+    expect(activeThumb.src).toBe("https://static5.lenskart.com/targeted-frame.jpg");
   });
 });
