@@ -143,8 +143,8 @@ export function VirtualTryOn() {
     };
   }, [selfieLocalUrl]);
 
-  // Load transparent front-view PNG cutout for the exact selected product;
-  // if the backend falls back to a schematic SVG, load the live front photo with multiply blending instead.
+  // Load pre-generated transparent front-view PNG cutout first; fall back cleanly to
+  // backend cutout endpoint, browser front-view photo with multiply blend, or shape SVG.
   useEffect(() => {
     if (!selectedProduct) {
       setLoadedFrame(null);
@@ -155,69 +155,60 @@ export function VirtualTryOn() {
     const controller = new AbortController();
     setLoadingFrame(true);
 
-    const loadStaticFallback = () => {
-      const frontPhotoUrl = pickFrontProductImageUrl(selectedProduct);
-      const tryAssetFallback = () => {
-        const svgImg = new Image();
-        svgImg.onload = () => {
-          if (cancelled) return;
-          setLoadedFrame({ img: svgImg, blendMode: "source-over", scaleBoost: 1 });
-          setLoadingFrame(false);
-        };
-        svgImg.onerror = () => {
-          if (!cancelled) setLoadingFrame(false);
-        };
-        svgImg.src = selectedProduct.images.tryon_asset;
-      };
-
-      if (!frontPhotoUrl) {
-        tryAssetFallback();
-        return;
-      }
-
-      const photoImg = new Image();
-      photoImg.onload = () => {
+    const tryLoadImage = (
+      src: string,
+      blendMode: "source-over" | "multiply",
+      scaleBoost: number,
+      onFail: () => void
+    ) => {
+      const img = new Image();
+      img.onload = () => {
         if (cancelled) return;
-        setLoadedFrame({ img: photoImg, blendMode: "multiply", scaleBoost: 1.08 });
+        setLoadedFrame({ img, blendMode, scaleBoost });
         setLoadingFrame(false);
       };
-      photoImg.onerror = () => {
-        if (!cancelled) tryAssetFallback();
+      img.onerror = () => {
+        if (!cancelled) onFail();
       };
-      photoImg.src = frontPhotoUrl;
+      img.src = src;
     };
 
-    const loadCutout = async () => {
+    const loadFrontOrSvg = () => {
+      const frontUrl = pickFrontProductImageUrl(selectedProduct);
+      const loadSvg = () =>
+        tryLoadImage(selectedProduct.images.tryon_asset, "source-over", 1, () =>
+          setLoadingFrame(false)
+        );
+      if (frontUrl) {
+        tryLoadImage(frontUrl, "multiply", 1.08, loadSvg);
+      } else {
+        loadSvg();
+      }
+    };
+
+    const loadRemoteOrFallback = async () => {
       try {
         const resp = await fetch(api.tryOnCutoutUrl(selectedProduct.id), {
           signal: controller.signal,
         });
         const contentType = (resp.headers.get("content-type") || "").toLowerCase();
-        if (resp.ok && contentType.includes("image/png")) {
+        if (resp.ok && contentType.includes("image/png") && typeof URL.createObjectURL === "function") {
           const blob = await resp.blob();
           if (cancelled) return;
-          if (typeof URL.createObjectURL === "function") {
-            objectUrl = URL.createObjectURL(blob);
-            const pngImg = new Image();
-            pngImg.onload = () => {
-              if (cancelled) return;
-              setLoadedFrame({ img: pngImg, blendMode: "source-over", scaleBoost: 1 });
-              setLoadingFrame(false);
-            };
-            pngImg.onerror = () => {
-              if (!cancelled) loadStaticFallback();
-            };
-            pngImg.src = objectUrl;
-            return;
-          }
+          objectUrl = URL.createObjectURL(blob);
+          tryLoadImage(objectUrl, "source-over", 1, loadFrontOrSvg);
+          return;
         }
       } catch {
         // Network / abort / CORS error handled below
       }
-      if (!cancelled) loadStaticFallback();
+      if (!cancelled) loadFrontOrSvg();
     };
 
-    void loadCutout();
+    const staticCutoutUrl = `/cutouts/${encodeURIComponent(selectedProduct.id)}.png`;
+    tryLoadImage(staticCutoutUrl, "source-over", 1, () => {
+      void loadRemoteOrFallback();
+    });
 
     return () => {
       cancelled = true;

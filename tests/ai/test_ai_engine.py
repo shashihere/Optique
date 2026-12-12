@@ -409,3 +409,21 @@ async def test_frame_cutout_falls_back_to_urllib_on_httpx_403(monkeypatch):
     assert seen_urls == ["https://static5.lenskart.com/item_001_front.png"]
 
 
+@pytest.mark.asyncio
+async def test_frame_cutout_prefers_pregenerated_local_cutout(tmp_path):
+    import ai_engine.virtual_tryon.frame_cutout as fc
+
+    fc._CUTOUT_CACHE.clear()
+    cutouts_dir = tmp_path / "cutouts"
+    cutouts_dir.mkdir(parents=True)
+    expected = b"\x89PNG\r\n\x1a\nLOCAL_CUTOUT_BYTES"
+    (cutouts_dir / "prod_local_1.png").write_bytes(expected)
+
+    resolved = await fc.resolve_product_frame_cutout(
+        {"id": "prod_local_1", "images": {"primary": "https://invalid.example.com/a.jpg", "gallery": []}},
+        frontend_public_dir=tmp_path,
+    )
+    assert resolved == (expected, "image/png")
+
+
+

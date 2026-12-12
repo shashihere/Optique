@@ -209,6 +209,16 @@ async def resolve_product_frame_cutout(
     if cached is not None:
         return cached
 
+    if frontend_public_dir is not None:
+        cutouts_dir = (frontend_public_dir / "cutouts").resolve()
+        for candidate_id in (pid, str(product.get("external_id") or "")):
+            if candidate_id:
+                cutout_file = (cutouts_dir / f"{candidate_id}.png").resolve()
+                if cutout_file.parent == cutouts_dir and cutout_file.is_file():
+                    result = (cutout_file.read_bytes(), "image/png")
+                    _cache_put(cache_key, result)
+                    return result
+
     if candidates:
         async with httpx.AsyncClient(timeout=http_timeout, follow_redirects=True, headers=_BROWSER_HEADERS) as client:
             first = await _fetch_image_bytes(client, candidates[0], http_timeout)
