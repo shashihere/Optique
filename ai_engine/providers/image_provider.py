@@ -9,7 +9,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Any, cast
 
-from PIL import Image, ImageEnhance, ImageFilter
+from PIL import Image, ImageFilter
 
 logger = logging.getLogger(__name__)
 
@@ -68,7 +68,8 @@ def render_local_tryon_composite(
     center_x_norm = float(hint.get("center_x", 0.50))
     angle_deg = float(hint.get("angle_deg", 0.0))
 
-    target_frame_w = max(80, int(w * max(0.34, min(0.62, eye_dist_norm * 1.95))))
+    target_w_ratio = float(hint.get("frame_width_ratio") or max(0.34, min(0.62, eye_dist_norm * 2.05)))
+    target_frame_w = max(80, int(w * max(0.28, min(0.85, target_w_ratio))))
     center_x = int(w * center_x_norm)
     center_y = int(h * eye_y_norm)
 
@@ -110,9 +111,8 @@ def render_local_tryon_composite(
         draw.line([lx1 + lens_w, center_y - 2, rx1, center_y - 2], fill=(30, 27, 24, 235), width=stroke)
         canvas = Image.alpha_composite(canvas, overlay)
 
-    canvas = ImageEnhance.Contrast(canvas.convert("RGB")).enhance(1.02)
     buf = io.BytesIO()
-    canvas.save(buf, format="PNG")
+    canvas.convert("RGB").save(buf, format="PNG")
     return buf.getvalue()
 
 
@@ -122,7 +122,7 @@ class OpenAIImageProvider(ImageProvider):
     def __init__(
         self,
         api_key: str,
-        model: str = "gpt-image-1",
+        model: str = "gpt-image-2",
         quality: str = "medium",
     ) -> None:
         self.api_key = api_key.strip()
@@ -150,47 +150,67 @@ class OpenAIImageProvider(ImageProvider):
         from openai import AsyncOpenAI
 
         client = AsyncOpenAI(api_key=self.api_key, max_retries=0, timeout=90.0)
-        face_file = io.BytesIO(face_image)
-        face_file.name = "face.png"
-        images: list[Any] = [face_file]
-        if frame_image:
-            frame_file = io.BytesIO(frame_image)
-            frame_file.name = "frame.png"
-            images.append(frame_file)
+        models_to_try = [self.model]
+        if self.model != "gpt-image-2":
+            models_to_try.append("gpt-image-2")
 
-        try:
-            response = await client.images.edit(
-                model=self.model,
-                image=cast(Any, images if len(images) > 1 else face_file),
-                prompt=prompt,
-                quality=cast(Any, self.quality),
-            )
-            if not response.data:
-                raise RuntimeError("OpenAI image response did not contain any image data")
-            item = response.data[0]
-            b64_val = getattr(item, "b64_json", None)
-            url_val = getattr(item, "url", None)
-            if isinstance(b64_val, str) and b64_val:
-                raw_out = base64.b64decode(b64_val)
-            elif isinstance(url_val, str) and url_val:
-                import httpx
+        response: Any = None
+        used_model = self.model
+        last_exc: Exception | None = None
 
-                async with httpx.AsyncClient(timeout=30.0) as http:
-                    dl = await http.get(url_val)
-                    dl.raise_for_status()
-                    raw_out = dl.content
-            else:
-                raise RuntimeError("OpenAI image response contained neither b64_json nor url")
+        for candidate_model in models_to_try:
+            face_file = io.BytesIO(face_image)
+            face_file.name = "face.png"
+            images: list[Any] = [face_file]
+            if frame_image:
+                frame_file = io.BytesIO(frame_image)
+                frame_file.name = "frame.png"
+                images.append(frame_file)
+            try:
+                response = await client.images.edit(
+                    model=candidate_model,
+                    image=cast(Any, images if len(images) > 1 else face_file),
+                    prompt=prompt,
+                    quality=cast(Any, self.quality),
+                )
+                used_model = candidate_model
+                break
+            except Exception as exc:
+                last_exc = exc
+                msg = str(exc).lower()
+                is_missing_model = "does not exist" in msg or "model_not_found" in msg
+                if is_missing_model and candidate_model != models_to_try[-1]:
+                    logger.warning("Configured image model %s unavailable (%s); retrying with %s", candidate_model, exc, models_to_try[-1])
+                    continue
+                logger.error("OpenAI image edit failed: %s", exc)
+                raise RuntimeError(f"OpenAI image generation failed: {exc}") from exc
 
-            validated = _validate_image_bytes(raw_out)
-            return ImageEditResult(
-                image_bytes=validated,
-                model_used=self.model,
-                latency_ms=(time.perf_counter() - start) * 1000,
-                estimated_cost_usd=0.04 if self.quality == "medium" else 0.02,
-                request_id=getattr(response, "_request_id", None),
-                fallback_used=False,
-            )
-        except Exception as exc:
-            logger.error("OpenAI image edit failed: %s", exc)
-            raise RuntimeError(f"OpenAI image generation failed: {exc}") from exc
+        if response is None or not getattr(response, "data", None):
+            if last_exc is not None:
+                raise RuntimeError(f"OpenAI image generation failed: {last_exc}") from last_exc
+            raise RuntimeError("OpenAI image response did not contain any image data")
+
+        item = response.data[0]
+        b64_val = getattr(item, "b64_json", None)
+        url_val = getattr(item, "url", None)
+        if isinstance(b64_val, str) and b64_val:
+            raw_out = base64.b64decode(b64_val)
+        elif isinstance(url_val, str) and url_val:
+            import httpx
+
+            async with httpx.AsyncClient(timeout=30.0) as http:
+                dl = await http.get(url_val)
+                dl.raise_for_status()
+                raw_out = dl.content
+        else:
+            raise RuntimeError("OpenAI image response contained neither b64_json nor url")
+
+        validated = _validate_image_bytes(raw_out)
+        return ImageEditResult(
+            image_bytes=validated,
+            model_used=used_model,
+            latency_ms=(time.perf_counter() - start) * 1000,
+            estimated_cost_usd=0.04 if self.quality == "medium" else 0.02,
+            request_id=getattr(response, "_request_id", None),
+            fallback_used=False,
+        )

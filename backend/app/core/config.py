@@ -49,7 +49,7 @@ class Settings(BaseSettings):
 
     # OpenAI Image Generation
     openai_api_key: str = ""
-    openai_image_model: str = "gpt-image-1"
+    openai_image_model: str = "gpt-image-2"
     openai_image_quality: str = "medium"
 
     # Embeddings

@@ -15,28 +15,18 @@ Compare ONLY the provided product records across price, shape, material, frame w
 Do not fabricate any specifications that are not present in the input JSON.
 """
 
-TRYON_EDIT_PROMPT_TEMPLATE = """TASK: Create a realistic virtual eyewear try-on edit.
-REFERENCE IMAGE 1: The user's original face photograph.
-REFERENCE IMAGE 2: The exact selected eyewear product image ({product_name}, {color} {material} {shape} frame).
+TRYON_EDIT_PROMPT_TEMPLATE = """TASK: Perform a strict, minimal virtual eyewear try-on edit.
+REFERENCE IMAGE 1: The user's exact face photograph.
+REFERENCE IMAGE 2: The exact selected eyewear frame ({product_name}, {color} {material} {shape} frame).
 INSTRUCTIONS:
-Place the exact eyewear frame from reference image 2 naturally on the user's face in reference image 1.
-Preserve:
-- Facial identity and facial structure
-- Skin tone and texture
-- Eye shape and position
-- Hair and hairstyle
-- Original background
-- Original lighting and camera angle
-Eyewear requirements:
-- Match the reference frame's shape and colour.
-- Preserve the bridge and temple design.
-- Align the frame naturally with both eyes.
-- Maintain realistic proportions and perspective.
-- Add natural shadows and reflections.
-Do not:
-- Change the person's identity.
-- Beautify or reshape the face.
-- Change the frame into a different design.
-- Add additional accessories.
-- Modify the background.
-OUTPUT: A photorealistic eyewear try-on image."""
+Place ONLY the exact eyewear frame from REFERENCE IMAGE 2 naturally onto the nose bridge and eyes of REFERENCE IMAGE 1.
+Strictly preserve from REFERENCE IMAGE 1 without modification:
+- Exact facial identity, expression, face shape, eyes, nose, lips, and skin tone/texture
+- Exact hair, clothing, camera angle, framing, lighting, and original background
+Strictly preserve from REFERENCE IMAGE 2:
+- Exact rim silhouette, colour, bridge geometry, hinges/rivets, temple arms, and lens tint/clarity
+Strictly forbid:
+- Any face beautification, smoothing, expression change, or identity drift
+- Any inventing or changing the frame into a different design
+- Any extra styling, dramatic relighting, colour grading, bokeh, glow, or added accessories
+OUTPUT: The exact original photograph wearing only the exact selected eyewear frame."""

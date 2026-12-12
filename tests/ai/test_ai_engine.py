@@ -426,4 +426,46 @@ async def test_frame_cutout_prefers_pregenerated_local_cutout(tmp_path):
     assert resolved == (expected, "image/png")
 
 
+@pytest.mark.asyncio
+async def test_openai_image_provider_falls_back_from_missing_model_to_gpt_image_2(monkeypatch):
+    import base64
+    import io
+    from types import SimpleNamespace
+
+    import openai
+    from PIL import Image
+
+    from ai_engine.providers.image_provider import OpenAIImageProvider
+
+    face_buf = io.BytesIO()
+    Image.new("RGB", (64, 64), (200, 170, 140)).save(face_buf, format="PNG")
+    frame_buf = io.BytesIO()
+    Image.new("RGBA", (64, 24), (20, 20, 20, 255)).save(frame_buf, format="PNG")
+    out_buf = io.BytesIO()
+    Image.new("RGB", (64, 64), (200, 170, 140)).save(out_buf, format="PNG")
+    out_b64 = base64.b64encode(out_buf.getvalue()).decode()
+
+    calls = []
+
+    class _FakeImages:
+        async def edit(self, *, model, image, prompt, quality):
+            calls.append((model, len(image) if isinstance(image, list) else 1))
+            if model == "gpt-image-1":
+                raise RuntimeError("Error code: 400 - The model 'gpt-image-1' does not exist.")
+            return SimpleNamespace(data=[SimpleNamespace(b64_json=out_b64, url=None)], _request_id="req_123")
+
+    class _FakeClient:
+        def __init__(self, **kwargs):
+            self.images = _FakeImages()
+
+    monkeypatch.setattr(openai, "AsyncOpenAI", _FakeClient)
+
+    provider = OpenAIImageProvider(api_key="sk-test", model="gpt-image-1", quality="medium")
+    res = await provider.edit_image(face_buf.getvalue(), frame_buf.getvalue(), "Place frame on face")
+    assert res.model_used == "gpt-image-2"
+    assert res.fallback_used is False
+    assert calls == [("gpt-image-1", 2), ("gpt-image-2", 2)]
+
+
+
 
