@@ -444,31 +444,33 @@ export function Home() {
             <div
               key={rowIdx}
               className={`grid gap-6 ${
-                rowIdx === 0
-                  ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)]"
-                  : "lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]"
+                row.every((c) => c.fullBleed)
+                  ? "lg:grid-cols-2"
+                  : rowIdx === 0
+                    ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)]"
+                    : "lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]"
               }`}
             >
               {row.map((card) =>
                 card.fullBleed ? (
                   <div
                     key={card.title}
-                    className="group relative flex min-h-[380px] flex-col justify-end overflow-hidden rounded-[10px] bg-[#1A1A1A] lg:min-h-[450px]"
+                    className="group relative flex min-h-[360px] flex-col justify-end overflow-hidden rounded-[10px] bg-[#1A1A1A] lg:min-h-[410px]"
                   >
                     <img
                       src={card.image}
                       alt={card.alt}
                       className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.9)_0%,rgba(0,0,0,0.55)_42%,transparent_72%)]" />
-                    <div className="relative z-10 flex flex-wrap items-end justify-between gap-6 p-6 sm:p-8">
-                      <div className="max-w-md space-y-2.5">
-                        <h3 className="text-xl font-medium text-white sm:text-2xl">{card.title}</h3>
+                    <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.9)_0%,rgba(0,0,0,0.52)_40%,transparent_70%)]" />
+                    <div className="relative z-10 flex flex-wrap items-end justify-between gap-4 p-6 sm:p-7">
+                      <div className="max-w-[340px] space-y-2">
+                        <h3 className="text-xl font-medium text-white sm:text-[22px]">{card.title}</h3>
                         <p className="text-sm leading-relaxed text-white/85">{card.desc}</p>
                       </div>
                       <Link
                         to={card.to}
-                        className="inline-flex h-12 shrink-0 items-center justify-center rounded-[10px] border border-white/60 bg-white/15 px-5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-[#1A1A1A]"
+                        className="inline-flex h-11 shrink-0 items-center justify-center rounded-[10px] border border-white/60 bg-white/15 px-5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-[#1A1A1A]"
                       >
                         {card.cta}
                       </Link>
