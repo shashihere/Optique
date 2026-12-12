@@ -69,6 +69,10 @@ describe("Optique App", () => {
     expect(screen.getByText("Optique AI Studio")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Subscribe" })).toBeInTheDocument();
     expect(await screen.findAllByText(mockProduct.name)).not.toHaveLength(0);
+    const stylistLinks = screen.getAllByRole("link", { name: "Try AI Stylist" });
+    expect(stylistLinks.length).toBeGreaterThanOrEqual(2);
+    stylistLinks.forEach((link) => expect(link).toHaveAttribute("href", "/stylist"));
+    expect(screen.getByRole("link", { name: "Shop the Collection" })).toHaveAttribute("href", "/shop");
     expect(screen.getByRole("link", { name: /Discover Your Style/i })).toHaveAttribute("href", "/stylist");
 
     fireEvent.click(screen.getByRole("tab", { name: "Face Proportions" }));

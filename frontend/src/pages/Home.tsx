@@ -285,38 +285,58 @@ export function Home() {
 
   return (
     <div className="bg-white text-[#1A1A1A]">
-      {/* 1. Architectural Hero Stage */}
+      {/* 1. Editorial Banner + Quick Fit Strip */}
       <section className="px-0 pt-2 sm:px-4">
-        <div className="mx-auto max-w-[1512px] overflow-hidden bg-[#F5F4F0] px-4 pt-14 sm:rounded-[11px] sm:px-8 sm:pt-16 lg:pt-20">
-          <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+        <div className="mx-auto max-w-[1512px] overflow-hidden bg-[#F5F4F0] sm:rounded-[11px]">
+          <div className="relative w-full">
+            <img
+              src="/images/optique-hero-banner.jpg"
+              alt="From Conversation to curation — AI-powered eyewear recommendations that match your style"
+              className="block h-auto w-full select-none"
+            />
+            <Link
+              to="/stylist"
+              aria-label="Try AI Stylist"
+              style={{ left: "4.4%", top: "67.8%", width: "16.4%", height: "6.8%" }}
+              className="absolute rounded-full transition-colors duration-150 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/90"
+            />
+            <Link
+              to="/shop"
+              aria-label="Shop the Collection"
+              style={{ left: "78.0%", top: "91.8%", width: "19.0%", height: "6.8%" }}
+              className="absolute rounded-md transition-colors duration-150 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/90"
+            />
+          </div>
+
+          <div className="mx-auto flex max-w-5xl flex-col items-center px-4 py-10 text-center sm:px-8 sm:py-12">
             <p className="text-xs font-medium text-[#492FFB] sm:text-sm">
               Optique · From conversation to{" "}
               <span className="font-cursive text-[1.25em]">curation</span>
             </p>
-            <h1 className="mt-3 text-4xl font-normal leading-[1.08] tracking-[-0.03em] text-[#1A1A1A] sm:text-6xl lg:text-[72px]">
+            <h1 className="mt-2.5 text-3xl font-normal leading-[1.1] tracking-[-0.03em] text-[#1A1A1A] sm:text-5xl lg:text-6xl">
               Find frames that{" "}
               <span className="font-cursive px-1 text-[1.14em] text-[#492FFB]">feel like you.</span>
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#474747] sm:text-xl sm:leading-[1.5]">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#474747] sm:text-lg">
               Guided eyewear fitting combining catalog-grounded frame recommendations, facial
               proportion heuristics, and canvas virtual try-on.
             </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
                 to="/stylist"
-                className="inline-flex h-14 items-center gap-2 rounded-[11px] bg-[linear-gradient(to_right,#492ffb,#7146ff)] px-6 text-sm font-medium text-white transition-all hover:bg-[linear-gradient(to_right,#544fff,#7d63ff)] sm:text-base"
+                className="inline-flex h-12 items-center gap-2 rounded-[11px] bg-[linear-gradient(to_right,#492ffb,#7146ff)] px-6 text-sm font-medium text-white transition-all hover:bg-[linear-gradient(to_right,#544fff,#7d63ff)]"
               >
                 Discover Your Style
                 <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
               </Link>
               <Link
                 to="/shop"
-                className="inline-flex h-14 items-center rounded-[11px] border border-[#D5D5D5] bg-white px-6 text-sm font-medium text-[#1A1A1A] transition-colors hover:bg-[#F1F1F1] sm:text-base"
+                className="inline-flex h-12 items-center rounded-[11px] border border-[#D5D5D5] bg-white px-6 text-sm font-medium text-[#1A1A1A] transition-colors hover:bg-[#F1F1F1]"
               >
                 Browse Catalogue
               </Link>
             </div>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-[#535353]">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-[#535353]">
               <Link to="/face-analysis" className="inline-flex items-center gap-1.5 hover:text-[#1A1A1A]">
                 <ScanFace className="h-4 w-4 text-[#492FFB]" strokeWidth={1.75} /> Face Shape Scan
               </Link>
@@ -324,14 +344,6 @@ export function Home() {
                 <Camera className="h-4 w-4 text-[#492FFB]" strokeWidth={1.75} /> Virtual Try-On
               </Link>
             </div>
-          </div>
-
-          <div className="mx-auto mt-10 max-w-5xl overflow-hidden rounded-t-[10px] border border-b-0 border-black/10 bg-white shadow-[0_24px_40px_-16px_rgba(0,0,0,0.12)]">
-            <img
-              src="/images/hero-eyewear.jpg"
-              alt="Matte black and tortoise optical frames arranged on stone"
-              className="aspect-[16/9] max-h-[420px] w-full object-cover"
-            />
           </div>
         </div>
       </section>
