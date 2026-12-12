@@ -68,8 +68,8 @@ const STUDIO_PANELS: Record<
       desc: "Explore balanced acetate silhouettes tuned for all-day prescription comfort and clean temple proportions.",
       cta: "Shop Eyeglasses",
       to: "/shop?category=eyeglasses",
-      image: "/images/flexi-eyewear.jpg",
-      alt: "Everyday lightweight acetate eyewear",
+      image: "/images/acetate-essentials.jpg",
+      alt: "Tortoiseshell acetate eyeglasses resting on a stone block with comfort feature icons",
     },
     {
       title: "Side-by-Side Spec Comparison",
@@ -397,46 +397,48 @@ export function Home() {
       </section>
 
       {/* 3. Tabbed AI Optical Studio Solution */}
-      <section className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-lg font-medium text-[#A8724B] sm:text-xl">Optique AI Studio</p>
-          <h2 className="mt-1 text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-[#1A1A1A] sm:text-[42px]">
-            Everything you need for{" "}
-            <span className="font-cursive text-[1.14em] text-[#A8724B]">the right fit</span>
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#6B6B6B] sm:text-xl">
-            Curate frames by silhouette, proportion ratio, and live canvas preview — all grounded in
-            real frame specs.
-          </p>
+      <section className="py-16 lg:py-24">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-lg font-medium text-[#A8724B] sm:text-xl">Optique AI Studio</p>
+            <h2 className="mt-1 text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-[#1A1A1A] sm:text-[42px]">
+              Everything you need for{" "}
+              <span className="font-cursive text-[1.14em] text-[#A8724B]">the right fit</span>
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#6B6B6B] sm:text-xl">
+              Curate frames by silhouette, proportion ratio, and live canvas preview — all grounded in
+              real frame specs.
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Optical studio modes"
+            className="mx-auto mt-10 flex max-w-[600px] rounded-[10px] bg-[#F2F2F2] p-0.5"
+          >
+            {STUDIO_TABS.map((tab) => {
+              const selected = activeTab === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActiveTab(tab.key)}
+                  className={`min-h-[40px] flex-1 rounded-[9px] px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm cursor-pointer ${
+                    selected
+                      ? "border border-[#D6D6D6] bg-white text-[#1A1A1A]"
+                      : "border border-transparent text-[#6B6B6B] hover:text-[#1A1A1A]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Optical studio modes"
-          className="mx-auto mt-10 flex max-w-[600px] rounded-[10px] bg-[#F2F2F2] p-0.5"
-        >
-          {STUDIO_TABS.map((tab) => {
-            const selected = activeTab === tab.key;
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                onClick={() => setActiveTab(tab.key)}
-                className={`min-h-[40px] flex-1 rounded-[9px] px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm cursor-pointer ${
-                  selected
-                    ? "border border-[#D6D6D6] bg-white text-[#1A1A1A]"
-                    : "border border-transparent text-[#6B6B6B] hover:text-[#1A1A1A]"
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2">
+        <div className="mt-12 grid w-full grid-cols-1 sm:grid-cols-2">
           {activeCards.map((card) => (
             <Link
               key={card.title}
@@ -449,8 +451,8 @@ export function Home() {
                 className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
               />
               <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0.28)_26%,transparent_52%)]" />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-7">
-                <div className="min-w-0 max-w-[360px]">
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-8">
+                <div className="min-w-0 max-w-[440px]">
                   <h3 className="text-lg font-medium leading-snug text-white sm:text-[22px]">
                     {card.title}
                   </h3>
