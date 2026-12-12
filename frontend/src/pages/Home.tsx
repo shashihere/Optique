@@ -44,6 +44,7 @@ const STUDIO_PANELS: Record<
     to: string;
     image: string;
     alt: string;
+    fullBleed?: boolean;
   }[]
 > = {
   stylist: [
@@ -54,6 +55,7 @@ const STUDIO_PANELS: Record<
       to: "/stylist",
       image: "/images/conversational-matching.jpg",
       alt: "Optique AI Stylist conversation recommending rectangular eyeglasses next to tortoise frames",
+      fullBleed: true,
     },
     {
       title: "Bridge & Lens Width Filtering",
@@ -437,55 +439,65 @@ export function Home() {
         </div>
 
         <div className="mt-12 space-y-6">
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)]">
-            {activeCards.slice(0, 2).map((card) => (
-              <div
-                key={card.title}
-                className="flex flex-col overflow-hidden rounded-[10px] bg-[#F5F4F0]"
-              >
-                <div className="aspect-[4/3] w-full overflow-hidden lg:h-[290px] lg:aspect-auto">
-                  <img src={card.image} alt={card.alt} className="h-full w-full object-cover" />
-                </div>
-                <div className="flex flex-1 flex-wrap items-end justify-between gap-6 p-6 sm:p-8">
-                  <div className="max-w-md space-y-3">
-                    <h3 className="text-xl font-medium text-[#1A1A1A]">{card.title}</h3>
-                    <p className="text-sm leading-relaxed text-[#6B6B6B]">{card.desc}</p>
-                  </div>
-                  <Link
-                    to={card.to}
-                    className="inline-flex h-12 shrink-0 items-center justify-center rounded-[10px] px-5 text-sm font-medium text-[#1A1A1A] shadow-[inset_0_0_0_1px_#D1D0CD] transition-colors hover:bg-black/5"
+          {[activeCards.slice(0, 2), activeCards.slice(2, 4)].map((row, rowIdx) => (
+            <div
+              key={rowIdx}
+              className={`grid gap-6 ${
+                rowIdx === 0
+                  ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)]"
+                  : "lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]"
+              }`}
+            >
+              {row.map((card) =>
+                card.fullBleed ? (
+                  <div
+                    key={card.title}
+                    className="group relative flex min-h-[380px] flex-col justify-end overflow-hidden rounded-[10px] bg-[#1A1A1A] lg:min-h-[450px]"
                   >
-                    {card.cta}
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]">
-            {activeCards.slice(2, 4).map((card) => (
-              <div
-                key={card.title}
-                className="flex flex-col overflow-hidden rounded-[10px] bg-[#F5F4F0]"
-              >
-                <div className="aspect-[4/3] w-full overflow-hidden lg:h-[290px] lg:aspect-auto">
-                  <img src={card.image} alt={card.alt} className="h-full w-full object-cover" />
-                </div>
-                <div className="flex flex-1 flex-wrap items-end justify-between gap-6 p-6 sm:p-8">
-                  <div className="max-w-md space-y-3">
-                    <h3 className="text-xl font-medium text-[#1A1A1A]">{card.title}</h3>
-                    <p className="text-sm leading-relaxed text-[#6B6B6B]">{card.desc}</p>
+                    <img
+                      src={card.image}
+                      alt={card.alt}
+                      className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                    <div className="relative z-10 flex flex-wrap items-end justify-between gap-6 p-6 sm:p-8">
+                      <div className="max-w-md space-y-2.5">
+                        <h3 className="text-xl font-medium text-white sm:text-2xl">{card.title}</h3>
+                        <p className="text-sm leading-relaxed text-white/85">{card.desc}</p>
+                      </div>
+                      <Link
+                        to={card.to}
+                        className="inline-flex h-12 shrink-0 items-center justify-center rounded-[10px] border border-white/60 bg-white/15 px-5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-[#1A1A1A]"
+                      >
+                        {card.cta}
+                      </Link>
+                    </div>
                   </div>
-                  <Link
-                    to={card.to}
-                    className="inline-flex h-12 shrink-0 items-center justify-center rounded-[10px] px-5 text-sm font-medium text-[#1A1A1A] shadow-[inset_0_0_0_1px_#D1D0CD] transition-colors hover:bg-black/5"
+                ) : (
+                  <div
+                    key={card.title}
+                    className="flex flex-col overflow-hidden rounded-[10px] bg-[#F5F4F0]"
                   >
-                    {card.cta}
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
+                    <div className="aspect-[4/3] w-full overflow-hidden lg:h-[290px] lg:aspect-auto">
+                      <img src={card.image} alt={card.alt} className="h-full w-full object-cover" />
+                    </div>
+                    <div className="flex flex-1 flex-wrap items-end justify-between gap-6 p-6 sm:p-8">
+                      <div className="max-w-md space-y-3">
+                        <h3 className="text-xl font-medium text-[#1A1A1A]">{card.title}</h3>
+                        <p className="text-sm leading-relaxed text-[#6B6B6B]">{card.desc}</p>
+                      </div>
+                      <Link
+                        to={card.to}
+                        className="inline-flex h-12 shrink-0 items-center justify-center rounded-[10px] px-5 text-sm font-medium text-[#1A1A1A] shadow-[inset_0_0_0_1px_#D1D0CD] transition-colors hover:bg-black/5"
+                      >
+                        {card.cta}
+                      </Link>
+                    </div>
+                  </div>
+                )
+              )}
+            </div>
+          ))}
         </div>
       </section>
 
