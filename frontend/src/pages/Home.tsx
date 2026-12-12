@@ -62,8 +62,9 @@ const STUDIO_PANELS: Record<
       desc: "Filter live silhouettes by millimeter lens width, bridge size, frame material, and price range.",
       cta: "Browse Catalogue",
       to: "/shop",
-      image: "/images/stello-eyewear.jpg",
-      alt: "Minimalist titanium and wire eyeglasses",
+      image: "/images/bridge-lens-filtering.jpg",
+      alt: "Bridge Fit and Lens Type eyewear filter interface",
+      fullBleed: true,
     },
     {
       title: "Everyday Acetate Essentials",
@@ -459,7 +460,7 @@ export function Home() {
                       alt={card.alt}
                       className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
+                    <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.9)_0%,rgba(0,0,0,0.55)_42%,transparent_72%)]" />
                     <div className="relative z-10 flex flex-wrap items-end justify-between gap-6 p-6 sm:p-8">
                       <div className="max-w-md space-y-2.5">
                         <h3 className="text-xl font-medium text-white sm:text-2xl">{card.title}</h3>
