@@ -285,30 +285,41 @@ export function Home() {
 
   return (
     <div className="bg-white text-[#1A1A1A]">
-      {/* 1. Editorial Banner + Quick Fit Strip */}
-      <section className="px-0 pt-2 sm:px-4">
-        <div className="mx-auto max-w-[1512px] overflow-hidden bg-[#F5F4F0] sm:rounded-[11px]">
-          <div className="relative w-full">
-            <img
-              src="/images/optique-hero-banner.jpg"
-              alt="From Conversation to curation — AI-powered eyewear recommendations that match your style"
-              className="block h-auto w-full select-none"
-            />
-            <Link
-              to="/stylist"
-              aria-label="Try AI Stylist"
-              style={{ left: "4.4%", top: "67.8%", width: "16.4%", height: "6.8%" }}
-              className="absolute rounded-full transition-colors duration-150 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/90"
-            />
-            <Link
-              to="/shop"
-              aria-label="Shop the Collection"
-              style={{ left: "78.0%", top: "91.8%", width: "19.0%", height: "6.8%" }}
-              className="absolute rounded-md transition-colors duration-150 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/90"
-            />
-          </div>
+      {/* 1. Full-Screen Editorial Banner + Coded Action Buttons */}
+      <section className="w-full bg-[#F5F4F0]">
+        <div className="relative w-full overflow-hidden bg-[#1A1A1A] aspect-[16/9] md:aspect-auto md:h-[calc(100svh-6.75rem)] md:min-h-[500px] md:max-h-[840px]">
+          <img
+            src="/images/optique-hero-banner.jpg"
+            alt="From Conversation to curation — AI-powered eyewear recommendations that match your style"
+            className="block h-full w-full select-none object-cover object-center"
+          />
 
-          <div className="mx-auto flex max-w-5xl flex-col items-center px-4 py-10 text-center sm:px-8 sm:py-12">
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+
+          <Link
+            to="/stylist"
+            className="group absolute left-[4.4%] top-[66%] inline-flex items-center gap-2 rounded-full border border-white/75 bg-white/10 px-3.5 py-1.5 text-[11px] font-medium text-white backdrop-blur-sm transition-all duration-200 hover:border-white hover:bg-white hover:text-[#1A1A1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-5 sm:py-2.5 sm:text-sm"
+          >
+            <span>Try AI Stylist</span>
+            <ArrowRight
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 sm:h-4 sm:w-4"
+              strokeWidth={1.75}
+            />
+          </Link>
+
+          <Link
+            to="/shop"
+            className="group absolute bottom-[5%] right-[3.4%] inline-flex items-center gap-2 border-b border-white/80 pb-1 text-xs font-medium text-white transition-all duration-200 hover:border-white hover:text-[#E5ED49] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:text-sm"
+          >
+            <span>Shop the Collection</span>
+            <ArrowRight
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 sm:h-4 sm:w-4"
+              strokeWidth={1.75}
+            />
+          </Link>
+        </div>
+
+        <div className="mx-auto flex max-w-5xl flex-col items-center px-4 py-10 text-center sm:px-8 sm:py-12">
             <p className="text-xs font-medium text-[#492FFB] sm:text-sm">
               Optique · From conversation to{" "}
               <span className="font-cursive text-[1.25em]">curation</span>
@@ -345,7 +356,6 @@ export function Home() {
               </Link>
             </div>
           </div>
-        </div>
       </section>
 
       {/* 2. Frame Silhouette Showcase Panel */}
