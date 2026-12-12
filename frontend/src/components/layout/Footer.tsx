@@ -58,7 +58,7 @@ export function Footer() {
                       >
                         <span>{item.label}</span>
                         {item.badge && (
-                          <span className="rounded bg-[#6B62FF] px-1.5 py-0.5 text-[10px] font-medium leading-none text-white">
+                          <span className="rounded bg-[#A8724B] px-1.5 py-0.5 text-[10px] font-medium leading-none text-white">
                             {item.badge}
                           </span>
                         )}
@@ -97,7 +97,7 @@ export function Footer() {
             <span className="font-semibold">Optique</span>
             <span className="text-[#707070]">
               · From conversation to{" "}
-              <span className="font-cursive text-[15px] text-[#492FFB]">curation</span>
+              <span className="font-cursive text-[15px] text-[#A8724B]">curation</span>
             </span>
           </div>
           <p className="max-w-xl leading-relaxed">

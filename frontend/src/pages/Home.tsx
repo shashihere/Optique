@@ -320,13 +320,13 @@ export function Home() {
         </div>
 
         <div className="mx-auto flex max-w-5xl flex-col items-center px-4 py-10 text-center sm:px-8 sm:py-12">
-            <p className="text-xs font-medium text-[#492FFB] sm:text-sm">
+            <p className="text-xs font-medium text-[#A8724B] sm:text-sm">
               Optique · From conversation to{" "}
               <span className="font-cursive text-[1.25em]">curation</span>
             </p>
             <h1 className="mt-2.5 text-3xl font-normal leading-[1.1] tracking-[-0.03em] text-[#1A1A1A] sm:text-5xl lg:text-6xl">
               Find frames that{" "}
-              <span className="font-cursive px-1 text-[1.14em] text-[#492FFB]">feel like you.</span>
+              <span className="font-cursive px-1 text-[1.14em] text-[#A8724B]">feel like you.</span>
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#474747] sm:text-lg">
               Guided eyewear fitting combining catalog-grounded frame recommendations, facial
@@ -335,7 +335,7 @@ export function Home() {
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
                 to="/stylist"
-                className="inline-flex h-12 items-center gap-2 rounded-[11px] bg-[linear-gradient(to_right,#492ffb,#7146ff)] px-6 text-sm font-medium text-white transition-all hover:bg-[linear-gradient(to_right,#544fff,#7d63ff)]"
+                className="inline-flex h-12 items-center gap-2 rounded-[11px] bg-[linear-gradient(to_right,#a66d46,#c98e63)] px-6 text-sm font-medium text-white transition-all hover:bg-[linear-gradient(to_right,#b57b52,#d6a17c)]"
               >
                 Discover Your Style
                 <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
@@ -349,10 +349,10 @@ export function Home() {
             </div>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-[#535353]">
               <Link to="/face-analysis" className="inline-flex items-center gap-1.5 hover:text-[#1A1A1A]">
-                <ScanFace className="h-4 w-4 text-[#492FFB]" strokeWidth={1.75} /> Face Shape Scan
+                <ScanFace className="h-4 w-4 text-[#A8724B]" strokeWidth={1.75} /> Face Shape Scan
               </Link>
               <Link to="/try-on" className="inline-flex items-center gap-1.5 hover:text-[#1A1A1A]">
-                <Camera className="h-4 w-4 text-[#492FFB]" strokeWidth={1.75} /> Virtual Try-On
+                <Camera className="h-4 w-4 text-[#A8724B]" strokeWidth={1.75} /> Virtual Try-On
               </Link>
             </div>
           </div>
@@ -365,7 +365,7 @@ export function Home() {
             <div>
               <h2 className="text-2xl font-normal leading-[1.3] text-[#1A1A1A]">
                 Browse by{" "}
-                <span className="font-cursive text-[1.18em] text-[#492FFB]">Frame Shape</span>{" "}
+                <span className="font-cursive text-[1.18em] text-[#A8724B]">Frame Shape</span>{" "}
                 across <strong className="font-medium">live Lenskart silhouettes</strong>
               </h2>
             </div>
@@ -382,7 +382,7 @@ export function Home() {
               <Link
                 key={shape.slug}
                 to={`/shop?shape=${shape.slug}`}
-                className="group flex flex-col items-center justify-center rounded-[6px] bg-white p-4 transition-colors hover:bg-[#FFFFFF]/90 hover:shadow-[inset_0_0_0_1px_rgba(73,47,251,0.35)]"
+                className="group flex flex-col items-center justify-center rounded-[6px] bg-white p-4 transition-colors hover:bg-[#FFFFFF]/90 hover:shadow-[inset_0_0_0_1px_rgba(181,123,82,0.45)]"
               >
                 <img
                   src={shape.asset}
@@ -399,10 +399,10 @@ export function Home() {
       {/* 3. Tabbed AI Optical Studio Solution */}
       <section className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-lg font-medium text-[#492FFB] sm:text-xl">Optique AI Studio</p>
+          <p className="text-lg font-medium text-[#A8724B] sm:text-xl">Optique AI Studio</p>
           <h2 className="mt-1 text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-[#1A1A1A] sm:text-[42px]">
             Everything you need for{" "}
-            <span className="font-cursive text-[1.14em] text-[#492FFB]">the right fit</span>
+            <span className="font-cursive text-[1.14em] text-[#A8724B]">the right fit</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#6B6B6B] sm:text-xl">
             Curate frames by silhouette, proportion ratio, and live canvas preview — all grounded in
@@ -507,7 +507,7 @@ export function Home() {
                 onChange={(e) => setQuickQuery(e.target.value)}
                 placeholder="e.g. matte black titanium round"
                 aria-label="Search eyewear frames"
-                className="h-12 flex-1 rounded-[10px] border border-[#D6D6D6] bg-white px-4 text-sm font-medium text-[#1A1A1A] placeholder:text-[#8C8C8C] focus:border-[#492FFB] focus:outline-none focus:ring-2 focus:ring-[#492FFB]/15"
+                className="h-12 flex-1 rounded-[10px] border border-[#D6D6D6] bg-white px-4 text-sm font-medium text-[#1A1A1A] placeholder:text-[#8C8C8C] focus:border-[#B57B52] focus:outline-none focus:ring-2 focus:ring-[#B57B52]/20"
               />
               <button
                 type="submit"
@@ -538,7 +538,7 @@ export function Home() {
         <section className="mx-auto max-w-[1280px] px-4 pt-14 sm:px-6 lg:px-8">
           <div className="flex items-baseline justify-between gap-4">
             <div>
-              <p className="text-sm font-medium text-[#492FFB]">Live Catalogue</p>
+              <p className="text-sm font-medium text-[#A8724B]">Live Catalogue</p>
               <h2 className="mt-1 text-2xl font-medium text-[#1A1A1A] sm:text-3xl">
                 Featured Eyewear
               </h2>
@@ -562,7 +562,7 @@ export function Home() {
         <section className="mx-auto max-w-[1280px] px-4 pt-14 sm:px-6 lg:px-8">
           <div className="flex items-baseline justify-between gap-4">
             <div>
-              <p className="text-sm font-medium text-[#492FFB]">AI Stylist Picks</p>
+              <p className="text-sm font-medium text-[#A8724B]">AI Stylist Picks</p>
               <h2 className="mt-1 text-2xl font-medium text-[#1A1A1A] sm:text-3xl">
                 Personalized Recommendations
               </h2>
@@ -585,10 +585,10 @@ export function Home() {
       {/* 6. Solutions by Optical Need */}
       <section className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-lg font-medium text-[#492FFB] sm:text-xl">Curated by Need</p>
+          <p className="text-lg font-medium text-[#A8724B] sm:text-xl">Curated by Need</p>
           <h2 className="mt-1 text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-[#1A1A1A] sm:text-[42px]">
             Built for how you{" "}
-            <span className="font-cursive text-[1.14em] text-[#492FFB]">wear your frames</span>
+            <span className="font-cursive text-[1.14em] text-[#A8724B]">wear your frames</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#6B6B6B] sm:text-xl">
             From daily prescription opticals to blue-light studio lenses and polarized sunwear.
@@ -621,7 +621,7 @@ export function Home() {
                   className={
                     card.dark
                       ? "inline-flex h-12 w-fit items-center rounded-[10px] bg-[linear-gradient(to_right,#e5ed49,#fdffd5)] px-5 text-sm font-medium text-black transition-all hover:bg-[linear-gradient(to_right,#edf280,#feffea)]"
-                      : "inline-flex h-12 w-fit items-center rounded-[10px] bg-[linear-gradient(to_right,#492ffb,#7146ff)] px-5 text-sm font-medium text-white transition-all hover:bg-[linear-gradient(to_right,#544fff,#7d63ff)]"
+                      : "inline-flex h-12 w-fit items-center rounded-[10px] bg-[linear-gradient(to_right,#a66d46,#c98e63)] px-5 text-sm font-medium text-white transition-all hover:bg-[linear-gradient(to_right,#b57b52,#d6a17c)]"
                   }
                 >
                   {card.cta}
@@ -639,10 +639,10 @@ export function Home() {
       {/* 7. 4-Step Optical Fitting Accordion */}
       <section className="mx-auto max-w-[1280px] px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
         <div className="max-w-3xl">
-          <p className="text-lg font-medium text-[#492FFB] sm:text-xl">How Optique Works</p>
+          <p className="text-lg font-medium text-[#A8724B] sm:text-xl">How Optique Works</p>
           <h2 className="mt-1 text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-[#1A1A1A] sm:text-[42px]">
             From first prompt to{" "}
-            <span className="font-cursive text-[1.14em] text-[#492FFB]">confident fit</span>{" "}
+            <span className="font-cursive text-[1.14em] text-[#A8724B]">confident fit</span>{" "}
             in four clear steps
           </h2>
         </div>
@@ -659,7 +659,7 @@ export function Home() {
                   }`}
                 >
                   <span
-                    className={`absolute bottom-0 left-0 top-0 w-[2px] bg-[#492FFB] transition-opacity ${
+                    className={`absolute bottom-0 left-0 top-0 w-[2px] bg-[#B57B52] transition-opacity ${
                       selected ? "opacity-100" : "opacity-0"
                     }`}
                   />
@@ -671,7 +671,7 @@ export function Home() {
                       selected ? "text-[#1A1A1A]" : "text-[#6B6B6B] hover:bg-black/5 hover:text-[#1A1A1A]"
                     }`}
                   >
-                    <span className={selected ? "text-[#492FFB]" : "text-[#8A8A8A]"}>
+                    <span className={selected ? "text-[#A8724B]" : "text-[#8A8A8A]"}>
                       {step.number}
                     </span>
                     <span>{step.title}</span>
@@ -680,7 +680,7 @@ export function Home() {
                     <ul className="space-y-2 pb-4 pl-12 pr-4 text-sm leading-relaxed text-[#6B6B6B]">
                       {step.bullets.map((bullet) => (
                         <li key={bullet} className="flex items-start gap-2">
-                          <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-[#492FFB]" />
+                          <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-[#A8724B]" />
                           <span>{bullet}</span>
                         </li>
                       ))}
@@ -706,7 +706,7 @@ export function Home() {
         <div className="mx-auto max-w-[1280px]">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <p className="text-lg font-medium text-[#6369FF] sm:text-xl">
+              <p className="text-lg font-medium text-[#D6A17C] sm:text-xl">
                 Privacy & Transparency
               </p>
               <h2 className="mt-1 text-3xl font-normal leading-[1.1] tracking-[-0.02em] sm:text-[42px]">
@@ -749,7 +749,7 @@ export function Home() {
 
       {/* 9. Gradient Final CTA + Dispatches Subscribe */}
       <section className="px-0 pt-12 pb-16 sm:px-4">
-        <div className="mx-auto flex min-h-[520px] max-w-[1512px] flex-col items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#010518_0%,#041031_15.16%,#12346b_40.38%,#265b9e_57.21%,#81b7e6_83.17%,#e7f7ff_100%)] px-4 py-16 text-center text-white sm:rounded-[10px] sm:px-8">
+        <div className="mx-auto flex min-h-[520px] max-w-[1512px] flex-col items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#1A1410_0%,#2E2118_18%,#5C3F2B_44%,#8F6243_68%,#C99974_88%,#F2E4D7_100%)] px-4 py-16 text-center text-white sm:rounded-[10px] sm:px-8">
           <Compass className="mb-4 h-7 w-7 text-[#E5ED49]" strokeWidth={1.5} />
           <h2 className="max-w-3xl text-3xl font-normal leading-[1.1] tracking-[-0.02em] sm:text-[50px]">
             Start fitting frames built for{" "}

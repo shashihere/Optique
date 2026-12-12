@@ -40,7 +40,7 @@ export function Navbar() {
         <div className="relative flex min-h-[44px] items-center justify-center bg-[#1A1A1A] px-10 py-2 text-xs text-white sm:text-sm">
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center">
             <span className="inline-flex items-center gap-2 font-medium">
-              <span className="h-2.5 w-2.5 rounded-full bg-[linear-gradient(135deg,#7046ff,#492fff)]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[linear-gradient(135deg,#d6a17c,#a8724b)]" />
               New
             </span>
             <span className="text-white/90">
@@ -90,7 +90,7 @@ export function Navbar() {
               </span>
               <span className="hidden text-xs font-normal text-[#6B6B6B] xl:inline-block">
                 From conversation to{" "}
-                <span className="font-cursive text-[15px] text-[#492FFB]">curation</span>
+                <span className="font-cursive text-[15px] text-[#A8724B]">curation</span>
               </span>
             </Link>
 
@@ -123,7 +123,7 @@ export function Navbar() {
               <Scale className="h-4 w-4 text-[#6B6B6B]" strokeWidth={1.5} />
               <span className="hidden sm:inline">Compare</span>
               {compareIds.length > 0 && (
-                <span className="font-mono text-xs tabular-nums text-[#492FFB]">
+                <span className="font-mono text-xs tabular-nums text-[#A8724B]">
                   {compareIds.length}
                 </span>
               )}
@@ -136,7 +136,7 @@ export function Navbar() {
             >
               <Heart className="h-4 w-4 text-[#6B6B6B]" strokeWidth={1.5} />
               {wishlistIds.length > 0 && (
-                <span className="font-mono text-xs tabular-nums text-[#492FFB]">
+                <span className="font-mono text-xs tabular-nums text-[#A8724B]">
                   {wishlistIds.length}
                 </span>
               )}
