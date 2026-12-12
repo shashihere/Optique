@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { AlertCircle, ArrowRight, CheckCircle2, ScanFace, Trash2, Upload } from "lucide-react";
 import { api } from "@/services/api";
 import { useAuth } from "@/contexts/AuthContext";
+import { useCachedState } from "@/contexts/PageStateContext";
 import type { FaceAnalysisResult } from "@/types";
 import { Badge, Button, Card, Select } from "@/components/ui/primitives";
 
@@ -10,11 +11,11 @@ const SHAPES = ["oval", "round", "square", "heart", "diamond", "oblong"];
 
 export function FaceAnalysis() {
   const { user } = useAuth();
-  const [file, setFile] = useState<File | null>(null);
-  const [previewSrc, setPreviewSrc] = useState<string | null>(null);
-  const [saveConsent, setSaveConsent] = useState(false);
-  const [result, setResult] = useState<FaceAnalysisResult | null>(null);
-  const [history, setHistory] = useState<FaceAnalysisResult[]>([]);
+  const [file, setFile] = useCachedState<File | null>("face.file", null);
+  const [previewSrc, setPreviewSrc] = useCachedState<string | null>("face.previewSrc", null);
+  const [saveConsent, setSaveConsent] = useCachedState("face.saveConsent", false);
+  const [result, setResult] = useCachedState<FaceAnalysisResult | null>("face.result", null);
+  const [history, setHistory] = useCachedState<FaceAnalysisResult[]>("face.history", []);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -26,7 +27,9 @@ export function FaceAnalysis() {
   };
 
   useEffect(() => {
-    void loadHistory();
+    if (user && history.length === 0) {
+      void loadHistory();
+    }
   }, [user]);
 
   const handleAnalyze = async () => {

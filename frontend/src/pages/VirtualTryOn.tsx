@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { Camera, RotateCcw, Search, Trash2, Upload } from "lucide-react";
 import { api } from "@/services/api";
 import { useAuth } from "@/contexts/AuthContext";
+import { useCachedState } from "@/contexts/PageStateContext";
 import type { Product, TryOnAlignment, TryOnSession } from "@/types";
 import { formatINR } from "@/utils/cn";
 import { Badge, Button, Card } from "@/components/ui/primitives";
@@ -16,16 +17,16 @@ export function VirtualTryOn() {
   const faceImgRef = useRef<HTMLImageElement | null>(null);
   const dragStartRef = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
 
-  const [frames, setFrames] = useState<Product[]>([]);
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [frameQuery, setFrameQuery] = useState("");
+  const [frames, setFrames] = useCachedState<Product[]>("tryon.frames", []);
+  const [selectedProduct, setSelectedProduct] = useCachedState<Product | null>("tryon.selectedProduct", null);
+  const [frameQuery, setFrameQuery] = useCachedState("tryon.frameQuery", "");
   const [loadedFrameImg, setLoadedFrameImg] = useState<HTMLImageElement | null>(null);
   const [loadingFrame, setLoadingFrame] = useState(false);
 
-  const [selfieId, setSelfieId] = useState<string | null>(null);
-  const [selfieLocalUrl, setSelfieLocalUrl] = useState<string | null>(null);
+  const [selfieId, setSelfieId] = useCachedState<string | null>("tryon.selfieId", null);
+  const [selfieLocalUrl, setSelfieLocalUrl] = useCachedState<string | null>("tryon.selfieLocalUrl", null);
   const [faceReadyTick, setFaceReadyTick] = useState(0);
-  const [alignment, setAlignment] = useState<TryOnAlignment>({
+  const [alignment, setAlignment] = useCachedState<TryOnAlignment>("tryon.alignment", {
     center_x: 0.5,
     eye_y: 0.4,
     eye_distance: 0.2,
@@ -33,27 +34,31 @@ export function VirtualTryOn() {
     angle_deg: 0,
   });
 
-  const [scale, setScale] = useState(1.0);
-  const [offsetX, setOffsetX] = useState(0.0);
-  const [offsetY, setOffsetY] = useState(0.0);
-  const [rotationDeg, setRotationDeg] = useState(0.0);
+  const [scale, setScale] = useCachedState("tryon.scale", 1.0);
+  const [offsetX, setOffsetX] = useCachedState("tryon.offsetX", 0.0);
+  const [offsetY, setOffsetY] = useCachedState("tryon.offsetY", 0.0);
+  const [rotationDeg, setRotationDeg] = useCachedState("tryon.rotationDeg", 0.0);
 
-  const [consentExternal, setConsentExternal] = useState(false);
-  const [activeSession, setActiveSession] = useState<TryOnSession | null>(null);
-  const [history, setHistory] = useState<TryOnSession[]>([]);
+  const [consentExternal, setConsentExternal] = useCachedState("tryon.consentExternal", false);
+  const [activeSession, setActiveSession] = useCachedState<TryOnSession | null>("tryon.activeSession", null);
+  const [history, setHistory] = useCachedState<TryOnSession[]>("tryon.history", []);
   const [generating, setGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     const load = async () => {
+      const needsList = frames.length === 0;
+      const needsTarget = Boolean(initialProductId) && selectedProduct?.id !== initialProductId;
+      if (!needsList && !needsTarget) return;
+
       const [listRes, targetedRes] = await Promise.allSettled([
-        api.listProducts({ page_size: 100 }),
-        initialProductId ? api.getProduct(initialProductId) : Promise.resolve(null),
+        needsList ? api.listProducts({ page_size: 100 }) : Promise.resolve(null),
+        needsTarget ? api.getProduct(initialProductId) : Promise.resolve(null),
       ]);
       if (cancelled) return;
 
-      const listItems = listRes.status === "fulfilled" ? listRes.value.items : [];
+      const listItems = listRes.status === "fulfilled" && listRes.value ? listRes.value.items : frames;
       const targeted = targetedRes.status === "fulfilled" ? targetedRes.value : null;
 
       let merged = listItems;
@@ -65,11 +70,11 @@ export function VirtualTryOn() {
 
       if (targeted) {
         setSelectedProduct(targeted);
-      } else if (initialProductId) {
+      } else if (needsTarget && initialProductId) {
         const match = merged.find((p) => p.id === initialProductId) || merged[0] || null;
         setSelectedProduct(match);
-      } else {
-        setSelectedProduct((prev) => prev || merged[0] || null);
+      } else if (!selectedProduct) {
+        setSelectedProduct(merged[0] || null);
       }
     };
     void load();
@@ -85,7 +90,9 @@ export function VirtualTryOn() {
   };
 
   useEffect(() => {
-    void loadHistory();
+    if (user && history.length === 0) {
+      void loadHistory();
+    }
   }, [user]);
 
   // Decode selfie once whenever uploaded

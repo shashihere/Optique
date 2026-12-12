@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { api } from "@/services/api";
 import { useAuth } from "@/contexts/AuthContext";
+import { useCachedState } from "@/contexts/PageStateContext";
 import { useCompare } from "@/store/CompareContext";
 import type { ConversationSummary, SearchHit } from "@/types";
 import { Button, Card, Input } from "@/components/ui/primitives";
@@ -70,14 +71,14 @@ export function AIStylist() {
   const { setCompareProducts } = useCompare();
   const navigate = useNavigate();
 
-  const [conversations, setConversations] = useState<ConversationSummary[]>([]);
-  const [activeConvId, setActiveConvId] = useState<string | undefined>(undefined);
-  const [messages, setMessages] = useState<ChatTurn[]>([]);
-  const [recommended, setRecommended] = useState<SearchHit[]>([]);
-  const [input, setInput] = useState("");
+  const [conversations, setConversations] = useCachedState<ConversationSummary[]>("stylist.conversations", []);
+  const [activeConvId, setActiveConvId] = useCachedState<string | undefined>("stylist.activeConvId", undefined);
+  const [messages, setMessages] = useCachedState<ChatTurn[]>("stylist.messages", []);
+  const [recommended, setRecommended] = useCachedState<SearchHit[]>("stylist.recommended", []);
+  const [input, setInput] = useCachedState("stylist.input", "");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [showSessions, setShowSessions] = useState(true);
+  const [showSessions, setShowSessions] = useCachedState("stylist.showSessions", true);
   const endRef = useRef<HTMLDivElement | null>(null);
 
   const loadConversations = async () => {
@@ -87,7 +88,9 @@ export function AIStylist() {
   };
 
   useEffect(() => {
-    void loadConversations();
+    if (user && conversations.length === 0) {
+      void loadConversations();
+    }
   }, [user]);
 
   useEffect(() => {

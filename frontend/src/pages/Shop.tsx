@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Image as ImageIcon, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import { api } from "@/services/api";
+import { useCachedState } from "@/contexts/PageStateContext";
 import type { Product, SearchHit } from "@/types";
 import { Button, Card, Input, Select } from "@/components/ui/primitives";
 import { ProductCard } from "@/components/products/ProductCard";
@@ -12,19 +13,51 @@ const COLORS = ["black", "tortoise", "brown", "gold", "silver", "rose", "navy", 
 
 export function Shop() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [query, setQuery] = useState(searchParams.get("q") || "");
-  const [category, setCategory] = useState(searchParams.get("category") || "");
-  const [shape, setShape] = useState(searchParams.get("shape") || "");
-  const [material, setMaterial] = useState(searchParams.get("material") || "");
-  const [color, setColor] = useState(searchParams.get("color") || "");
-  const [priceMax, setPriceMax] = useState(searchParams.get("price_max") || "");
-  const [sort, setSort] = useState(searchParams.get("sort") || "featured");
+  const [query, setQuery] = useCachedState("shop.query", searchParams.get("q") || "");
+  const [category, setCategory] = useCachedState("shop.category", searchParams.get("category") || "");
+  const [shape, setShape] = useCachedState("shop.shape", searchParams.get("shape") || "");
+  const [material, setMaterial] = useCachedState("shop.material", searchParams.get("material") || "");
+  const [color, setColor] = useCachedState("shop.color", searchParams.get("color") || "");
+  const [priceMax, setPriceMax] = useCachedState("shop.priceMax", searchParams.get("price_max") || "");
+  const [sort, setSort] = useCachedState("shop.sort", searchParams.get("sort") || "featured");
 
-  const [products, setProducts] = useState<Product[]>([]);
-  const [searchHits, setSearchHits] = useState<SearchHit[] | null>(null);
-  const [total, setTotal] = useState(0);
+  const [products, setProducts] = useCachedState<Product[]>("shop.products", []);
+  const [searchHits, setSearchHits] = useCachedState<SearchHit[] | null>("shop.searchHits", null);
+  const [total, setTotal] = useCachedState("shop.total", 0);
   const [loading, setLoading] = useState(false);
-  const [modeLabel, setModeLabel] = useState<string | null>(null);
+  const [modeLabel, setModeLabel] = useCachedState<string | null>("shop.modeLabel", null);
+
+  const urlKey = searchParams.toString();
+  const initialSigRef = useRef(`${category}|${shape}|${material}|${color}|${priceMax}|${sort}`);
+
+  useEffect(() => {
+    if (!urlKey) return;
+    const uq = searchParams.get("q") || "";
+    const ucat = searchParams.get("category") || "";
+    const ushape = searchParams.get("shape") || "";
+    const umat = searchParams.get("material") || "";
+    const ucol = searchParams.get("color") || "";
+    const umax = searchParams.get("price_max") || "";
+    const usort = searchParams.get("sort") || "featured";
+    if (
+      uq !== query ||
+      ucat !== category ||
+      ushape !== shape ||
+      umat !== material ||
+      ucol !== color ||
+      umax !== priceMax ||
+      usort !== sort
+    ) {
+      setQuery(uq);
+      setCategory(ucat);
+      setShape(ushape);
+      setMaterial(umat);
+      setColor(ucol);
+      setPriceMax(umax);
+      setSort(usort);
+      initialSigRef.current = "__force_reload__";
+    }
+  }, [urlKey]);
 
   const loadCatalogue = async (overrideQuery?: string) => {
     const activeQuery = overrideQuery !== undefined ? overrideQuery : query;
@@ -50,6 +83,11 @@ export function Shop() {
   };
 
   useEffect(() => {
+    const sig = `${category}|${shape}|${material}|${color}|${priceMax}|${sort}`;
+    if (sig === initialSigRef.current && (products.length > 0 || searchHits !== null)) {
+      return;
+    }
+    initialSigRef.current = sig;
     void loadCatalogue();
   }, [category, shape, material, color, priceMax, sort]);
 

@@ -155,4 +155,24 @@ describe("Optique App", () => {
     const activeThumb = screen.getAllByAltText("Titanium Emerald Round Spec")[0] as HTMLImageElement;
     expect(activeThumb.src).toBe("https://static5.lenskart.com/targeted-frame.jpg");
   });
+
+  it("holds page state across SPA navigation until full refresh", async () => {
+    window.history.pushState({}, "", "/shop");
+    render(<App />);
+    expect(await screen.findByText("Explore Eyewear")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Shape" }));
+    fireEvent.click(await screen.findByRole("button", { name: "round" }));
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: "Shape" })).toHaveTextContent("round");
+    });
+
+    // Navigate to AI Stylist and back to Shop via navbar links
+    fireEvent.click(screen.getAllByRole("link", { name: "AI Stylist" })[0]);
+    expect(await screen.findByText("Optique Eyewear Stylist")).toBeInTheDocument();
+
+    fireEvent.click(screen.getAllByRole("link", { name: "Shop" })[0]);
+    expect(await screen.findByText("Explore Eyewear")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Shape" })).toHaveTextContent("round");
+  });
 });

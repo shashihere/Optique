@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
@@ -12,6 +12,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { api } from "@/services/api";
+import { useCachedState } from "@/contexts/PageStateContext";
 import type { Product, SearchHit } from "@/types";
 import { ProductCard } from "@/components/products/ProductCard";
 
@@ -247,20 +248,24 @@ const TRUST_PILLARS = [
 
 export function Home() {
   const navigate = useNavigate();
-  const [featured, setFeatured] = useState<Product[]>([]);
-  const [recs, setRecs] = useState<SearchHit[]>([]);
-  const [activeTab, setActiveTab] = useState<StudioTabKey>("stylist");
-  const [activeStep, setActiveStep] = useState(0);
-  const [quickQuery, setQuickQuery] = useState("");
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
+  const [featured, setFeatured] = useCachedState<Product[]>("home.featured", []);
+  const [recs, setRecs] = useCachedState<SearchHit[]>("home.recs", []);
+  const [activeTab, setActiveTab] = useCachedState<StudioTabKey>("home.tab", "stylist");
+  const [activeStep, setActiveStep] = useCachedState("home.step", 0);
+  const [quickQuery, setQuickQuery] = useCachedState("home.quickQuery", "");
+  const [email, setEmail] = useCachedState("home.email", "");
+  const [subscribed, setSubscribed] = useCachedState("home.subscribed", false);
 
   useEffect(() => {
-    void api.featuredProducts().then(setFeatured).catch(() => {});
-    void api
-      .recommendStylist({ query: "lightweight everyday frames", limit: 4 })
-      .then((res) => setRecs(res.results))
-      .catch(() => {});
+    if (featured.length === 0) {
+      void api.featuredProducts().then(setFeatured).catch(() => {});
+    }
+    if (recs.length === 0) {
+      void api
+        .recommendStylist({ query: "lightweight everyday frames", limit: 4 })
+        .then((res) => setRecs(res.results))
+        .catch(() => {});
+    }
   }, []);
 
   const handleQuickSearch = (e: React.FormEvent) => {
