@@ -1,0 +1,45 @@
+@font-face{font-family:'TT Photoroom';src:url('https://assets.21st.dev/42nd/studio/06aa5635da80455bec76dc0118b1836f9f8351dd26b60b43122a7d509f2a97f2/assets/regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'TT Photoroom';src:url('https://assets.21st.dev/42nd/studio/06aa5635da80455bec76dc0118b1836f9f8351dd26b60b43122a7d509f2a97f2/assets/medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+
+.enterprise-security-root { isolation: isolate; }
+:where(.enterprise-security-root) :where(ol, ul) { list-style: revert; margin: revert; padding: revert; }
+:where(.enterprise-security-root) :where(h1, h2, h3, h4, h5, h6) { font-size: revert; font-weight: revert; margin: revert; }
+:where(.enterprise-security-root) :where(p, blockquote, figure) { margin: revert; }
+:where(.enterprise-security-root) :where(img, svg, video) { max-width: revert; height: revert; }
+
+@scope (.enterprise-security-root) {
+*{box-sizing:border-box}
+:scope{margin:0;background:#000;color:#fff;font-family:'TT Photoroom',Arial,sans-serif;font-weight:400}
+h1,h2,p{margin:0}
+a{-webkit-tap-highlight-color:transparent}
+.enterprise-security{background:#000;padding:112px 40px 160px}
+.container{width:100%;max-width:1200px;margin:auto}
+.section-heading{padding-bottom:80px}
+.eyebrow{font-size:20px;line-height:26px;font-weight:500;color:#6369ff;margin-bottom:4px}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:16px;height:46.2px}
+h1{font-size:42px;line-height:46.2px;letter-spacing:-.416px;font-weight:400;max-width:760px;text-wrap:balance}
+.intro{font-size:20px;line-height:30px;color:rgba(255,255,255,.81);margin-top:16px;max-width:760px;text-wrap:pretty}
+.trust-link{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 19px;border-radius:10px;color:#000;background-image:linear-gradient(to right,#e5ed49,#fdffd5);font-size:14px;line-height:18.2px;font-weight:500;text-decoration:none;white-space:nowrap;transition:all .2s cubic-bezier(.4,0,.2,1);outline:none;flex-shrink:0;letter-spacing:-.416px}
+.trust-link:hover,.trust-link:focus-visible{background-image:linear-gradient(to right,#edf280,#feffea)}
+.trust-link:focus-visible{outline:2px solid #6369ff;outline-offset:3px}
+.trust-link:active{background-image:linear-gradient(to right,#c3c93e,#e4e5c0)}
+.security-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.security-card{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:360px;padding:24px;background:rgba(255,255,255,.12);border-radius:10px;overflow:clip}
+.badge{height:72px;width:100%;flex-shrink:0}
+.badge img{height:100%;width:100%;object-fit:contain;object-position:left}
+.card-copy{display:flex;flex:1;flex-direction:column;justify-content:flex-end;gap:16px}
+.card-copy h2{font-size:20px;line-height:26px;font-weight:400;text-wrap:balance}
+.card-copy p{font-size:17px;line-height:22.1px;color:rgba(255,255,255,.81);text-wrap:pretty}
+.mobile-action{display:none}
+@media(max-width:1023px){.desktop-link{display:none}.mobile-action{display:flex;justify-content:center;padding-top:48px}.mobile-link{letter-spacing:normal}.security-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1279px){.enterprise-security{padding-left:32px;padding-right:32px}}
+@media(max-width:767px){.enterprise-security{padding:56px 24px 80px}.section-heading{padding-bottom:48px}}
+@media(max-width:639px){.enterprise-security{padding-left:16px;padding-right:16px}h1{font-size:35px;line-height:38.5px;font-weight:500;letter-spacing:-.288px}.title-row{height:auto}.intro{font-size:17px;line-height:25.5px}.security-grid{grid-template-columns:1fr}.security-card{min-height:0}}
+:scope{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.title-row{height:auto;min-height:46.2px}
+h1{width:100%}
+@media(min-width:768px) and (max-width:1023px){.enterprise-security{padding-top:96px;padding-bottom:144px}.section-heading{padding-bottom:64px}.mobile-action{padding-top:64px}}
+@media(max-width:639px){h1{letter-spacing:-.175px}.title-row{min-height:0}}
+@media(min-width:640px) and (max-width:1023px){.enterprise-security{padding-top:96px;padding-bottom:144px}.section-heading{padding-bottom:64px}.mobile-action{padding-top:56px}}
+@media(min-width:640px){.title-row{height:46.203125px;min-height:0}}
+}

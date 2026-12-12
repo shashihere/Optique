@@ -1,0 +1,429 @@
+[
+  [
+    {
+      "title": "Create",
+      "items": [
+        {
+          "text": "Background Remover\nInstant AI cutouts",
+          "url": "https://www.photoroom.com/tools/background-remover",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-0.webp",
+          "footer": false
+        },
+        {
+          "text": "Image Generator\nGenerate product scenes",
+          "url": "https://www.photoroom.com/tools/ai-images",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-1.webp",
+          "footer": false
+        },
+        {
+          "text": "AI Product Photography\nFull AI photo shoots",
+          "url": "https://www.photoroom.com/ai-product-photography",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-2.webp",
+          "footer": false
+        },
+        {
+          "text": "AI Fashion Models\nDress any character",
+          "url": "https://www.photoroom.com/tools/virtual-model",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-3.webp",
+          "footer": false
+        },
+        {
+          "text": "Virtual Try-On\nDigital fitting room",
+          "url": "https://www.photoroom.com/tools/virtual-try-on",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-4.webp",
+          "footer": false
+        },
+        {
+          "text": "Product Staging\nLifestyle backgrounds",
+          "url": "https://www.photoroom.com/tools/product-staging",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-5.webp",
+          "footer": false
+        },
+        {
+          "text": "Remove Object\nClean up any photo in seconds",
+          "url": "https://www.photoroom.com/tools/remove-object-from-photo",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-6.webp",
+          "footer": false
+        },
+        {
+          "text": "AI Expand\nFill in more background with AI",
+          "url": "https://www.photoroom.com/tools/ai-expand",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-7.webp",
+          "footer": false
+        },
+        {
+          "text": "See all image tools",
+          "url": "https://www.photoroom.com/tools",
+          "footer": true
+        }
+      ]
+    },
+    {
+      "title": "Video",
+      "items": [
+        {
+          "text": "Video Generator\nTurn product photos into video",
+          "url": "https://www.photoroom.com/tools/video-generator",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-8.webp",
+          "footer": false
+        },
+        {
+          "text": "Video Ad Maker\nVideo ads for Meta, TikTok and YouTube",
+          "url": "https://www.photoroom.com/tools/video-generator/ad-maker",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-8.webp",
+          "footer": false
+        },
+        {
+          "text": "Product Videos\nFor product pages and listings",
+          "url": "https://www.photoroom.com/use-cases/product-video-for-listings",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-8.webp",
+          "footer": false
+        },
+        {
+          "text": "Fashion Video Templates\nClips for apparel brands",
+          "url": "https://www.photoroom.com/tools/video-generator/templates/fashion",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-8.webp",
+          "footer": false
+        },
+        {
+          "text": "Shoe Video Templates\nMake your products shine",
+          "url": "https://www.photoroom.com/tools/video-generator/templates/shoes",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-8.webp",
+          "footer": false
+        },
+        {
+          "text": "Furniture Video Templates\nRooms that sell",
+          "url": "https://www.photoroom.com/tools/video-generator/templates/furniture",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-8.webp",
+          "footer": false
+        },
+        {
+          "text": "See all video templates",
+          "url": "https://www.photoroom.com/tools/video-generator/templates",
+          "footer": true
+        }
+      ]
+    },
+    {
+      "title": "Scale & Automate",
+      "items": [
+        {
+          "text": "Batch Processing\nEdit thousands at once",
+          "url": "https://www.photoroom.com/batch",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-9.webp",
+          "footer": false
+        },
+        {
+          "text": "Product Catalog\nManage your full catalog",
+          "url": "https://www.photoroom.com/product-catalog",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-10.webp",
+          "footer": false
+        },
+        {
+          "text": "Photoroom MCP\nIn Claude, ChatGPT & more",
+          "url": "https://www.photoroom.com/mcp",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-11.webp",
+          "footer": false
+        },
+        {
+          "text": "API\nIntegrate at scale",
+          "url": "https://www.photoroom.com/api",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-12.webp",
+          "footer": false
+        },
+        {
+          "text": "Team Workspaces\nCollaborate & manage roles",
+          "url": "https://www.photoroom.com/teams",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-13.webp",
+          "footer": false
+        },
+        {
+          "text": "Visual Agents\nQuality assurance for AI",
+          "url": "https://www.photoroom.com/enterprise/visual-agents",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-14.webp",
+          "footer": false
+        },
+        {
+          "text": "Marketplace API Demo\nTry our playground",
+          "url": "https://www.photoroom.com/api/api-marketplace-listing-playground",
+          "footer": true
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "title": "By Scale",
+      "items": [
+        {
+          "text": "Growing Brands\nStartups & SMBs getting to market fast",
+          "url": "https://www.photoroom.com/growing-brands",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-15.webp",
+          "footer": false
+        },
+        {
+          "text": "Scaling Businesses\nMid-market teams needing volume & speed",
+          "url": "https://www.photoroom.com/scaling-businesses",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-16.webp",
+          "footer": false
+        },
+        {
+          "text": "Enterprise\nGovernance, API, compliance & SLA",
+          "url": "https://www.photoroom.com/enterprise",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-17.webp",
+          "footer": false
+        },
+        {
+          "text": "ROI Calculator\nEstimate your savings vs studio shots",
+          "url": "https://www.photoroom.com/api/roi-calculator",
+          "footer": true
+        }
+      ]
+    },
+    {
+      "title": "By Teams",
+      "items": [
+        {
+          "text": "Product & Engineering\nAPI, integrations, workflow at scale",
+          "url": "https://www.photoroom.com/teams/engineering",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-11.webp",
+          "footer": false
+        },
+        {
+          "text": "Operations & Catalog\nImage ops, merchant ops, compliance",
+          "url": "https://www.photoroom.com/teams/operations",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-18.webp",
+          "footer": false
+        },
+        {
+          "text": "Creative & Photo Studio\nBrand consistency across every shot",
+          "url": "https://www.photoroom.com/teams/creative",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-19.webp",
+          "footer": false
+        },
+        {
+          "text": "Marketing\nVideo ads, social and campaigns",
+          "url": "https://www.photoroom.com/teams/marketing",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-20.webp",
+          "footer": false
+        }
+      ]
+    },
+    {
+      "title": "Industries",
+      "items": [
+        {
+          "text": "Fashion & Apparel\nClothing, accessories, shoes",
+          "url": "https://www.photoroom.com/industry/clothing-and-apparel",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-21.webp",
+          "footer": false
+        },
+        {
+          "text": "Marketplace & Retail\nSell on Amazon, eBay & more",
+          "url": "https://www.photoroom.com/industry/marketplaces",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-22.webp",
+          "footer": false
+        },
+        {
+          "text": "Beauty & Skincare\nCosmetics, wellness, personal care",
+          "url": "https://www.photoroom.com/industry/beauty",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-23.webp",
+          "footer": false
+        },
+        {
+          "text": "Home & Furniture\nDecor, furniture, lifestyle",
+          "url": "https://www.photoroom.com/industry/furniture",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-24.webp",
+          "footer": false
+        },
+        {
+          "text": "Food & Delivery\nMenus, packaging, apps",
+          "url": "https://www.photoroom.com/industry/delivery/food",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-25.webp",
+          "footer": false
+        },
+        {
+          "text": "Tech & Saas\nScreenshots, UI, product images",
+          "url": "https://www.photoroom.com/industry/tech",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-26.webp",
+          "footer": false
+        },
+        {
+          "text": "See all industries",
+          "url": "https://www.photoroom.com/industry",
+          "footer": true
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "title": "Learn",
+      "items": [
+        {
+          "text": "Blog",
+          "url": "https://www.photoroom.com/blog",
+          "footer": false
+        },
+        {
+          "text": "Events",
+          "url": "https://www.photoroom.com/events",
+          "footer": false
+        },
+        {
+          "text": "Webinars",
+          "url": "https://www.photoroom.com/events/webinar",
+          "footer": false
+        },
+        {
+          "text": "Video templates",
+          "url": "https://www.photoroom.com/tools/video-generator/templates",
+          "footer": false
+        },
+        {
+          "text": "Community",
+          "url": "https://photoroom.notion.site/Find-your-community-and-create-together-121a0f7f3eee8008aa77faa026b1566f",
+          "footer": false
+        },
+        {
+          "text": "Industry reports",
+          "url": "https://www.photoroom.com/industry-trends",
+          "footer": false
+        },
+        {
+          "text": "Discover the 100 Best Product Pages of 2026",
+          "url": "https://www.photoroom.com/100-best-product-pages",
+          "footer": false
+        },
+        {
+          "text": "Product updates",
+          "url": "https://www.photoroom.com/inside-photoroom/category/category-3",
+          "footer": false
+        }
+      ]
+    },
+    {
+      "title": "Developers",
+      "items": [
+        {
+          "text": "Documentation",
+          "url": "https://docs.photoroom.com/?_gl=1*mo0807*_gcl_au*MTUwMTYzNzM2OS4xNzgwNDg3MjU3*_ga*NjgzMDM4MDUzLjE3NzI0NTU0NDc.*_ga_JBZP7ETRKK*czE3ODA2NzU4MTQkbzEyNyRnMSR0MTc4MDY3NjA1OSRqNjAkbDAkaDA.",
+          "footer": false
+        },
+        {
+          "text": "Integrations",
+          "url": "https://www.photoroom.com/integrations",
+          "footer": false
+        },
+        {
+          "text": "API Pricing",
+          "url": "https://www.photoroom.com/api/pricing",
+          "footer": false
+        },
+        {
+          "text": "API Playground",
+          "url": "https://www.photoroom.com/api/api-marketplace-listing-playground",
+          "footer": false
+        },
+        {
+          "text": "API\nBuild Photoroom into your product",
+          "url": "https://www.photoroom.com/api",
+          "footer": true
+        }
+      ]
+    },
+    {
+      "title": "Photoroom Intelligence",
+      "items": [
+        {
+          "text": "NEW REPORT\nThe Hidden Cost of Product Photography for SMBs",
+          "url": "https://www.photoroom.com/industry-trends/product-photography-cost-for-smbs",
+          "img": "https://assets.21st.dev/42nd/studio/7ab84502ba4b3ad7c52e7dc87404a7204d05cb189b4e9684b1a8a7a7d98daa4b/assets/menu-27.webp",
+          "footer": false
+        },
+        {
+          "text": "See all reports",
+          "url": "https://www.photoroom.com/industry-trends",
+          "footer": true
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "title": "Platform",
+      "items": [
+        {
+          "text": "Enterprise Overview\nBuilt for teams at scale",
+          "url": "https://www.photoroom.com/enterprise",
+          "footer": false
+        },
+        {
+          "text": "Visual Agents\nCustomized AI agents for your workflow",
+          "url": "https://www.photoroom.com/enterprise/visual-agents",
+          "footer": false
+        },
+        {
+          "text": "Enterprise Guarantee\nEnd-to-end coverage",
+          "url": "https://www.photoroom.com/enterprise/guarantee",
+          "footer": false
+        },
+        {
+          "text": "API\nBuild your own workflows",
+          "url": "https://www.photoroom.com/api",
+          "footer": false
+        },
+        {
+          "text": "Security & Compliance\nSSO with Google, GDPR, SOC 2",
+          "url": "https://www.photoroom.com/platform/security",
+          "footer": false
+        },
+        {
+          "text": "Custom SLA & Support\nDedicated success team",
+          "url": "https://www.photoroom.com/platform/custom-sla",
+          "footer": false
+        },
+        {
+          "text": "Team Management\nRoles, permissions & admin",
+          "url": "https://www.photoroom.com/platform/team-management",
+          "footer": false
+        }
+      ]
+    },
+    {
+      "title": "Why Photoroom",
+      "items": [
+        {
+          "text": "Customer Stories\nHow leading brands scaled visuals",
+          "url": "https://www.photoroom.com/customer-stories",
+          "footer": false
+        },
+        {
+          "text": "ROI Calculator\nEstimate your savings vs studio shots",
+          "url": "https://www.photoroom.com/api/roi-calculator",
+          "footer": false
+        },
+        {
+          "text": "Photoroom Intelligence\nThought leadership & imaging reports",
+          "url": "https://www.photoroom.com/industry-trends",
+          "footer": false
+        },
+        {
+          "text": "Comparisons\nSee why teams choose Photoroom",
+          "url": "https://www.photoroom.com/comparisons",
+          "footer": false
+        }
+      ]
+    },
+    {
+      "title": "Talk to sales",
+      "items": [
+        {
+          "text": "Contact sales",
+          "url": "https://www.photoroom.com/contact-sales",
+          "footer": false
+        }
+      ]
+    }
+  ]
+]

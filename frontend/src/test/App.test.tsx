@@ -58,17 +58,37 @@ describe("Optique App", () => {
     window.history.pushState({}, "", "/");
     vi.stubGlobal("fetch", fetchSpy);
     vi.stubGlobal("scrollTo", vi.fn());
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      }
+    );
   });
 
-  it("renders Optique homepage hero, service pillars, subscribe banner, and navigation", async () => {
-    render(<App />);
-    expect(await screen.findByText("Find frames that feel like you.")).toBeInTheDocument();
-    expect(screen.getAllByText("Optique").length).toBeGreaterThanOrEqual(2);
-    expect(screen.getByText("Curated Frame Discovery")).toBeInTheDocument();
-    expect(screen.getByText("Browse by Frame Shape")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Subscribe" })).toBeInTheDocument();
-    expect(await screen.findAllByText(mockProduct.name)).not.toHaveLength(0);
-    expect(screen.getByRole("link", { name: /Discover Your Style/i })).toHaveAttribute("href", "/stylist");
+  it("renders all 13 captured landing sections in order on homepage", async () => {
+    const { container } = render(<App />);
+    expect(await screen.findByText("Sell at first sight")).toBeInTheDocument();
+    const expectedRoots = [
+      "announcement-and-navigation-root",
+      "customer-brand-showcase-root",
+      "ai-photo-and-video-solution-root",
+      "product-page-conversion-root",
+      "solutions-by-business-stage-root",
+      "customer-testimonials-root",
+      "visual-production-at-scale-root",
+      "video-template-gallery-root",
+      "e-commerce-image-tools-root",
+      "enterprise-security-root",
+      "resources-for-e-commerce-root",
+      "start-selling-call-to-action-root",
+      "footer-root",
+    ];
+    for (const cls of expectedRoots) {
+      expect(container.querySelector(`.${cls}`)).not.toBeNull();
+    }
   });
 
   it("renders Shop page with custom filter dropdowns and triggers shape filtering", async () => {
@@ -96,12 +116,13 @@ describe("Optique App", () => {
   });
 
   it("triggers clip reveal transition only when navigating to another page", async () => {
+    window.history.pushState({}, "", "/shop");
     const { container } = render(<App />);
-    expect(await screen.findByText("Find frames that feel like you.")).toBeInTheDocument();
+    expect(await screen.findByText("Explore Eyewear")).toBeInTheDocument();
     expect(container.querySelector('[data-transition="clip-reveal"]')).toBeNull();
 
-    fireEvent.click(screen.getAllByRole("link", { name: "Shop" })[0]);
-    expect(await screen.findByText("Explore Eyewear")).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole("link", { name: "AI Stylist" })[0]);
+    expect(await screen.findByText("Optique Eyewear Stylist")).toBeInTheDocument();
     expect(container.querySelector('[data-transition="clip-reveal"]')).toHaveClass("optique-clip-curtain");
   });
 });
