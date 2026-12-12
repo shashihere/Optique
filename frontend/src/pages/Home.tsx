@@ -287,7 +287,7 @@ export function Home() {
     <div className="bg-white text-[#1A1A1A]">
       {/* 1. Full-Screen Editorial Banner + Coded Action Buttons */}
       <section className="w-full bg-[#F5F4F0]">
-        <div className="relative w-full overflow-hidden bg-[#1A1A1A] aspect-[16/9] md:aspect-auto md:h-[calc(100svh-6.75rem)] md:min-h-[500px] md:max-h-[840px]">
+        <div className="relative w-full overflow-hidden bg-[#1A1A1A] aspect-[16/9] lg:aspect-auto lg:h-[calc(100svh-6.75rem)] lg:min-h-[500px] lg:max-h-[920px]">
           <img
             src="/images/optique-hero-banner.jpg"
             alt="From Conversation to curation — AI-powered eyewear recommendations that match your style"
@@ -298,7 +298,7 @@ export function Home() {
 
           <Link
             to="/stylist"
-            className="group absolute left-[4.4%] top-[66%] inline-flex items-center gap-2 rounded-full border border-white/75 bg-white/10 px-3.5 py-1.5 text-[11px] font-medium text-white backdrop-blur-sm transition-all duration-200 hover:border-white hover:bg-white hover:text-[#1A1A1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-5 sm:py-2.5 sm:text-sm"
+            className="group absolute left-[4.4%] top-[75%] inline-flex items-center gap-2 rounded-full border border-white/75 bg-white/10 px-3.5 py-1.5 text-[11px] font-medium text-white backdrop-blur-sm transition-all duration-200 hover:border-white hover:bg-white hover:text-[#1A1A1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-5 sm:py-2.5 sm:text-sm"
           >
             <span>Try AI Stylist</span>
             <ArrowRight
