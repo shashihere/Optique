@@ -2,17 +2,16 @@
 
 @layer base {
   :root {
-    --lensly-bg: #FAF8F6;
+    --lensly-bg: #FFFFFF;
     --lensly-surface: #FFFFFF;
-    --lensly-tray: #F3EFE9;
-    --lensly-ink: #1F1E1C;
-    --lensly-ink-secondary: #5C5750;
-    --lensly-ink-muted: #78726A;
-    --lensly-accent: #C98E63;
-    --lensly-accent-ink: #9E6A45;
-    --lensly-sand: #E4B492;
-    --lensly-sand-hover: #D6A17C;
-    --lensly-border: #E6E1DA;
+    --lensly-tray: #F5F4F0;
+    --lensly-ink: #1A1A1A;
+    --lensly-ink-secondary: #535353;
+    --lensly-ink-muted: #6B6B6B;
+    --lensly-accent: #492FFB;
+    --lensly-accent-soft: #7146FF;
+    --lensly-volt: #E5ED49;
+    --lensly-border: #E5E5E5;
     --lensly-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -21,6 +20,8 @@
     color: var(--lensly-ink);
     font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, .font-editorial {

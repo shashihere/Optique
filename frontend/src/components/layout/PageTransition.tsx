@@ -39,7 +39,7 @@ export function PageTransition({ children, hasNavbar = true }: PageTransitionPro
           key={`curtain-${pathname}`}
           aria-hidden="true"
           data-transition="clip-reveal"
-          className={`optique-clip-curtain pointer-events-none fixed inset-x-0 bottom-0 ${hasNavbar ? "top-16" : "top-0"} z-30 bg-[#FAF8F6]`}
+          className={`optique-clip-curtain pointer-events-none fixed inset-x-0 bottom-0 ${hasNavbar ? "top-16" : "top-0"} z-30 bg-white`}
         />
       )}
       <div
