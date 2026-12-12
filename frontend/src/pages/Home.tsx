@@ -44,7 +44,6 @@ const STUDIO_PANELS: Record<
     to: string;
     image: string;
     alt: string;
-    fullBleed?: boolean;
   }[]
 > = {
   stylist: [
@@ -55,7 +54,6 @@ const STUDIO_PANELS: Record<
       to: "/stylist",
       image: "/images/conversational-matching.jpg",
       alt: "Optique AI Stylist conversation recommending rectangular eyeglasses next to tortoise frames",
-      fullBleed: true,
     },
     {
       title: "Bridge & Lens Width Filtering",
@@ -64,7 +62,6 @@ const STUDIO_PANELS: Record<
       to: "/shop",
       image: "/images/bridge-lens-filtering.jpg",
       alt: "Bridge Fit and Lens Type eyewear filter interface",
-      fullBleed: true,
     },
     {
       title: "Everyday Acetate Essentials",
@@ -439,67 +436,32 @@ export function Home() {
           })}
         </div>
 
-        <div className="mt-12 space-y-6">
-          {[activeCards.slice(0, 2), activeCards.slice(2, 4)].map((row, rowIdx) => (
-            <div
-              key={rowIdx}
-              className={`grid gap-6 ${
-                row.every((c) => c.fullBleed)
-                  ? "lg:grid-cols-2"
-                  : rowIdx === 0
-                    ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)]"
-                    : "lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]"
-              }`}
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2">
+          {activeCards.map((card) => (
+            <Link
+              key={card.title}
+              to={card.to}
+              className="group relative block aspect-square overflow-hidden bg-[#1A1A1A]"
             >
-              {row.map((card) =>
-                card.fullBleed ? (
-                  <div
-                    key={card.title}
-                    className="group relative flex min-h-[360px] flex-col justify-end overflow-hidden rounded-[10px] bg-[#1A1A1A] lg:min-h-[410px]"
-                  >
-                    <img
-                      src={card.image}
-                      alt={card.alt}
-                      className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.9)_0%,rgba(0,0,0,0.52)_40%,transparent_70%)]" />
-                    <div className="relative z-10 flex flex-wrap items-end justify-between gap-4 p-6 sm:p-7">
-                      <div className="max-w-[340px] space-y-2">
-                        <h3 className="text-xl font-medium text-white sm:text-[22px]">{card.title}</h3>
-                        <p className="text-sm leading-relaxed text-white/85">{card.desc}</p>
-                      </div>
-                      <Link
-                        to={card.to}
-                        className="inline-flex h-11 shrink-0 items-center justify-center rounded-[10px] border border-white/60 bg-white/15 px-5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:border-white hover:bg-white hover:text-[#1A1A1A]"
-                      >
-                        {card.cta}
-                      </Link>
-                    </div>
-                  </div>
-                ) : (
-                  <div
-                    key={card.title}
-                    className="flex flex-col overflow-hidden rounded-[10px] bg-[#F5F4F0]"
-                  >
-                    <div className="aspect-[4/3] w-full overflow-hidden lg:h-[290px] lg:aspect-auto">
-                      <img src={card.image} alt={card.alt} className="h-full w-full object-cover" />
-                    </div>
-                    <div className="flex flex-1 flex-wrap items-end justify-between gap-6 p-6 sm:p-8">
-                      <div className="max-w-md space-y-3">
-                        <h3 className="text-xl font-medium text-[#1A1A1A]">{card.title}</h3>
-                        <p className="text-sm leading-relaxed text-[#6B6B6B]">{card.desc}</p>
-                      </div>
-                      <Link
-                        to={card.to}
-                        className="inline-flex h-12 shrink-0 items-center justify-center rounded-[10px] px-5 text-sm font-medium text-[#1A1A1A] shadow-[inset_0_0_0_1px_#D1D0CD] transition-colors hover:bg-black/5"
-                      >
-                        {card.cta}
-                      </Link>
-                    </div>
-                  </div>
-                )
-              )}
-            </div>
+              <img
+                src={card.image}
+                alt={card.alt}
+                className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0.28)_26%,transparent_52%)]" />
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-7">
+                <div className="min-w-0 max-w-[360px]">
+                  <h3 className="text-lg font-medium leading-snug text-white sm:text-[22px]">
+                    {card.title}
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-white/85 sm:text-sm">{card.desc}</p>
+                </div>
+                <span className="inline-flex shrink-0 items-center gap-2 border-b border-white/80 pb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors group-hover:border-[#D6A17C] group-hover:text-[#F2E4D7]">
+                  {card.cta}
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </Link>
           ))}
         </div>
       </section>
