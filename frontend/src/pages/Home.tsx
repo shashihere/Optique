@@ -52,8 +52,8 @@ const STUDIO_PANELS: Record<
       desc: "Describe occasion, budget, frame weight, or colour in plain language and get grounded Lenskart catalog picks.",
       cta: "Open AI Stylist",
       to: "/stylist",
-      image: "/images/hero-eyewear.jpg",
-      alt: "Curated optical frames arranged on stone tray",
+      image: "/images/conversational-matching.jpg",
+      alt: "Optique AI Stylist conversation recommending rectangular eyeglasses next to tortoise frames",
     },
     {
       title: "Bridge & Lens Width Filtering",
