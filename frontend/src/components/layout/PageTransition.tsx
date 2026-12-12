@@ -1,0 +1,52 @@
+import { useEffect, useRef, type ReactNode } from "react";
+import { useLocation } from "react-router-dom";
+
+interface PageTransitionProps {
+  children: ReactNode;
+}
+
+/**
+ * Unmasks newly navigated pages with a viewport-calibrated top-down clip reveal
+ * while preserving immediate initial paint and skipping intra-page query changes.
+ */
+export function PageTransition({ children }: PageTransitionProps) {
+  const { pathname } = useLocation();
+  const initialPathRef = useRef(pathname);
+  const hasNavigatedRef = useRef(false);
+
+  if (pathname !== initialPathRef.current) {
+    hasNavigatedRef.current = true;
+  }
+
+  const animate = hasNavigatedRef.current;
+
+  useEffect(() => {
+    if (!animate || typeof window === "undefined" || typeof window.scrollTo !== "function") {
+      return;
+    }
+    try {
+      window.scrollTo(0, 0);
+    } catch {
+      // Ignore unimplemented window.scrollTo in test environments.
+    }
+  }, [animate, pathname]);
+
+  return (
+    <>
+      {animate && (
+        <div
+          key={`curtain-${pathname}`}
+          aria-hidden="true"
+          data-transition="clip-reveal"
+          className="optique-clip-curtain pointer-events-none fixed inset-x-0 bottom-0 top-16 z-30 bg-[#FAF8F6]"
+        />
+      )}
+      <div
+        key={pathname}
+        className={animate ? "optique-page-settle" : undefined}
+      >
+        {children}
+      </div>
+    </>
+  );
+}

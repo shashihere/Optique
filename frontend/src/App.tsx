@@ -3,6 +3,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import { CompareProvider } from "@/store/CompareContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { Home } from "@/pages/Home";
 import { Shop } from "@/pages/Shop";
 import { ProductDetails } from "@/pages/ProductDetails";
@@ -23,21 +24,23 @@ export function App() {
         <CompareProvider>
           <div className="flex min-h-screen flex-col bg-[#FAF8F6] text-[#1F1E1C]">
             <Navbar />
-            <main className="flex-1">
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/shop" element={<Shop />} />
-                <Route path="/products/:id" element={<ProductDetails />} />
-                <Route path="/stylist" element={<AIStylist />} />
-                <Route path="/face-analysis" element={<FaceAnalysis />} />
-                <Route path="/try-on" element={<VirtualTryOn />} />
-                <Route path="/compare" element={<Compare />} />
-                <Route path="/recommendations" element={<Recommendations />} />
-                <Route path="/wishlist" element={<Wishlist />} />
-                <Route path="/profile" element={<Profile />} />
-                <Route path="/auth" element={<Auth />} />
-                <Route path="/admin" element={<AdminDashboard />} />
-              </Routes>
+            <main className="flex-1 overflow-x-clip">
+              <PageTransition>
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/shop" element={<Shop />} />
+                  <Route path="/products/:id" element={<ProductDetails />} />
+                  <Route path="/stylist" element={<AIStylist />} />
+                  <Route path="/face-analysis" element={<FaceAnalysis />} />
+                  <Route path="/try-on" element={<VirtualTryOn />} />
+                  <Route path="/compare" element={<Compare />} />
+                  <Route path="/recommendations" element={<Recommendations />} />
+                  <Route path="/wishlist" element={<Wishlist />} />
+                  <Route path="/profile" element={<Profile />} />
+                  <Route path="/auth" element={<Auth />} />
+                  <Route path="/admin" element={<AdminDashboard />} />
+                </Routes>
+              </PageTransition>
             </main>
             <Footer />
           </div>

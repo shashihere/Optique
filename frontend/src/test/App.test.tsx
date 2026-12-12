@@ -57,6 +57,7 @@ describe("Optique App", () => {
     fetchSpy.mockClear();
     window.history.pushState({}, "", "/");
     vi.stubGlobal("fetch", fetchSpy);
+    vi.stubGlobal("scrollTo", vi.fn());
   });
 
   it("renders Optique homepage hero, service pillars, subscribe banner, and navigation", async () => {
@@ -92,5 +93,15 @@ describe("Optique App", () => {
     render(<App />);
     expect(await screen.findByText("Welcome back")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Sign in" })).toBeInTheDocument();
+  });
+
+  it("triggers clip reveal transition only when navigating to another page", async () => {
+    const { container } = render(<App />);
+    expect(await screen.findByText("Find frames that feel like you.")).toBeInTheDocument();
+    expect(container.querySelector('[data-transition="clip-reveal"]')).toBeNull();
+
+    fireEvent.click(screen.getAllByRole("link", { name: "Shop" })[0]);
+    expect(await screen.findByText("Explore Eyewear")).toBeInTheDocument();
+    expect(container.querySelector('[data-transition="clip-reveal"]')).toHaveClass("optique-clip-curtain");
   });
 });
