@@ -76,8 +76,8 @@ const STUDIO_PANELS: Record<
       desc: "Stack shortlisted frames next to each other to compare bridge width, temple length, and pricing clearly.",
       cta: "Compare Frames",
       to: "/compare",
-      image: "/images/digi-eyewear.jpg",
-      alt: "Blue-light and desk eyeglasses collection",
+      image: "/images/spec-comparison.jpg",
+      alt: "Side-by-side comparison of black rectangular and translucent cat-eye eyeglasses on marble plinths",
     },
   ],
   proportions: [
