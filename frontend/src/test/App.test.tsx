@@ -63,9 +63,9 @@ describe("Optique App", () => {
 
   it("renders Optique homepage hero, studio tabs, frame silhouettes, and subscribe banner", async () => {
     render(<App />);
-    expect(await screen.findByText("Find frames that feel like you.")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /Find frames that feel like you\./i })).toBeInTheDocument();
     expect(screen.getAllByText("Optique").length).toBeGreaterThanOrEqual(2);
-    expect(screen.getByText(/Browse by Frame Shape/i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Browse by Frame Shape/i })).toBeInTheDocument();
     expect(screen.getByText("Optique AI Studio")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Subscribe" })).toBeInTheDocument();
     expect(await screen.findAllByText(mockProduct.name)).not.toHaveLength(0);
@@ -101,7 +101,7 @@ describe("Optique App", () => {
 
   it("triggers clip reveal transition only when navigating to another page", async () => {
     const { container } = render(<App />);
-    expect(await screen.findByText("Find frames that feel like you.")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /Find frames that feel like you\./i })).toBeInTheDocument();
     expect(container.querySelector('[data-transition="clip-reveal"]')).toBeNull();
 
     fireEvent.click(screen.getAllByRole("link", { name: "Shop" })[0]);

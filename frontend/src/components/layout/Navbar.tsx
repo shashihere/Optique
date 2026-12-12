@@ -89,7 +89,8 @@ export function Navbar() {
                 Optique
               </span>
               <span className="hidden text-xs font-normal text-[#6B6B6B] xl:inline-block">
-                From conversation to curation
+                From conversation to{" "}
+                <span className="font-cursive text-[15px] text-[#492FFB]">curation</span>
               </span>
             </Link>
 

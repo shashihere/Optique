@@ -290,10 +290,12 @@ export function Home() {
         <div className="mx-auto max-w-[1512px] overflow-hidden bg-[#F5F4F0] px-4 pt-14 sm:rounded-[11px] sm:px-8 sm:pt-16 lg:pt-20">
           <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
             <p className="text-xs font-medium text-[#492FFB] sm:text-sm">
-              Optique · From conversation to curation
+              Optique · From conversation to{" "}
+              <span className="font-cursive text-[1.25em]">curation</span>
             </p>
             <h1 className="mt-3 text-4xl font-normal leading-[1.08] tracking-[-0.03em] text-[#1A1A1A] sm:text-6xl lg:text-[72px]">
-              Find frames that feel like you.
+              Find frames that{" "}
+              <span className="font-cursive px-1 text-[1.14em] text-[#492FFB]">feel like you.</span>
             </h1>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#474747] sm:text-xl sm:leading-[1.5]">
               Guided eyewear fitting combining catalog-grounded frame recommendations, facial
@@ -340,8 +342,9 @@ export function Home() {
           <div className="flex flex-col justify-between gap-4 p-3 lg:w-[320px] lg:shrink-0">
             <div>
               <h2 className="text-2xl font-normal leading-[1.3] text-[#1A1A1A]">
-                Browse by Frame Shape across{" "}
-                <strong className="font-medium">live Lenskart silhouettes</strong>
+                Browse by{" "}
+                <span className="font-cursive text-[1.18em] text-[#492FFB]">Frame Shape</span>{" "}
+                across <strong className="font-medium">live Lenskart silhouettes</strong>
               </h2>
             </div>
             <Link
@@ -376,7 +379,8 @@ export function Home() {
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-lg font-medium text-[#492FFB] sm:text-xl">Optique AI Studio</p>
           <h2 className="mt-1 text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-[#1A1A1A] sm:text-[42px]">
-            Everything you need for the right fit
+            Everything you need for{" "}
+            <span className="font-cursive text-[1.14em] text-[#492FFB]">the right fit</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#6B6B6B] sm:text-xl">
             Curate frames by silhouette, proportion ratio, and live canvas preview — all grounded in
@@ -561,7 +565,8 @@ export function Home() {
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-lg font-medium text-[#492FFB] sm:text-xl">Curated by Need</p>
           <h2 className="mt-1 text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-[#1A1A1A] sm:text-[42px]">
-            Built for how you wear your frames
+            Built for how you{" "}
+            <span className="font-cursive text-[1.14em] text-[#492FFB]">wear your frames</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#6B6B6B] sm:text-xl">
             From daily prescription opticals to blue-light studio lenses and polarized sunwear.
@@ -614,7 +619,9 @@ export function Home() {
         <div className="max-w-3xl">
           <p className="text-lg font-medium text-[#492FFB] sm:text-xl">How Optique Works</p>
           <h2 className="mt-1 text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-[#1A1A1A] sm:text-[42px]">
-            From first prompt to confident fit in four clear steps
+            From first prompt to{" "}
+            <span className="font-cursive text-[1.14em] text-[#492FFB]">confident fit</span>{" "}
+            in four clear steps
           </h2>
         </div>
 
@@ -723,7 +730,8 @@ export function Home() {
         <div className="mx-auto flex min-h-[520px] max-w-[1512px] flex-col items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#010518_0%,#041031_15.16%,#12346b_40.38%,#265b9e_57.21%,#81b7e6_83.17%,#e7f7ff_100%)] px-4 py-16 text-center text-white sm:rounded-[10px] sm:px-8">
           <Compass className="mb-4 h-7 w-7 text-[#E5ED49]" strokeWidth={1.5} />
           <h2 className="max-w-3xl text-3xl font-normal leading-[1.1] tracking-[-0.02em] sm:text-[50px]">
-            Start fitting frames built for your proportions
+            Start fitting frames built for{" "}
+            <span className="font-cursive text-[1.14em] text-[#E5ED49]">your proportions</span>
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-xl">
             Ask the AI Stylist for tailored matches or receive dispatches when new silhouettes join

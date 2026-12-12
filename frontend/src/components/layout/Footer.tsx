@@ -95,7 +95,10 @@ export function Footer() {
               <Glasses className="h-3.5 w-3.5" strokeWidth={1.75} />
             </span>
             <span className="font-semibold">Optique</span>
-            <span className="text-[#707070]">· From conversation to curation</span>
+            <span className="text-[#707070]">
+              · From conversation to{" "}
+              <span className="font-cursive text-[15px] text-[#492FFB]">curation</span>
+            </span>
           </div>
           <p className="max-w-xl leading-relaxed">
             Face proportion heuristics assist frame styling rather than calibrated optometric measurement.
