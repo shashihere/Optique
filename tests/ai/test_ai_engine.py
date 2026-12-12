@@ -353,3 +353,59 @@ def test_landmarker_skin_localization_chest_up_portrait():
     assert 0.28 <= align["eye_y"] <= 0.44
     assert 0.24 <= align["frame_width_ratio"] <= 0.42
 
+
+@pytest.mark.asyncio
+async def test_frame_cutout_falls_back_to_urllib_on_httpx_403(monkeypatch):
+    import io
+
+    from PIL import Image, ImageDraw
+
+    import ai_engine.virtual_tryon.frame_cutout as fc
+
+    fc._CUTOUT_CACHE.clear()
+
+    img = Image.new("RGB", (320, 140), (255, 255, 255))
+    d = ImageDraw.Draw(img)
+    d.rectangle([20, 35, 140, 105], outline=(25, 25, 25), width=8)
+    d.rectangle([180, 35, 300, 105], outline=(25, 25, 25), width=8)
+    d.rectangle([140, 50, 180, 62], fill=(25, 25, 25))
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    png_sample = buf.getvalue()
+
+    class _FakeResp:
+        status_code = 403
+        headers = {"content-type": "text/html"}
+        content = b"Forbidden" * 40
+
+    async def _fake_get(self, url):
+        return _FakeResp()
+
+    seen_urls: list[str] = []
+
+    def _fake_urllib(url: str, timeout: float):
+        seen_urls.append(url)
+        return png_sample
+
+    monkeypatch.setattr(fc.httpx.AsyncClient, "get", _fake_get)
+    monkeypatch.setattr(fc, "_fetch_via_urllib", _fake_urllib)
+
+    product = {
+        "id": "jj_e70292_test",
+        "images": {
+            "primary": "https://static5.lenskart.com/item_002_angle.png",
+            "gallery": [
+                "https://static5.lenskart.com/item_003_back.png",
+                "https://static5.lenskart.com/item_001_front.png",
+            ],
+            "tryon_asset": "/frames/square-tortoise.svg",
+        },
+    }
+    resolved = await fc.resolve_product_frame_cutout(product)
+    assert resolved is not None
+    data, media_type = resolved
+    assert media_type == "image/png"
+    assert len(data) > 256
+    assert seen_urls == ["https://static5.lenskart.com/item_001_front.png"]
+
+

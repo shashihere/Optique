@@ -220,10 +220,11 @@ async def get_product_frame_cutout(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Frame cutout unavailable")
 
     data, media_type = resolved
+    cache_control = "public, max-age=86400" if media_type == "image/png" else "no-store"
     return Response(
         content=data,
         media_type=media_type,
-        headers={"Cache-Control": "public, max-age=86400"},
+        headers={"Cache-Control": cache_control},
     )
 
 

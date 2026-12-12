@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "@/App";
+import { pickFrontProductImageUrl } from "@/pages/VirtualTryOn";
 
 const mockProduct = {
   id: "prod_001",
@@ -158,6 +159,20 @@ describe("Optique App", () => {
     expect((await screen.findAllByText("Titanium Emerald Round Spec")).length).toBeGreaterThanOrEqual(1);
     const activeThumb = screen.getAllByAltText("Titanium Emerald Round Spec")[0] as HTMLImageElement;
     expect(activeThumb.src).toBe("https://static5.lenskart.com/targeted-frame.jpg");
+
+    // Front photo helper prioritizes straight-on front view over angled primary image
+    const orderedUrl = pickFrontProductImageUrl({
+      ...targetedProduct,
+      images: {
+        primary: "https://static5.lenskart.com/jj_002_angle.png",
+        gallery: [
+          "https://static5.lenskart.com/jj_003_back.png",
+          "https://static5.lenskart.com/jj_001_front.png",
+        ],
+        tryon_asset: "/frames/square-tortoise.svg",
+      },
+    });
+    expect(orderedUrl).toBe("https://static5.lenskart.com/jj_001_front.png");
   });
 
   it("holds page state across SPA navigation until full refresh", async () => {

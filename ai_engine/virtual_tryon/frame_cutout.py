@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import io
 import logging
+import urllib.request
 from collections import OrderedDict, deque
 from pathlib import Path
 from typing import Any
@@ -45,7 +46,7 @@ def sort_candidate_urls(urls: list[str]) -> list[str]:
         lower = url.lower()
         if "_back" in lower or "back." in lower:
             return (3, url)
-        if "-pdp-1" in lower or "_1." in lower or "_1_" in lower or "front" in lower:
+        if "-pdp-1" in lower or "_001" in lower or "_1." in lower or "_1_" in lower or "front" in lower:
             return (0, url)
         if "-pdp-5" in lower or "_2." in lower or "_2_" in lower:
             return (1, url)
@@ -150,16 +151,44 @@ def extract_transparent_frame_png(raw_bytes: bytes, max_width: int = 640) -> byt
     return buf.getvalue()
 
 
-async def _fetch_image_bytes(client: httpx.AsyncClient, url: str) -> tuple[str, bytes] | None:
+_BROWSER_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Referer": "https://www.lenskart.com/",
+}
+
+
+def _fetch_via_urllib(url: str, timeout: float) -> bytes | None:
+    req = urllib.request.Request(url, headers=_BROWSER_HEADERS)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        ctype = str(resp.headers.get("Content-Type") or "").lower()
+        data = resp.read()
+        if ctype.startswith("text/html") or len(data) < 256:
+            return None
+        return data
+
+
+async def _fetch_image_bytes(client: httpx.AsyncClient, url: str, timeout: float = 8.0) -> tuple[str, bytes] | None:
     try:
         resp = await client.get(url)
-        resp.raise_for_status()
-        if len(resp.content) < 256:
-            return None
-        return (url, resp.content)
+        ctype = str(resp.headers.get("content-type") or "").lower()
+        if resp.status_code == 200 and not ctype.startswith("text/html") and len(resp.content) >= 256:
+            return (url, resp.content)
     except Exception as exc:
-        logger.debug("Failed to fetch frame image %s: %s", url, exc)
-        return None
+        logger.debug("httpx fetch failed for %s: %s", url, exc)
+
+    # Cloudflare/CDN often rejects httpx TLS fingerprint with 403 while stdlib urllib succeeds.
+    try:
+        data = await asyncio.to_thread(_fetch_via_urllib, url, timeout)
+        if data is not None:
+            return (url, data)
+    except Exception as exc:
+        logger.debug("urllib fallback failed for %s: %s", url, exc)
+    return None
 
 
 async def resolve_product_frame_cutout(
@@ -181,9 +210,8 @@ async def resolve_product_frame_cutout(
         return cached
 
     if candidates:
-        headers = {"User-Agent": "Mozilla/5.0 (compatible; OptiqueTryOn/1.0)"}
-        async with httpx.AsyncClient(timeout=http_timeout, follow_redirects=True, headers=headers) as client:
-            first = await _fetch_image_bytes(client, candidates[0])
+        async with httpx.AsyncClient(timeout=http_timeout, follow_redirects=True, headers=_BROWSER_HEADERS) as client:
+            first = await _fetch_image_bytes(client, candidates[0], http_timeout)
             best_raw: bytes | None = None
             best_score = 999.0
 
@@ -199,7 +227,9 @@ async def resolve_product_frame_cutout(
                 candidates_rest = candidates[1:5]
 
             if candidates_rest:
-                fetched = await asyncio.gather(*(_fetch_image_bytes(client, u) for u in candidates_rest))
+                fetched = await asyncio.gather(
+                    *(_fetch_image_bytes(client, u, http_timeout) for u in candidates_rest)
+                )
                 for item in fetched:
                     if item is None:
                         continue

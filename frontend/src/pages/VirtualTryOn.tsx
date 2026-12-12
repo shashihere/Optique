@@ -8,6 +8,35 @@ import type { Product, TryOnAlignment, TryOnSession } from "@/types";
 import { formatINR } from "@/utils/cn";
 import { Badge, Button, Card } from "@/components/ui/primitives";
 
+type LoadedFrameOverlay = {
+  img: HTMLImageElement;
+  blendMode: "source-over" | "multiply";
+  scaleBoost: number;
+};
+
+export function pickFrontProductImageUrl(product: Product): string | null {
+  const candidates = [...(product.images.gallery || []), product.images.primary].filter(
+    (u): u is string => Boolean(u) && (u.startsWith("http://") || u.startsWith("https://"))
+  );
+  if (candidates.length === 0) return null;
+  const rank = (url: string) => {
+    const lower = url.toLowerCase();
+    if (lower.includes("_back") || lower.includes("back.")) return 3;
+    if (
+      lower.includes("-pdp-1") ||
+      lower.includes("_001") ||
+      lower.includes("_1.") ||
+      lower.includes("_1_") ||
+      lower.includes("front")
+    ) {
+      return 0;
+    }
+    if (lower.includes("-pdp-5") || lower.includes("_2.") || lower.includes("_2_")) return 1;
+    return 2;
+  };
+  return [...candidates].sort((a, b) => rank(a) - rank(b))[0];
+}
+
 export function VirtualTryOn() {
   const { user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -20,7 +49,7 @@ export function VirtualTryOn() {
   const [frames, setFrames] = useCachedState<Product[]>("tryon.frames", []);
   const [selectedProduct, setSelectedProduct] = useCachedState<Product | null>("tryon.selectedProduct", null);
   const [frameQuery, setFrameQuery] = useCachedState("tryon.frameQuery", "");
-  const [loadedFrameImg, setLoadedFrameImg] = useState<HTMLImageElement | null>(null);
+  const [loadedFrame, setLoadedFrame] = useState<LoadedFrameOverlay | null>(null);
   const [loadingFrame, setLoadingFrame] = useState(false);
 
   const [selfieId, setSelfieId] = useCachedState<string | null>("tryon.selfieId", null);
@@ -114,40 +143,88 @@ export function VirtualTryOn() {
     };
   }, [selfieLocalUrl]);
 
-  // Load transparent front-view PNG cutout for the exact selected product
+  // Load transparent front-view PNG cutout for the exact selected product;
+  // if the backend falls back to a schematic SVG, load the live front photo with multiply blending instead.
   useEffect(() => {
     if (!selectedProduct) {
-      setLoadedFrameImg(null);
+      setLoadedFrame(null);
       return;
     }
     let cancelled = false;
+    let objectUrl: string | null = null;
+    const controller = new AbortController();
     setLoadingFrame(true);
 
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = () => {
-      if (cancelled) return;
-      setLoadedFrameImg(img);
-      setLoadingFrame(false);
-    };
-    img.onerror = () => {
-      if (cancelled) return;
-      // Only fall back to static shape asset if backend cutout is unavailable
-      const fallback = new Image();
-      fallback.onload = () => {
+    const loadStaticFallback = () => {
+      const frontPhotoUrl = pickFrontProductImageUrl(selectedProduct);
+      const tryAssetFallback = () => {
+        const svgImg = new Image();
+        svgImg.onload = () => {
+          if (cancelled) return;
+          setLoadedFrame({ img: svgImg, blendMode: "source-over", scaleBoost: 1 });
+          setLoadingFrame(false);
+        };
+        svgImg.onerror = () => {
+          if (!cancelled) setLoadingFrame(false);
+        };
+        svgImg.src = selectedProduct.images.tryon_asset;
+      };
+
+      if (!frontPhotoUrl) {
+        tryAssetFallback();
+        return;
+      }
+
+      const photoImg = new Image();
+      photoImg.onload = () => {
         if (cancelled) return;
-        setLoadedFrameImg(fallback);
+        setLoadedFrame({ img: photoImg, blendMode: "multiply", scaleBoost: 1.08 });
         setLoadingFrame(false);
       };
-      fallback.onerror = () => {
-        if (!cancelled) setLoadingFrame(false);
+      photoImg.onerror = () => {
+        if (!cancelled) tryAssetFallback();
       };
-      fallback.src = selectedProduct.images.tryon_asset;
+      photoImg.src = frontPhotoUrl;
     };
-    img.src = api.tryOnCutoutUrl(selectedProduct.id);
+
+    const loadCutout = async () => {
+      try {
+        const resp = await fetch(api.tryOnCutoutUrl(selectedProduct.id), {
+          signal: controller.signal,
+        });
+        const contentType = (resp.headers.get("content-type") || "").toLowerCase();
+        if (resp.ok && contentType.includes("image/png")) {
+          const blob = await resp.blob();
+          if (cancelled) return;
+          if (typeof URL.createObjectURL === "function") {
+            objectUrl = URL.createObjectURL(blob);
+            const pngImg = new Image();
+            pngImg.onload = () => {
+              if (cancelled) return;
+              setLoadedFrame({ img: pngImg, blendMode: "source-over", scaleBoost: 1 });
+              setLoadingFrame(false);
+            };
+            pngImg.onerror = () => {
+              if (!cancelled) loadStaticFallback();
+            };
+            pngImg.src = objectUrl;
+            return;
+          }
+        }
+      } catch {
+        // Network / abort / CORS error handled below
+      }
+      if (!cancelled) loadStaticFallback();
+    };
+
+    void loadCutout();
 
     return () => {
       cancelled = true;
+      controller.abort();
+      if (objectUrl && typeof URL.revokeObjectURL === "function") {
+        URL.revokeObjectURL(objectUrl);
+      }
     };
   }, [selectedProduct?.id]);
 
@@ -164,22 +241,25 @@ export function VirtualTryOn() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(faceImg, 0, 0, canvas.width, canvas.height);
 
-    if (!loadedFrameImg) return;
+    if (!loadedFrame) return;
 
     const cx = (alignment.center_x + offsetX) * canvas.width;
     const cy = (alignment.eye_y + offsetY) * canvas.height;
-    const fw = alignment.frame_width_ratio * scale * canvas.width;
-    const fh = fw * (loadedFrameImg.height / Math.max(1, loadedFrameImg.width));
+    const fw = alignment.frame_width_ratio * scale * loadedFrame.scaleBoost * canvas.width;
+    const fh = fw * (loadedFrame.img.height / Math.max(1, loadedFrame.img.width));
 
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(((alignment.angle_deg + rotationDeg) * Math.PI) / 180);
-    ctx.shadowColor = "rgba(0,0,0,0.22)";
-    ctx.shadowBlur = 7;
-    ctx.shadowOffsetY = 3;
-    ctx.drawImage(loadedFrameImg, -fw / 2, -fh / 2, fw, fh);
+    ctx.globalCompositeOperation = loadedFrame.blendMode;
+    if (loadedFrame.blendMode === "source-over") {
+      ctx.shadowColor = "rgba(0,0,0,0.22)";
+      ctx.shadowBlur = 7;
+      ctx.shadowOffsetY = 3;
+    }
+    ctx.drawImage(loadedFrame.img, -fw / 2, -fh / 2, fw, fh);
     ctx.restore();
-  }, [faceReadyTick, loadedFrameImg, alignment, scale, offsetX, offsetY, rotationDeg]);
+  }, [faceReadyTick, loadedFrame, alignment, scale, offsetX, offsetY, rotationDeg]);
 
   // Poll Stage 2 async job while queued/processing
   useEffect(() => {
