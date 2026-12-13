@@ -24,9 +24,9 @@ export function App() {
       <AuthProvider>
         <PageStateProvider>
           <CompareProvider>
-            <div className="flex min-h-screen flex-col bg-white text-[#1A1A1A]">
+            <div className="flex min-h-screen w-full min-w-0 flex-col overflow-x-clip bg-white text-[#1A1A1A]">
               <Navbar />
-              <main className="flex-1 overflow-x-clip">
+              <main className="w-full min-w-0 flex-1 overflow-x-clip">
                 <PageTransition>
                   <Routes>
                     <Route path="/" element={<Home />} />

@@ -44,7 +44,7 @@ export function PageTransition({ children, hasNavbar = true }: PageTransitionPro
       )}
       <div
         key={pathname}
-        className={animate ? "optique-page-settle" : undefined}
+        className={animate ? "w-full min-w-0 optique-page-settle" : "w-full min-w-0"}
       >
         {children}
       </div>

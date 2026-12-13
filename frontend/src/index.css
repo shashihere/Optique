@@ -15,6 +15,12 @@
     --lensly-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   body {
     background-color: var(--lensly-bg);
     color: var(--lensly-ink);

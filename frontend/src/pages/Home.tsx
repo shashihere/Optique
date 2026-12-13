@@ -284,9 +284,9 @@ export function Home() {
   const activeCards = STUDIO_PANELS[activeTab];
 
   return (
-    <div className="bg-white text-[#1A1A1A]">
+    <div className="w-full min-w-0 overflow-x-clip bg-white text-[#1A1A1A]">
       {/* 1. Full-Screen Editorial Banner + Coded Action Buttons */}
-      <section className="w-full bg-white">
+      <section className="w-full overflow-x-clip bg-white">
         <div className="relative w-full overflow-hidden bg-[#1A1A1A] aspect-[16/9] lg:aspect-auto lg:h-[calc(100svh-6.75rem)] lg:min-h-[500px] lg:max-h-[920px]">
           <img
             src="/images/optique-hero-banner.jpg"
@@ -438,27 +438,27 @@ export function Home() {
           </div>
         </div>
 
-        <div className="mt-12 grid w-full grid-cols-1 sm:grid-cols-2">
+        <div className="mt-12 grid w-full min-w-0 grid-cols-1 overflow-hidden md:grid-cols-2">
           {activeCards.map((card) => (
             <Link
               key={card.title}
               to={card.to}
-              className="group relative block aspect-square overflow-hidden bg-[#1A1A1A]"
+              className="group relative block w-full min-w-0 aspect-square overflow-hidden bg-[#1A1A1A]"
             >
               <img
                 src={card.image}
                 alt={card.alt}
-                className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                className="block h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
               />
               <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0.28)_26%,transparent_52%)]" />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 sm:p-8">
-                <div className="min-w-0 max-w-[440px]">
+              <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 p-5 sm:p-6 lg:p-8">
+                <div className="min-w-0 flex-1 basis-[220px] max-w-[440px]">
                   <h3 className="text-lg font-medium leading-snug text-white sm:text-[22px]">
                     {card.title}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-white/85 sm:text-sm">{card.desc}</p>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-2 border-b border-white/80 pb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors group-hover:border-[#D6A17C] group-hover:text-[#F2E4D7]">
+                <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap border-b border-white/80 pb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors group-hover:border-[#D6A17C] group-hover:text-[#F2E4D7]">
                   {card.cta}
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </span>
