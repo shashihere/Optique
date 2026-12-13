@@ -25,26 +25,26 @@ export function StudioAuthGate({
 }: StudioAuthGateProps) {
   return (
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="grid overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white lg:grid-cols-12">
+      <div className="grid overflow-hidden rounded-2xl border border-[#E6E1DA] bg-white lg:grid-cols-12">
         <div className="flex flex-col justify-between p-8 sm:p-10 lg:col-span-7">
           <div>
             <div className="flex items-center gap-3">
               <img src="/images/optique-logo.png" alt="Optique" className="h-8 w-auto object-contain" />
-              <span className="text-xs font-medium uppercase tracking-[0.14em] text-[#132D56]">
+              <span className="text-xs font-medium uppercase tracking-[0.14em] text-[#A8724B]">
                 {eyebrow}
               </span>
             </div>
-            <h1 className="mt-6 text-3xl font-medium tracking-tight text-[#0F172A] sm:text-[34px]">
+            <h1 className="mt-6 text-3xl font-medium tracking-tight text-[#1A1A1A] sm:text-[34px]">
               {heading}
             </h1>
             {accentWord && (
-              <p className="mt-1 font-cursive text-3xl text-[#132D56]">{accentWord}</p>
+              <p className="mt-1 font-cursive text-3xl text-[#A8724B]">{accentWord}</p>
             )}
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-[#475569]">{description}</p>
-            <ul className="mt-6 space-y-2.5 text-xs text-[#334155]">
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-[#5C5750]">{description}</p>
+            <ul className="mt-6 space-y-2.5 text-xs text-[#474747]">
               {highlights.map((item) => (
                 <li key={item} className="flex items-center gap-2.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#132D56]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#A8724B]" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -61,7 +61,7 @@ export function StudioAuthGate({
           </div>
         </div>
 
-        <div className="relative min-h-64 bg-[#F1F5F9] lg:col-span-5">
+        <div className="relative min-h-64 bg-[#F5F4F0] lg:col-span-5">
           <img src={previewImage} alt={previewAlt} className="h-full w-full object-cover" />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
         </div>

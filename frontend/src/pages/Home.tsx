@@ -284,10 +284,10 @@ export function Home() {
   const activeCards = STUDIO_PANELS[activeTab];
 
   return (
-    <div className="bg-white text-[#0F172A]">
+    <div className="bg-white text-[#1A1A1A]">
       {/* 1. Full-Screen Editorial Banner + Coded Action Buttons */}
-      <section className="w-full bg-[#F1F5F9]">
-        <div className="relative w-full overflow-hidden bg-[#0F172A] aspect-[16/9] lg:aspect-auto lg:h-[calc(100svh-6.75rem)] lg:min-h-[500px] lg:max-h-[920px]">
+      <section className="w-full bg-[#F5F4F0]">
+        <div className="relative w-full overflow-hidden bg-[#1A1A1A] aspect-[16/9] lg:aspect-auto lg:h-[calc(100svh-6.75rem)] lg:min-h-[500px] lg:max-h-[920px]">
           <img
             src="/images/optique-hero-banner.jpg"
             alt="From Conversation to curation — AI-powered eyewear recommendations that match your style"
@@ -298,7 +298,7 @@ export function Home() {
 
           <Link
             to="/stylist"
-            className="group absolute left-[4.4%] top-[75%] inline-flex items-center gap-2 rounded-full border border-white/75 bg-white/10 px-3.5 py-1.5 text-[11px] font-medium text-white backdrop-blur-sm transition-all duration-200 hover:border-white hover:bg-white hover:text-[#0F172A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-5 sm:py-2.5 sm:text-sm"
+            className="group absolute left-[4.4%] top-[75%] inline-flex items-center gap-2 rounded-full border border-white/75 bg-white/10 px-3.5 py-1.5 text-[11px] font-medium text-white backdrop-blur-sm transition-all duration-200 hover:border-white hover:bg-white hover:text-[#1A1A1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-5 sm:py-2.5 sm:text-sm"
           >
             <span>Try AI Stylist</span>
             <ArrowRight
@@ -309,7 +309,7 @@ export function Home() {
 
           <Link
             to="/shop"
-            className="group absolute bottom-[5%] right-[3.4%] inline-flex items-center gap-2 border-b border-white/80 pb-1 text-xs font-medium text-white transition-all duration-200 hover:border-white hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:text-sm"
+            className="group absolute bottom-[5%] right-[3.4%] inline-flex items-center gap-2 border-b border-white/80 pb-1 text-xs font-medium text-white transition-all duration-200 hover:border-white hover:text-[#E5ED49] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:text-sm"
           >
             <span>Shop the Collection</span>
             <ArrowRight
@@ -320,39 +320,39 @@ export function Home() {
         </div>
 
         <div className="mx-auto flex max-w-5xl flex-col items-center px-4 py-10 text-center sm:px-8 sm:py-12">
-            <p className="text-xs font-medium text-[#132D56] sm:text-sm">
+            <p className="text-xs font-medium text-[#A8724B] sm:text-sm">
               Optique · From conversation to{" "}
               <span className="font-cursive text-[1.25em]">curation</span>
             </p>
-            <h1 className="mt-2.5 text-3xl font-normal leading-[1.1] tracking-[-0.03em] text-[#0F172A] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-2.5 text-3xl font-normal leading-[1.1] tracking-[-0.03em] text-[#1A1A1A] sm:text-5xl lg:text-6xl">
               Find frames that{" "}
-              <span className="font-cursive px-1 text-[1.14em] text-[#132D56]">feel like you.</span>
+              <span className="font-cursive px-1 text-[1.14em] text-[#A8724B]">feel like you.</span>
             </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#334155] sm:text-lg">
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#474747] sm:text-lg">
               Guided eyewear fitting combining catalog-grounded frame recommendations, facial
               proportion heuristics, and canvas virtual try-on.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
                 to="/stylist"
-                className="inline-flex h-12 items-center gap-2 rounded-[11px] bg-[linear-gradient(to_right,#0F284D,#1A3D73)] px-6 text-sm font-medium text-white transition-all hover:bg-[linear-gradient(to_right,#0B1D39,#132D56)]"
+                className="inline-flex h-12 items-center gap-2 rounded-[11px] bg-[linear-gradient(to_right,#a66d46,#c98e63)] px-6 text-sm font-medium text-white transition-all hover:bg-[linear-gradient(to_right,#b57b52,#d6a17c)]"
               >
                 Discover Your Style
                 <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
               </Link>
               <Link
                 to="/shop"
-                className="inline-flex h-12 items-center rounded-[11px] border border-[#CBD5E1] bg-white px-6 text-sm font-medium text-[#0F172A] transition-colors hover:bg-[#F1F5F9]"
+                className="inline-flex h-12 items-center rounded-[11px] border border-[#D5D5D5] bg-white px-6 text-sm font-medium text-[#1A1A1A] transition-colors hover:bg-[#F1F1F1]"
               >
                 Browse Catalogue
               </Link>
             </div>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-[#475569]">
-              <Link to="/face-analysis" className="inline-flex items-center gap-1.5 hover:text-[#0F172A]">
-                <ScanFace className="h-4 w-4 text-[#132D56]" strokeWidth={1.75} /> Face Shape Scan
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-[#535353]">
+              <Link to="/face-analysis" className="inline-flex items-center gap-1.5 hover:text-[#1A1A1A]">
+                <ScanFace className="h-4 w-4 text-[#A8724B]" strokeWidth={1.75} /> Face Shape Scan
               </Link>
-              <Link to="/try-on" className="inline-flex items-center gap-1.5 hover:text-[#0F172A]">
-                <Camera className="h-4 w-4 text-[#132D56]" strokeWidth={1.75} /> Virtual Try-On
+              <Link to="/try-on" className="inline-flex items-center gap-1.5 hover:text-[#1A1A1A]">
+                <Camera className="h-4 w-4 text-[#A8724B]" strokeWidth={1.75} /> Virtual Try-On
               </Link>
             </div>
           </div>
@@ -360,18 +360,18 @@ export function Home() {
 
       {/* 2. Frame Silhouette Showcase Panel */}
       <section className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="flex flex-col-reverse gap-6 overflow-hidden rounded-[10px] bg-[#F1F5F9] p-3 lg:flex-row lg:items-stretch">
+        <div className="flex flex-col-reverse gap-6 overflow-hidden rounded-[10px] bg-[#F5F4F0] p-3 lg:flex-row lg:items-stretch">
           <div className="flex flex-col justify-between gap-4 p-3 lg:w-[320px] lg:shrink-0">
             <div>
-              <h2 className="text-2xl font-normal leading-[1.3] text-[#0F172A]">
+              <h2 className="text-2xl font-normal leading-[1.3] text-[#1A1A1A]">
                 Browse by{" "}
-                <span className="font-cursive text-[1.18em] text-[#132D56]">Frame Shape</span>{" "}
+                <span className="font-cursive text-[1.18em] text-[#A8724B]">Frame Shape</span>{" "}
                 across <strong className="font-medium">live Lenskart silhouettes</strong>
               </h2>
             </div>
             <Link
               to="/shop"
-              className="inline-flex h-12 w-fit items-center justify-center rounded-[10px] px-5 text-sm font-medium text-[#0F172A] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.15)] transition-colors hover:bg-black/5"
+              className="inline-flex h-12 w-fit items-center justify-center rounded-[10px] px-5 text-sm font-medium text-[#1A1A1A] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.15)] transition-colors hover:bg-black/5"
             >
               View all frames
             </Link>
@@ -382,14 +382,14 @@ export function Home() {
               <Link
                 key={shape.slug}
                 to={`/shop?shape=${shape.slug}`}
-                className="group flex flex-col items-center justify-center rounded-[6px] bg-white p-4 transition-colors hover:bg-[#FFFFFF]/90 hover:shadow-[inset_0_0_0_1px_rgba(19,45,86,0.45)]"
+                className="group flex flex-col items-center justify-center rounded-[6px] bg-white p-4 transition-colors hover:bg-[#FFFFFF]/90 hover:shadow-[inset_0_0_0_1px_rgba(181,123,82,0.45)]"
               >
                 <img
                   src={shape.asset}
                   alt={shape.name}
                   className="h-10 w-full max-w-[100px] object-contain transition-transform duration-200 group-hover:scale-105"
                 />
-                <span className="mt-2.5 text-xs font-medium text-[#0F172A]">{shape.name}</span>
+                <span className="mt-2.5 text-xs font-medium text-[#1A1A1A]">{shape.name}</span>
               </Link>
             ))}
           </div>
@@ -400,12 +400,12 @@ export function Home() {
       <section className="py-16 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-lg font-medium text-[#132D56] sm:text-xl">Optique AI Studio</p>
-            <h2 className="mt-1 text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-[#0F172A] sm:text-[42px]">
+            <p className="text-lg font-medium text-[#A8724B] sm:text-xl">Optique AI Studio</p>
+            <h2 className="mt-1 text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-[#1A1A1A] sm:text-[42px]">
               Everything you need for{" "}
-              <span className="font-cursive text-[1.14em] text-[#132D56]">the right fit</span>
+              <span className="font-cursive text-[1.14em] text-[#A8724B]">the right fit</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#64748B] sm:text-xl">
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#6B6B6B] sm:text-xl">
               Curate frames by silhouette, proportion ratio, and live canvas preview — all grounded in
               real frame specs.
             </p>
@@ -414,7 +414,7 @@ export function Home() {
           <div
             role="tablist"
             aria-label="Optical studio modes"
-            className="mx-auto mt-10 flex max-w-[600px] rounded-[10px] bg-[#F1F5F9] p-0.5"
+            className="mx-auto mt-10 flex max-w-[600px] rounded-[10px] bg-[#F2F2F2] p-0.5"
           >
             {STUDIO_TABS.map((tab) => {
               const selected = activeTab === tab.key;
@@ -427,8 +427,8 @@ export function Home() {
                   onClick={() => setActiveTab(tab.key)}
                   className={`min-h-[40px] flex-1 rounded-[9px] px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm cursor-pointer ${
                     selected
-                      ? "border border-[#CBD5E1] bg-white text-[#0F172A]"
-                      : "border border-transparent text-[#64748B] hover:text-[#0F172A]"
+                      ? "border border-[#D6D6D6] bg-white text-[#1A1A1A]"
+                      : "border border-transparent text-[#6B6B6B] hover:text-[#1A1A1A]"
                   }`}
                 >
                   {tab.label}
@@ -443,7 +443,7 @@ export function Home() {
             <Link
               key={card.title}
               to={card.to}
-              className="group relative block aspect-square overflow-hidden bg-[#0F172A]"
+              className="group relative block aspect-square overflow-hidden bg-[#1A1A1A]"
             >
               <img
                 src={card.image}
@@ -458,7 +458,7 @@ export function Home() {
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-white/85 sm:text-sm">{card.desc}</p>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-2 border-b border-white/80 pb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors group-hover:border-[#CBD5E1] group-hover:text-[#E2E8F0]">
+                <span className="inline-flex shrink-0 items-center gap-2 border-b border-white/80 pb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors group-hover:border-[#D6A17C] group-hover:text-[#F2E4D7]">
                   {card.cta}
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </span>
@@ -470,12 +470,12 @@ export function Home() {
 
       {/* 4. Quick Frame Profile Prompt */}
       <section className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-        <div className="grid items-center gap-8 overflow-hidden rounded-[10px] bg-[#F1F5F9] p-6 sm:p-8 lg:grid-cols-12 lg:px-12">
+        <div className="grid items-center gap-8 overflow-hidden rounded-[10px] bg-[#F5F4F0] p-6 sm:p-8 lg:grid-cols-12 lg:px-12">
           <div className="lg:col-span-6">
-            <h2 className="text-2xl font-medium leading-[1.15] tracking-[-0.015em] text-[#0F172A] sm:text-[35px]">
+            <h2 className="text-2xl font-medium leading-[1.15] tracking-[-0.015em] text-[#1A1A1A] sm:text-[35px]">
               Search silhouettes, materials, and sizing in seconds
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#64748B] sm:text-lg">
+            <p className="mt-4 text-base leading-relaxed text-[#707070] sm:text-lg">
               Jump directly to live Lenskart eyeglasses, sunglasses, or blue-light frames matching
               your brief.
             </p>
@@ -486,14 +486,14 @@ export function Home() {
                 onChange={(e) => setQuickQuery(e.target.value)}
                 placeholder="e.g. matte black titanium round"
                 aria-label="Search eyewear frames"
-                className="h-12 flex-1 rounded-[10px] border border-[#CBD5E1] bg-white px-4 text-sm font-medium text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#132D56] focus:outline-none focus:ring-2 focus:ring-[#132D56]/20"
+                className="h-12 flex-1 rounded-[10px] border border-[#D6D6D6] bg-white px-4 text-sm font-medium text-[#1A1A1A] placeholder:text-[#8C8C8C] focus:border-[#B57B52] focus:outline-none focus:ring-2 focus:ring-[#B57B52]/20"
               />
               <button
                 type="submit"
-                className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-[10px] bg-[#0F172A] px-5 text-sm font-medium text-white transition-colors hover:bg-[#334155] cursor-pointer"
+                className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-[10px] bg-[#1A1A1A] px-5 text-sm font-medium text-white transition-colors hover:bg-[#474747] cursor-pointer"
               >
                 <span>Find Frames</span>
-                <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold text-[#0F172A]">
+                <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-semibold text-[#1A1A1A]">
                   Live
                 </span>
               </button>
@@ -517,14 +517,14 @@ export function Home() {
         <section className="mx-auto max-w-[1280px] px-4 pt-14 sm:px-6 lg:px-8">
           <div className="flex items-baseline justify-between gap-4">
             <div>
-              <p className="text-sm font-medium text-[#132D56]">Live Catalogue</p>
-              <h2 className="mt-1 text-2xl font-medium text-[#0F172A] sm:text-3xl">
+              <p className="text-sm font-medium text-[#A8724B]">Live Catalogue</p>
+              <h2 className="mt-1 text-2xl font-medium text-[#1A1A1A] sm:text-3xl">
                 Featured Eyewear
               </h2>
             </div>
             <Link
               to="/shop"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#334155] transition-colors hover:text-[#0F172A]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#474747] transition-colors hover:text-[#1A1A1A]"
             >
               Shop collection <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </Link>
@@ -541,14 +541,14 @@ export function Home() {
         <section className="mx-auto max-w-[1280px] px-4 pt-14 sm:px-6 lg:px-8">
           <div className="flex items-baseline justify-between gap-4">
             <div>
-              <p className="text-sm font-medium text-[#132D56]">AI Stylist Picks</p>
-              <h2 className="mt-1 text-2xl font-medium text-[#0F172A] sm:text-3xl">
+              <p className="text-sm font-medium text-[#A8724B]">AI Stylist Picks</p>
+              <h2 className="mt-1 text-2xl font-medium text-[#1A1A1A] sm:text-3xl">
                 Personalized Recommendations
               </h2>
             </div>
             <Link
               to="/recommendations"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#334155] transition-colors hover:text-[#0F172A]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#474747] transition-colors hover:text-[#1A1A1A]"
             >
               Explore all picks <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
             </Link>
@@ -564,12 +564,12 @@ export function Home() {
       {/* 6. Solutions by Optical Need */}
       <section className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-lg font-medium text-[#132D56] sm:text-xl">Curated by Need</p>
-          <h2 className="mt-1 text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-[#0F172A] sm:text-[42px]">
+          <p className="text-lg font-medium text-[#A8724B] sm:text-xl">Curated by Need</p>
+          <h2 className="mt-1 text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-[#1A1A1A] sm:text-[42px]">
             Built for how you{" "}
-            <span className="font-cursive text-[1.14em] text-[#132D56]">wear your frames</span>
+            <span className="font-cursive text-[1.14em] text-[#A8724B]">wear your frames</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#64748B] sm:text-xl">
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#6B6B6B] sm:text-xl">
             From daily prescription opticals to blue-light studio lenses and polarized sunwear.
           </p>
         </div>
@@ -582,14 +582,14 @@ export function Home() {
             >
               <div
                 className={`flex flex-1 flex-col justify-between p-6 ${
-                  card.dark ? "bg-[#0F172A] text-white" : "bg-[#F1F5F9] text-[#0F172A]"
+                  card.dark ? "bg-[#1A1A1A] text-white" : "bg-[#F5F4F0] text-[#1A1A1A]"
                 }`}
               >
                 <div className="space-y-3 pb-6">
                   <h3 className="text-xl font-medium">{card.title}</h3>
                   <p
                     className={`text-sm leading-relaxed ${
-                      card.dark ? "text-white/80" : "text-[#64748B]"
+                      card.dark ? "text-white/80" : "text-[#6B6B6B]"
                     }`}
                   >
                     {card.desc}
@@ -599,16 +599,16 @@ export function Home() {
                   to={card.to}
                   className={
                     card.dark
-                      ? "inline-flex h-12 w-fit items-center rounded-[10px] bg-[linear-gradient(to_right,#FFFFFF,#F1F5F9)] px-5 text-sm font-medium text-black transition-all hover:bg-[linear-gradient(to_right,#F8FAFC,#E2E8F0)]"
-                      : "inline-flex h-12 w-fit items-center rounded-[10px] bg-[linear-gradient(to_right,#0F284D,#1A3D73)] px-5 text-sm font-medium text-white transition-all hover:bg-[linear-gradient(to_right,#0B1D39,#132D56)]"
+                      ? "inline-flex h-12 w-fit items-center rounded-[10px] bg-[linear-gradient(to_right,#e5ed49,#fdffd5)] px-5 text-sm font-medium text-black transition-all hover:bg-[linear-gradient(to_right,#edf280,#feffea)]"
+                      : "inline-flex h-12 w-fit items-center rounded-[10px] bg-[linear-gradient(to_right,#a66d46,#c98e63)] px-5 text-sm font-medium text-white transition-all hover:bg-[linear-gradient(to_right,#b57b52,#d6a17c)]"
                   }
                 >
                   {card.cta}
                 </Link>
               </div>
               <div className="flex flex-col justify-between gap-4 bg-white p-6">
-                <p className="text-sm leading-relaxed text-[#64748B]">{card.note}</p>
-                <p className="text-xs font-semibold text-[#0F172A]">{card.spec}</p>
+                <p className="text-sm leading-relaxed text-[#6B6B6B]">{card.note}</p>
+                <p className="text-xs font-semibold text-[#1A1A1A]">{card.spec}</p>
               </div>
             </div>
           ))}
@@ -618,10 +618,10 @@ export function Home() {
       {/* 7. 4-Step Optical Fitting Accordion */}
       <section className="mx-auto max-w-[1280px] px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
         <div className="max-w-3xl">
-          <p className="text-lg font-medium text-[#132D56] sm:text-xl">How Optique Works</p>
-          <h2 className="mt-1 text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-[#0F172A] sm:text-[42px]">
+          <p className="text-lg font-medium text-[#A8724B] sm:text-xl">How Optique Works</p>
+          <h2 className="mt-1 text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-[#1A1A1A] sm:text-[42px]">
             From first prompt to{" "}
-            <span className="font-cursive text-[1.14em] text-[#132D56]">confident fit</span>{" "}
+            <span className="font-cursive text-[1.14em] text-[#A8724B]">confident fit</span>{" "}
             in four clear steps
           </h2>
         </div>
@@ -634,11 +634,11 @@ export function Home() {
                 <div
                   key={step.number}
                   className={`relative rounded-[10px] transition-colors ${
-                    selected ? "bg-[#F1F5F9]/60" : ""
+                    selected ? "bg-[#F5F4F0]/60" : ""
                   }`}
                 >
                   <span
-                    className={`absolute bottom-0 left-0 top-0 w-[2px] bg-[#132D56] transition-opacity ${
+                    className={`absolute bottom-0 left-0 top-0 w-[2px] bg-[#B57B52] transition-opacity ${
                       selected ? "opacity-100" : "opacity-0"
                     }`}
                   />
@@ -647,19 +647,19 @@ export function Home() {
                     aria-expanded={selected}
                     onClick={() => setActiveStep(idx)}
                     className={`flex w-full items-start gap-3 rounded-[10px] py-3.5 pl-7 pr-4 text-left text-lg font-medium transition-colors cursor-pointer sm:text-xl ${
-                      selected ? "text-[#0F172A]" : "text-[#64748B] hover:bg-black/5 hover:text-[#0F172A]"
+                      selected ? "text-[#1A1A1A]" : "text-[#6B6B6B] hover:bg-black/5 hover:text-[#1A1A1A]"
                     }`}
                   >
-                    <span className={selected ? "text-[#132D56]" : "text-[#94A3B8]"}>
+                    <span className={selected ? "text-[#A8724B]" : "text-[#8A8A8A]"}>
                       {step.number}
                     </span>
                     <span>{step.title}</span>
                   </button>
                   {selected && (
-                    <ul className="space-y-2 pb-4 pl-12 pr-4 text-sm leading-relaxed text-[#64748B]">
+                    <ul className="space-y-2 pb-4 pl-12 pr-4 text-sm leading-relaxed text-[#6B6B6B]">
                       {step.bullets.map((bullet) => (
                         <li key={bullet} className="flex items-start gap-2">
-                          <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-[#132D56]" />
+                          <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-[#A8724B]" />
                           <span>{bullet}</span>
                         </li>
                       ))}
@@ -670,7 +670,7 @@ export function Home() {
             })}
           </div>
 
-          <div className="aspect-square overflow-hidden rounded-[10px] bg-[#F1F5F9]">
+          <div className="aspect-square overflow-hidden rounded-[10px] bg-[#F5F4F0]">
             <img
               src={WORKFLOW_STEPS[activeStep].image}
               alt={WORKFLOW_STEPS[activeStep].alt}
@@ -681,11 +681,11 @@ export function Home() {
       </section>
 
       {/* 8. Dark Optical Privacy & Transparency Section */}
-      <section className="bg-[#0F172A] px-4 py-20 text-white sm:px-6 lg:px-8 lg:py-28">
+      <section className="bg-black px-4 py-20 text-white sm:px-6 lg:px-8 lg:py-28">
         <div className="mx-auto max-w-[1280px]">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <p className="text-lg font-medium text-[#CBD5E1] sm:text-xl">
+              <p className="text-lg font-medium text-[#D6A17C] sm:text-xl">
                 Privacy & Transparency
               </p>
               <h2 className="mt-1 text-3xl font-normal leading-[1.1] tracking-[-0.02em] sm:text-[42px]">
@@ -698,7 +698,7 @@ export function Home() {
             </div>
             <Link
               to="/face-analysis"
-              className="inline-flex h-12 w-fit shrink-0 items-center justify-center rounded-[10px] bg-[linear-gradient(to_right,#FFFFFF,#F1F5F9)] px-5 text-sm font-medium text-black transition-all hover:bg-[linear-gradient(to_right,#F8FAFC,#E2E8F0)]"
+              className="inline-flex h-12 w-fit shrink-0 items-center justify-center rounded-[10px] bg-[linear-gradient(to_right,#e5ed49,#fdffd5)] px-5 text-sm font-medium text-black transition-all hover:bg-[linear-gradient(to_right,#edf280,#feffea)]"
             >
               Try Face Analysis
             </Link>
@@ -712,7 +712,7 @@ export function Home() {
                   key={item.title}
                   className="flex min-h-[260px] flex-col justify-between rounded-[10px] bg-white/12 p-6"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-[10px] bg-white/10 text-[#FFFFFF]">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-[10px] bg-white/10 text-[#E5ED49]">
                     <Icon className="h-5 w-5" strokeWidth={1.75} />
                   </span>
                   <div className="mt-10 space-y-2.5">
@@ -728,11 +728,11 @@ export function Home() {
 
       {/* 9. Gradient Final CTA + Dispatches Subscribe */}
       <section className="px-0 pt-12 pb-16 sm:px-4">
-        <div className="mx-auto flex min-h-[520px] max-w-[1512px] flex-col items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#0A192F_0%,#11294A_48%,#183966_100%)] px-4 py-16 text-center text-white sm:rounded-[10px] sm:px-8">
-          <Compass className="mb-4 h-7 w-7 text-[#E2E8F0]" strokeWidth={1.5} />
+        <div className="mx-auto flex min-h-[520px] max-w-[1512px] flex-col items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#1A1410_0%,#2E2118_18%,#5C3F2B_44%,#8F6243_68%,#C99974_88%,#F2E4D7_100%)] px-4 py-16 text-center text-white sm:rounded-[10px] sm:px-8">
+          <Compass className="mb-4 h-7 w-7 text-[#E5ED49]" strokeWidth={1.5} />
           <h2 className="max-w-3xl text-3xl font-normal leading-[1.1] tracking-[-0.02em] sm:text-[50px]">
             Start fitting frames built for{" "}
-            <span className="font-cursive text-[1.14em] text-[#E2E8F0]">your proportions</span>
+            <span className="font-cursive text-[1.14em] text-[#E5ED49]">your proportions</span>
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-xl">
             Ask the AI Stylist for tailored matches or receive dispatches when new silhouettes join
@@ -742,7 +742,7 @@ export function Home() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link
               to="/stylist"
-              className="inline-flex h-12 items-center gap-2 rounded-[10px] bg-[linear-gradient(to_right,#FFFFFF,#F1F5F9)] px-5 text-sm font-medium text-black transition-all hover:bg-[linear-gradient(to_right,#F8FAFC,#E2E8F0)]"
+              className="inline-flex h-12 items-center gap-2 rounded-[10px] bg-[linear-gradient(to_right,#e5ed49,#fdffd5)] px-5 text-sm font-medium text-black transition-all hover:bg-[linear-gradient(to_right,#edf280,#feffea)]"
             >
               Launch AI Stylist
               <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
@@ -757,7 +757,7 @@ export function Home() {
 
           <div className="mt-8 w-full max-w-md">
             {subscribed ? (
-              <p className="rounded-[10px] bg-white px-4 py-3 text-xs font-medium text-[#0F172A]">
+              <p className="rounded-[10px] bg-white px-4 py-3 text-xs font-medium text-[#1A1A1A]">
                 Subscribed to Optique style dispatches
               </p>
             ) : (
@@ -771,11 +771,11 @@ export function Home() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email address"
-                  className="h-10 flex-1 bg-transparent px-3 text-xs text-[#0F172A] placeholder:text-[#64748B] focus:outline-none"
+                  className="h-10 flex-1 bg-transparent px-3 text-xs text-[#1A1A1A] placeholder:text-[#707070] focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="h-10 rounded-[8px] bg-[#0F172A] px-4 text-xs font-medium text-white transition-colors hover:bg-[#1E293B] cursor-pointer"
+                  className="h-10 rounded-[8px] bg-[#1A1A1A] px-4 text-xs font-medium text-white transition-colors hover:bg-[#333333] cursor-pointer"
                 >
                   Subscribe
                 </button>

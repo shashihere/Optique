@@ -16,13 +16,13 @@ export function Button({
 }: ButtonProps) {
   const variants = {
     primary:
-      "bg-[#132D56] text-white hover:bg-[#0D203E] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]",
+      "bg-[#1F1E1C] text-white hover:bg-[#32302D] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]",
     secondary:
-      "bg-[#F1F5F9] text-[#0F172A] hover:bg-[#E2E8F0]",
+      "bg-[#E4B492] text-[#1F1E1C] hover:bg-[#D6A17C]",
     outline:
-      "border border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-[#F1F5F9]",
+      "border border-[#E6E1DA] bg-white text-[#1F1E1C] hover:bg-[#F3EFE9]",
     ghost:
-      "bg-transparent text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]",
+      "bg-transparent text-[#5C5750] hover:bg-[#F3EFE9] hover:text-[#1F1E1C]",
   };
   const sizes = {
     sm: "h-8 px-3 text-xs rounded-md",
@@ -32,7 +32,7 @@ export function Button({
   return (
     <button
       className={cn(
-        "inline-flex items-center justify-center gap-2 font-medium transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#132D56]/50 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
+        "inline-flex items-center justify-center gap-2 font-medium transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C98E63]/50 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
         variants[variant],
         sizes[size],
         className
@@ -54,7 +54,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-xl bg-white border border-[#E2E8F0]",
+        "rounded-xl bg-white border border-[#E6E1DA]",
         className
       )}
     >
@@ -73,9 +73,9 @@ export function Badge({
   className?: string;
 }) {
   const tones = {
-    peach: "bg-[#F1F5F9] text-[#475569] border border-[#E2E8F0]",
-    terracotta: "bg-[#132D56] text-white",
-    neutral: "bg-[#F1F5F9] text-[#475569]",
+    peach: "bg-[#F3EFE9] text-[#5C5750] border border-[#E6E1DA]",
+    terracotta: "bg-[#1F1E1C] text-[#E4B492]",
+    neutral: "bg-[#F3EFE9] text-[#5C5750]",
   };
   return (
     <span
@@ -97,7 +97,7 @@ export function Input({
   return (
     <input
       className={cn(
-        "h-10 w-full rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#0F172A] placeholder:text-[#64748B] transition-[border-color,background-color] duration-150 focus:border-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#132D56]/35",
+        "h-10 w-full rounded-lg border border-[#E6E1DA] bg-white px-3 text-sm text-[#1F1E1C] placeholder:text-[#78726A] transition-[border-color,background-color] duration-150 focus:border-[#1F1E1C] focus:outline-none focus:ring-2 focus:ring-[#C98E63]/35",
         className
       )}
       {...props}
@@ -173,7 +173,7 @@ export function Select({
   return (
     <div ref={rootRef} className={cn("relative flex flex-col gap-1.5", wrapperClassName)}>
       {label && (
-        <span className="text-xs font-medium text-[#475569]">
+        <span className="text-xs font-medium text-[#5C5750]">
           {label}
         </span>
       )}
@@ -185,16 +185,16 @@ export function Select({
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
         className={cn(
-          "flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-[#E2E8F0] bg-[#F1F5F9]/60 px-3 text-left text-xs font-medium text-[#0F172A] transition-[border-color,background-color] duration-150 hover:border-[#CBD5E1] focus-visible:border-[#0F172A] focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#132D56]/35 disabled:opacity-50 cursor-pointer",
-          open && "border-[#0F172A] bg-white",
+          "flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-[#E6E1DA] bg-[#F3EFE9]/60 px-3 text-left text-xs font-medium text-[#1F1E1C] transition-[border-color,background-color] duration-150 hover:border-[#C9C1B6] focus-visible:border-[#1F1E1C] focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C98E63]/35 disabled:opacity-50 cursor-pointer",
+          open && "border-[#1F1E1C] bg-white",
           className
         )}
       >
         <span className="truncate">{activeOption?.label ?? "Select"}</span>
         <ChevronDown
           className={cn(
-            "h-4 w-4 shrink-0 text-[#64748B] transition-transform duration-150",
-            open && "rotate-180 text-[#0F172A]"
+            "h-4 w-4 shrink-0 text-[#78726A] transition-transform duration-150",
+            open && "rotate-180 text-[#1F1E1C]"
           )}
           strokeWidth={1.5}
         />
@@ -204,7 +204,7 @@ export function Select({
         <ul
           role="listbox"
           aria-label={ariaLabel || label}
-          className="absolute left-0 top-full z-50 mt-1.5 max-h-60 min-w-full w-max max-w-60 overflow-y-auto rounded-xl border border-[#E2E8F0] bg-white py-1 shadow-[0_8px_24px_rgba(15,23,42,0.08)]"
+          className="absolute left-0 top-full z-50 mt-1.5 max-h-60 min-w-full w-max max-w-60 overflow-y-auto rounded-xl border border-[#E6E1DA] bg-white py-1 shadow-[0_8px_24px_rgba(31,30,28,0.08)]"
         >
           {options.map((opt) => {
             const isSelected = opt.value === String(value);
@@ -219,13 +219,13 @@ export function Select({
                   className={cn(
                     "flex h-9 w-full items-center justify-between px-3 text-left text-xs transition-colors duration-150 cursor-pointer",
                     isSelected
-                      ? "bg-[#F1F5F9] font-medium text-[#0F172A]"
-                      : "text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]",
+                      ? "bg-[#F3EFE9] font-medium text-[#1F1E1C]"
+                      : "text-[#5C5750] hover:bg-[#FAF8F6] hover:text-[#1F1E1C]",
                     opt.className
                   )}
                 >
                   <span className="truncate">{opt.label}</span>
-                  {isSelected && <Check className="h-4 w-4 shrink-0 text-[#0F172A]" strokeWidth={1.5} />}
+                  {isSelected && <Check className="h-4 w-4 shrink-0 text-[#1F1E1C]" strokeWidth={1.5} />}
                 </button>
               </li>
             );

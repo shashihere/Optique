@@ -146,27 +146,27 @@ export function Shop() {
   const activeFilterCount = [category, shape, material, color, priceMax].filter(Boolean).length;
 
   const pillSelectClass =
-    "h-9 rounded-full border-[#E2E8F0] bg-white px-4 text-xs text-[#0F172A] hover:border-[#CBD5E1]";
+    "h-9 rounded-full border-[#E6E1DA] bg-white px-4 text-xs text-[#1A1A1A] hover:border-[#C9C1B6]";
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Row 1: Editorial Heading + Minimalist Pill Search Bar */}
       <div className="flex flex-col gap-5 pb-6 md:flex-row md:items-center md:justify-between">
-        <h1 className="text-3xl font-medium tracking-tight text-[#0F172A] sm:text-4xl">
+        <h1 className="text-3xl font-medium tracking-tight text-[#1A1A1A] sm:text-4xl">
           Explore Eyewear{" "}
-          <span className="font-cursive text-[1.14em] font-normal text-[#132D56]">
+          <span className="font-cursive text-[1.14em] font-normal text-[#A8724B]">
             milled to fit
           </span>
         </h1>
 
         <form
           onSubmit={handleSemanticSearch}
-          className="flex h-11 w-full items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 transition-colors focus-within:border-[#0F172A] focus-within:bg-white md:w-[400px]"
+          className="flex h-11 w-full items-center gap-2 rounded-xl border border-[#E6E1DA] bg-[#FAF8F6] px-3.5 transition-colors focus-within:border-[#1A1A1A] focus-within:bg-white md:w-[400px]"
         >
           <button
             type="submit"
             aria-label="Hybrid Search"
-            className="shrink-0 text-[#64748B] transition-colors hover:text-[#0F172A] cursor-pointer"
+            className="shrink-0 text-[#78726A] transition-colors hover:text-[#1A1A1A] cursor-pointer"
           >
             <Search className="h-4 w-4" strokeWidth={1.5} />
           </button>
@@ -175,7 +175,7 @@ export function Shop() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search frames, material, or price..."
-            className="min-w-0 flex-1 bg-transparent text-sm text-[#0F172A] placeholder:text-[#64748B] focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent text-sm text-[#1A1A1A] placeholder:text-[#78726A] focus:outline-none"
           />
           {query && (
             <button
@@ -185,16 +185,16 @@ export function Shop() {
                 setQuery("");
                 if (searchHits) void loadCatalogue("");
               }}
-              className="rounded-full p-1 text-[#64748B] hover:text-[#0F172A] cursor-pointer"
+              className="rounded-full p-1 text-[#78726A] hover:text-[#1A1A1A] cursor-pointer"
             >
               <X className="h-3.5 w-3.5" strokeWidth={1.5} />
             </button>
           )}
-          <span className="h-4 w-px bg-[#E2E8F0]" aria-hidden="true" />
+          <span className="h-4 w-px bg-[#E6E1DA]" aria-hidden="true" />
           <label
             title="Visual Search by photo"
             aria-label="Visual Search"
-            className="flex shrink-0 cursor-pointer items-center justify-center p-1 text-[#475569] transition-colors hover:text-[#132D56]"
+            className="flex shrink-0 cursor-pointer items-center justify-center p-1 text-[#535353] transition-colors hover:text-[#A8724B]"
           >
             <Camera className="h-4 w-4" strokeWidth={1.5} />
             <input
@@ -208,14 +208,14 @@ export function Shop() {
       </div>
 
       {/* Row 2: Hairline Underline Shape Navigation */}
-      <div className="flex items-center gap-6 overflow-x-auto border-y border-[#E2E8F0]">
+      <div className="flex items-center gap-6 overflow-x-auto border-y border-[#E6E1DA]">
         <button
           type="button"
           onClick={() => setShape("")}
           className={`shrink-0 border-b-2 py-3.5 text-sm transition-colors cursor-pointer ${
             !shape
-              ? "border-[#132D56] font-medium text-[#0F172A]"
-              : "border-transparent text-[#64748B] hover:text-[#0F172A]"
+              ? "border-[#1A1A1A] font-medium text-[#1A1A1A]"
+              : "border-transparent text-[#6B6B6B] hover:text-[#1A1A1A]"
           }`}
         >
           All
@@ -229,8 +229,8 @@ export function Shop() {
             onClick={() => setShape(shape === s ? "" : s)}
             className={`shrink-0 border-b-2 py-3.5 text-sm capitalize transition-colors cursor-pointer ${
               shape === s
-                ? "border-[#132D56] font-medium text-[#0F172A]"
-                : "border-transparent text-[#64748B] hover:text-[#0F172A]"
+                ? "border-[#1A1A1A] font-medium text-[#1A1A1A]"
+                : "border-transparent text-[#6B6B6B] hover:text-[#1A1A1A]"
             }`}
           >
             {s}
@@ -239,25 +239,25 @@ export function Shop() {
       </div>
 
       {/* Row 3: Minimal Filters Toggle, Live Count & Right Sort Control */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6E1DA] py-3">
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             aria-expanded={filtersOpen}
             onClick={() => setFiltersOpen((prev) => !prev)}
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#0F172A] transition-colors hover:text-[#132D56] cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#1A1A1A] transition-colors hover:text-[#A8724B] cursor-pointer"
           >
             <SlidersHorizontal className="h-4 w-4" strokeWidth={1.5} />
             <span>Filters</span>
             {activeFilterCount > 0 && (
-              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#132D56] px-1 font-mono text-[10px] text-white">
+              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#A8724B] px-1 font-mono text-[10px] text-white">
                 {activeFilterCount}
               </span>
             )}
           </button>
 
-          <span className="hidden h-4 w-px bg-[#E2E8F0] sm:inline-block" aria-hidden="true" />
-          <span className="text-xs text-[#64748B]">
+          <span className="hidden h-4 w-px bg-[#E6E1DA] sm:inline-block" aria-hidden="true" />
+          <span className="text-xs text-[#78726A]">
             {modeLabel || `Showing ${products.length} of ${total} frames`}
           </span>
 
@@ -265,7 +265,7 @@ export function Shop() {
             <button
               type="button"
               onClick={handleResetAll}
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#132D56] hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#A8724B] hover:underline cursor-pointer"
             >
               <RotateCcw className="h-3 w-3" strokeWidth={1.5} /> Reset
             </button>
@@ -276,7 +276,7 @@ export function Shop() {
           aria-label="Sort"
           value={sort}
           onChange={(e) => setSort(e.target.value)}
-          className="h-8 border-transparent bg-transparent px-2 text-xs text-[#475569] hover:border-transparent focus-visible:border-transparent"
+          className="h-8 border-transparent bg-transparent px-2 text-xs text-[#535353] hover:border-transparent focus-visible:border-transparent"
         >
           <option value="featured">Sort: Featured</option>
           <option value="price_asc">Sort: Price Low to High</option>
@@ -287,7 +287,7 @@ export function Shop() {
 
       {/* Expandable Filter Tray */}
       {filtersOpen && (
-        <div className="border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-4">
+        <div className="border-b border-[#E6E1DA] bg-[#FAF8F6] px-4 py-4">
           <div className="flex flex-wrap items-center gap-2">
             {[
               { label: "Under ₹2,000", apply: () => setPriceMax(priceMax === "2000" ? "" : "2000"), active: priceMax === "2000" },
@@ -301,8 +301,8 @@ export function Shop() {
                 onClick={chip.apply}
                 className={`h-8 rounded-full border px-3.5 text-xs font-medium transition-colors cursor-pointer ${
                   chip.active
-                    ? "border-[#132D56] bg-[#132D56] text-white"
-                    : "border-[#E2E8F0] bg-white text-[#334155] hover:border-[#132D56] hover:text-[#0F172A]"
+                    ? "border-[#1A1A1A] bg-[#1A1A1A] text-white"
+                    : "border-[#E6E1DA] bg-white text-[#474747] hover:border-[#A8724B] hover:text-[#1A1A1A]"
                 }`}
               >
                 {chip.label}
@@ -385,13 +385,13 @@ export function Shop() {
       {loading ? (
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {Array.from({ length: 8 }).map((_, idx) => (
-            <div key={idx} className="h-72 rounded-xl border border-[#E2E8F0] bg-[#F1F5F9]/60" />
+            <div key={idx} className="h-72 rounded-xl border border-[#E6E1DA] bg-[#F3EFE9]/60" />
           ))}
         </div>
       ) : searchHits ? (
         searchHits.length === 0 ? (
           <Card className="mt-8 p-8 text-center">
-            <p className="text-sm font-medium text-[#0F172A]">No matching frames found for that query</p>
+            <p className="text-sm font-medium text-[#1F1E1C]">No matching frames found for that query</p>
             <Button variant="outline" size="sm" onClick={handleResetAll} className="mt-4">
               Reset Filters
             </Button>
@@ -405,7 +405,7 @@ export function Shop() {
         )
       ) : products.length === 0 ? (
         <Card className="mt-8 p-8 text-center">
-          <p className="text-sm font-medium text-[#0F172A]">No frames match the selected filters</p>
+          <p className="text-sm font-medium text-[#1F1E1C]">No frames match the selected filters</p>
           <Button variant="outline" size="sm" onClick={handleResetAll} className="mt-4">
             Clear All Filters
           </Button>
