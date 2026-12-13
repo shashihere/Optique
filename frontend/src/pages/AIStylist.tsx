@@ -197,11 +197,11 @@ export function AIStylist() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-      <div className="grid overflow-hidden rounded-2xl border border-[#E6E1DA] bg-white lg:h-[calc(100vh-8.5rem)] lg:min-h-[580px] lg:grid-cols-12 lg:divide-x lg:divide-[#E6E1DA]">
+      <div className="grid overflow-hidden rounded-2xl bg-white shadow-[0_6px_30px_-8px_rgba(26,26,26,0.08)] lg:h-[calc(100vh-8.5rem)] lg:min-h-[580px] lg:grid-cols-12">
         {/* Left: Conversation History */}
         {showSessions && (
-          <aside className="flex flex-col border-b border-[#E6E1DA] bg-[#FAF8F6] p-4 lg:col-span-3 lg:border-b-0 lg:overflow-hidden">
-            <div className="flex items-center justify-between border-b border-[#E6E1DA] pb-3">
+          <aside className="flex flex-col bg-[#FAF8F6] p-4 lg:col-span-3 lg:overflow-hidden">
+            <div className="flex items-center justify-between pb-3">
               <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#1A1A1A]">
                 Sessions
               </h2>
@@ -223,7 +223,7 @@ export function AIStylist() {
                   onClick={() => setShowSessions(false)}
                   title="Hide sessions"
                   aria-label="Hide sessions sidebar"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E6E1DA] bg-white text-[#78726A] transition-colors duration-150 hover:bg-[#F3EFE9] hover:text-[#1F1E1C] cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#78726A] transition-colors duration-150 hover:bg-[#F3EFE9] hover:text-[#1F1E1C] cursor-pointer"
                 >
                   <PanelLeftClose className="h-4 w-4" strokeWidth={1.5} />
                 </button>
@@ -237,8 +237,8 @@ export function AIStylist() {
                     key={c.id}
                     className={
                       isActive
-                        ? "flex h-9 items-center justify-between rounded-xl border border-[#C98E63]/60 bg-white px-3 text-xs shadow-2xs"
-                        : "flex h-9 items-center justify-between rounded-xl border border-transparent px-3 text-xs transition-colors hover:bg-white/80"
+                        ? "flex h-9 items-center justify-between rounded-xl bg-white px-3 text-xs shadow-2xs"
+                        : "flex h-9 items-center justify-between rounded-xl px-3 text-xs transition-colors hover:bg-white/80"
                     }
                   >
                     <button
@@ -278,14 +278,14 @@ export function AIStylist() {
 
         {/* Center: Chat Stream */}
         <div className={`flex min-h-[540px] flex-col p-5 lg:min-h-0 lg:overflow-hidden ${showSessions ? "lg:col-span-5" : "lg:col-span-7"}`}>
-          <div className="flex items-center justify-between gap-3 border-b border-[#E6E1DA] pb-3.5">
+          <div className="flex items-center justify-between gap-3 pb-3">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setShowSessions((prev) => !prev)}
                 title={showSessions ? "Hide sessions" : "Show sessions"}
                 aria-label={showSessions ? "Hide sessions sidebar" : "Show sessions sidebar"}
-                className="flex h-8 items-center gap-2 rounded-full border border-[#E6E1DA] bg-[#FAF8F6] px-3 text-xs font-medium text-[#1F1E1C] transition-colors duration-150 hover:bg-[#F3EFE9] cursor-pointer"
+                className="flex h-8 items-center gap-2 rounded-full bg-[#FAF8F6] px-3 text-xs font-medium text-[#1F1E1C] transition-colors duration-150 hover:bg-[#F3EFE9] cursor-pointer"
               >
                 {showSessions ? (
                   <PanelLeftClose className="h-3.5 w-3.5 text-[#5C5750]" strokeWidth={1.5} />
@@ -341,7 +341,7 @@ export function AIStylist() {
                       key={s.tag}
                       type="button"
                       onClick={() => void sendMessage(s.prompt)}
-                      className="group flex flex-col justify-between rounded-xl border border-[#E6E1DA] bg-[#FAF8F6] p-3.5 text-left transition-all duration-150 hover:border-[#A8724B] hover:bg-white cursor-pointer"
+                      className="group flex flex-col justify-between rounded-xl bg-[#FAF8F6] p-3.5 text-left transition-all duration-150 hover:bg-white hover:shadow-sm cursor-pointer"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#A8724B]">
@@ -362,7 +362,7 @@ export function AIStylist() {
                 className={
                   m.role === "user"
                     ? "ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-[#1A1A1A] px-4 py-2.5 text-sm text-white"
-                    : "mr-auto max-w-[94%] rounded-2xl rounded-bl-sm border border-[#E6E1DA] bg-[#FAF8F6] px-4 py-3 text-sm text-[#1A1A1A]"
+                    : "mr-auto max-w-[94%] rounded-2xl rounded-bl-sm bg-[#FAF8F6] px-4 py-3 text-sm text-[#1A1A1A]"
                 }
               >
                 {m.role === "user" ? (
@@ -376,7 +376,7 @@ export function AIStylist() {
                       <Link
                         key={hit.product.id}
                         to={`/try-on?productId=${hit.product.id}`}
-                        className="flex flex-col rounded-lg border border-[#E6E1DA] bg-white p-2 transition-colors hover:border-[#A8724B]"
+                        className="flex flex-col rounded-lg bg-white p-2 transition-colors hover:shadow-xs"
                       >
                         <div className="flex h-11 items-center justify-center rounded bg-[#F5F4F0] p-1">
                           <img
@@ -431,7 +431,7 @@ export function AIStylist() {
             ))}
 
             {sending && (
-              <div className="mr-auto inline-flex items-center gap-2 rounded-full border border-[#E6E1DA] bg-[#FAF8F6] px-4 py-2 text-xs text-[#5C5750]">
+              <div className="mr-auto inline-flex items-center gap-2 rounded-full bg-[#FAF8F6] px-4 py-2 text-xs text-[#5C5750]">
                 <Loader2 className="h-3.5 w-3.5 animate-spin text-[#A8724B]" strokeWidth={1.5} />
                 Curating matches...
               </div>
@@ -446,7 +446,7 @@ export function AIStylist() {
                   key={s}
                   type="button"
                   onClick={() => void sendMessage(s)}
-                  className="rounded-full border border-[#E6E1DA] bg-[#FAF8F6] px-3 py-1 text-xs text-[#5C5750] transition-colors hover:border-[#A8724B] hover:text-[#1A1A1A] cursor-pointer"
+                  className="rounded-full bg-[#FAF8F6] px-3 py-1 text-xs text-[#5C5750] transition-colors hover:bg-[#EFECE4] hover:text-[#1A1A1A] cursor-pointer"
                 >
                   {s}
                 </button>
@@ -477,8 +477,8 @@ export function AIStylist() {
         </div>
 
         {/* Right: Matched Frames Fitting Tray */}
-        <aside className={`${showSessions ? "lg:col-span-4" : "lg:col-span-5"} flex min-h-[320px] flex-col border-t border-[#E6E1DA] bg-[#F7F5F0] p-4 lg:border-t-0 lg:overflow-hidden`}>
-          <div className="flex items-center justify-between border-b border-[#E6E1DA] pb-3.5">
+        <aside className={`${showSessions ? "lg:col-span-4" : "lg:col-span-5"} flex min-h-[320px] flex-col bg-[#F7F5F0] p-4 lg:overflow-hidden`}>
+          <div className="flex items-center justify-between pb-3">
             <div className="flex items-baseline gap-2">
               <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#1A1A1A]">
                 Curated Tray
@@ -505,7 +505,7 @@ export function AIStylist() {
           </div>
           <div className="mt-4 flex-1 overflow-y-auto pr-1">
             {recommended.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#D6CFC5] bg-white/70 p-6 text-center text-xs leading-relaxed text-[#78726A]">
+              <div className="rounded-xl bg-white/70 p-6 text-center text-xs leading-relaxed text-[#78726A]">
                 Frames recommended during conversation will populate this moodboard with specs and 1-click Try-On.
               </div>
             ) : (

@@ -94,7 +94,7 @@ export function ProductDetails() {
                   {formatINR(product.mrp)}
                 </span>
               )}
-              <span className="inline-flex items-center gap-1 rounded-md border border-[#E6E1DA] bg-[#F3EFE9] px-2.5 py-0.5 font-mono text-xs tabular-nums text-[#1F1E1C]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#F3EFE9] px-2.5 py-0.5 font-mono text-xs tabular-nums text-[#1F1E1C]">
                 <Star className="h-3.5 w-3.5 fill-[#C98E63] text-[#C98E63]" strokeWidth={1.5} />
                 {product.rating.toFixed(1)} ({product.ratings_count})
               </span>
@@ -132,7 +132,7 @@ export function ProductDetails() {
             <h2 className="text-lg font-medium text-[#1F1E1C]">Frame Specifications</h2>
             <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-3">
               {specRows.map(([k, v]) => (
-                <div key={k} className="border-b border-[#E6E1DA] pb-2">
+                <div key={k} className="rounded-lg bg-[#FAF8F6] px-3 py-2">
                   <dt className="text-xs text-[#78726A]">{k}</dt>
                   <dd className="mt-1 font-mono text-xs font-medium capitalize tabular-nums text-[#1F1E1C]">
                     {v}

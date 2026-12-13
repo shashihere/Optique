@@ -26,7 +26,7 @@ export function Compare() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E6E1DA] pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 pb-2">
         <div>
           <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#A8724B]">
             Spec Comparison
@@ -59,10 +59,10 @@ export function Compare() {
           </div>
         </Card>
       ) : loading ? (
-        <div className="mt-6 h-64 rounded-xl border border-[#E6E1DA] bg-[#F3EFE9]/60" />
+        <div className="mt-6 h-64 rounded-2xl bg-[#F3EFE9]/60" />
       ) : data ? (
         <div className="mt-6 space-y-6">
-          <Card className="border-l-2 border-l-[#C98E63] bg-white p-5">
+          <Card className="bg-white p-5">
             <p className="text-xs font-medium text-[#9E6A45]">Comparison Summary</p>
             <p className="mt-2 max-w-4xl text-sm leading-relaxed text-[#1F1E1C]">{data.ai_summary}</p>
             <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-[#5C5750]">
@@ -75,7 +75,7 @@ export function Compare() {
           <Card className="overflow-x-auto p-5">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-[#E6E1DA]">
+                <tr>
                   <th className="py-3 pr-4 text-xs font-medium text-[#78726A]">Specification</th>
                   {data.products.map((p) => (
                     <th key={p.id} className="min-w-48 px-4 py-3 font-medium">
@@ -96,7 +96,7 @@ export function Compare() {
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E6E1DA]">
+              <tbody>
                 <tr>
                   <td className="py-3 pr-4 text-xs text-[#78726A]">Preview</td>
                   {data.products.map((p) => (

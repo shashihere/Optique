@@ -146,7 +146,7 @@ export function Shop() {
   const activeFilterCount = [category, shape, material, color, priceMax].filter(Boolean).length;
 
   const pillSelectClass =
-    "h-9 rounded-full border-[#E6E1DA] bg-white px-4 text-xs text-[#1A1A1A] hover:border-[#C9C1B6]";
+    "h-9 rounded-full bg-[#F5F4F0]/80 px-4 text-xs text-[#1A1A1A] hover:bg-[#EBE8E1]";
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
@@ -161,7 +161,7 @@ export function Shop() {
 
         <form
           onSubmit={handleSemanticSearch}
-          className="flex h-11 w-full items-center gap-2 rounded-xl border border-[#E6E1DA] bg-[#FAF8F6] px-3.5 transition-colors focus-within:border-[#1A1A1A] focus-within:bg-white md:w-[400px]"
+          className="flex h-11 w-full items-center gap-2 rounded-xl bg-[#F5F4F0]/80 px-3.5 transition-colors focus-within:bg-white focus-within:ring-2 focus-within:ring-[#1A1A1A]/15 md:w-[400px]"
         >
           <button
             type="submit"
@@ -207,15 +207,15 @@ export function Shop() {
         </form>
       </div>
 
-      {/* Row 2: Hairline Underline Shape Navigation */}
-      <div className="flex items-center gap-6 overflow-x-auto border-y border-[#E6E1DA]">
+      {/* Row 2: Minimal Shape Navigation */}
+      <div className="flex items-center gap-2 overflow-x-auto py-2">
         <button
           type="button"
           onClick={() => setShape("")}
-          className={`shrink-0 border-b-2 py-3.5 text-sm transition-colors cursor-pointer ${
+          className={`shrink-0 rounded-full px-3.5 py-2 text-sm transition-colors cursor-pointer ${
             !shape
-              ? "border-[#1A1A1A] font-medium text-[#1A1A1A]"
-              : "border-transparent text-[#6B6B6B] hover:text-[#1A1A1A]"
+              ? "bg-[#F5F4F0] font-medium text-[#1A1A1A]"
+              : "text-[#6B6B6B] hover:bg-[#F5F4F0]/60 hover:text-[#1A1A1A]"
           }`}
         >
           All
@@ -227,10 +227,10 @@ export function Shop() {
             aria-label={`Filter shape ${s}`}
             aria-pressed={shape === s}
             onClick={() => setShape(shape === s ? "" : s)}
-            className={`shrink-0 border-b-2 py-3.5 text-sm capitalize transition-colors cursor-pointer ${
+            className={`shrink-0 rounded-full px-3.5 py-2 text-sm capitalize transition-colors cursor-pointer ${
               shape === s
-                ? "border-[#1A1A1A] font-medium text-[#1A1A1A]"
-                : "border-transparent text-[#6B6B6B] hover:text-[#1A1A1A]"
+                ? "bg-[#F5F4F0] font-medium text-[#1A1A1A]"
+                : "text-[#6B6B6B] hover:bg-[#F5F4F0]/60 hover:text-[#1A1A1A]"
             }`}
           >
             {s}
@@ -239,7 +239,7 @@ export function Shop() {
       </div>
 
       {/* Row 3: Minimal Filters Toggle, Live Count & Right Sort Control */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E6E1DA] py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 py-2.5">
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
@@ -276,7 +276,7 @@ export function Shop() {
           aria-label="Sort"
           value={sort}
           onChange={(e) => setSort(e.target.value)}
-          className="h-8 border-transparent bg-transparent px-2 text-xs text-[#535353] hover:border-transparent focus-visible:border-transparent"
+          className="h-8 bg-transparent px-2 text-xs text-[#535353] hover:bg-[#F5F4F0]/60 focus-visible:ring-0"
         >
           <option value="featured">Sort: Featured</option>
           <option value="price_asc">Sort: Price Low to High</option>
@@ -287,7 +287,7 @@ export function Shop() {
 
       {/* Expandable Filter Tray */}
       {filtersOpen && (
-        <div className="border-b border-[#E6E1DA] bg-white py-4">
+        <div className="bg-white py-3">
           <div className="flex flex-wrap items-center gap-2">
             {[
               { label: "Under ₹2,000", apply: () => setPriceMax(priceMax === "2000" ? "" : "2000"), active: priceMax === "2000" },
@@ -299,10 +299,10 @@ export function Shop() {
                 key={chip.label}
                 type="button"
                 onClick={chip.apply}
-                className={`h-8 rounded-full border px-3.5 text-xs font-medium transition-colors cursor-pointer ${
+                className={`h-8 rounded-full px-3.5 text-xs font-medium transition-colors cursor-pointer ${
                   chip.active
-                    ? "border-[#1A1A1A] bg-[#1A1A1A] text-white"
-                    : "border-[#E6E1DA] bg-white text-[#474747] hover:border-[#A8724B] hover:text-[#1A1A1A]"
+                    ? "bg-[#1A1A1A] text-white"
+                    : "bg-[#F5F4F0]/80 text-[#474747] hover:bg-[#EBE8E1] hover:text-[#1A1A1A]"
                 }`}
               >
                 {chip.label}
@@ -385,7 +385,7 @@ export function Shop() {
       {loading ? (
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {Array.from({ length: 8 }).map((_, idx) => (
-            <div key={idx} className="h-72 rounded-xl border border-[#E6E1DA] bg-[#F3EFE9]/60" />
+            <div key={idx} className="h-72 rounded-2xl bg-[#F3EFE9]/60" />
           ))}
         </div>
       ) : searchHits ? (

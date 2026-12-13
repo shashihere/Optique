@@ -82,7 +82,7 @@ export function AdminDashboard() {
       </div>
 
       {statusMsg && (
-        <div className="border-l-2 border-[#C98E63] bg-white px-4 py-3 text-xs font-medium text-[#1F1E1C]">
+        <div className="rounded-xl bg-white px-4 py-3 text-xs font-medium text-[#1F1E1C] shadow-[0_2px_12px_-4px_rgba(26,26,26,0.08)]">
           {statusMsg}
         </div>
       )}
@@ -122,7 +122,7 @@ export function AdminDashboard() {
 
       <div className="grid gap-6 lg:grid-cols-12">
         <Card className="overflow-hidden rounded-2xl p-5 lg:col-span-7">
-          <div className="flex items-center justify-between border-b border-[#E6E1DA] pb-3">
+          <div className="flex items-center justify-between pb-2">
             <h2 className="flex items-center gap-2 text-base font-medium text-[#1F1E1C]">
               <Glasses className="h-4 w-4 text-[#9E6A45]" strokeWidth={1.5} />
               Catalogue
@@ -133,7 +133,7 @@ export function AdminDashboard() {
           </div>
           <div className="mt-3 max-h-96 overflow-y-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#E6E1DA] text-[#78726A]">
+              <thead className="text-[#78726A]">
                 <tr>
                   <th className="py-2 pr-3 font-medium">Frame</th>
                   <th className="py-2 px-3 font-medium">Shape</th>
@@ -141,7 +141,7 @@ export function AdminDashboard() {
                   <th className="py-2 pl-3 text-right font-medium">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E6E1DA]">
+              <tbody>
                 {products.map((p) => (
                   <tr key={p.id} className="transition-colors hover:bg-[#FAF8F6]">
                     <td className="py-2.5 pr-3">
@@ -169,7 +169,7 @@ export function AdminDashboard() {
         </Card>
 
         <Card className="rounded-2xl p-5 lg:col-span-5">
-          <div className="flex items-center justify-between border-b border-[#E6E1DA] pb-3">
+          <div className="flex items-center justify-between pb-2">
             <h2 className="flex items-center gap-2 text-base font-medium text-[#1F1E1C]">
               <Activity className="h-4 w-4 text-[#9E6A45]" strokeWidth={1.5} />
               AI Request Logs
@@ -182,7 +182,7 @@ export function AdminDashboard() {
             {logs.map((log) => {
               const isError = log.status !== "ok" && log.status !== "success";
               return (
-                <div key={log.id} className="rounded-lg border border-[#E6E1DA] bg-[#FAF8F6] px-3 py-2.5">
+                <div key={log.id} className="rounded-xl bg-[#FAF8F6] px-3 py-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="flex items-center gap-2 truncate font-medium text-[#1F1E1C]">
                       <span

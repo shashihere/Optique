@@ -298,7 +298,7 @@ export function Home() {
 
           <Link
             to="/stylist"
-            className="group absolute left-[4.4%] top-[75%] inline-flex items-center gap-2 rounded-full border border-white/75 bg-white/10 px-3.5 py-1.5 text-[11px] font-medium text-white backdrop-blur-sm transition-all duration-200 hover:border-white hover:bg-white hover:text-[#1A1A1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-5 sm:py-2.5 sm:text-sm"
+            className="group absolute left-[4.4%] top-[75%] inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-[11px] font-medium text-white backdrop-blur-md transition-all duration-200 hover:bg-white hover:text-[#1A1A1A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-5 sm:py-2.5 sm:text-sm"
           >
             <span>Try AI Stylist</span>
             <ArrowRight
@@ -309,7 +309,7 @@ export function Home() {
 
           <Link
             to="/shop"
-            className="group absolute bottom-[5%] right-[3.4%] inline-flex items-center gap-2 border-b border-white/80 pb-1 text-xs font-medium text-white transition-all duration-200 hover:border-white hover:text-[#E5ED49] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:text-sm"
+            className="group absolute bottom-[5%] right-[3.4%] inline-flex items-center gap-2 pb-1 text-xs font-medium text-white transition-all duration-200 hover:text-[#E5ED49] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:text-sm"
           >
             <span>Shop the Collection</span>
             <ArrowRight
@@ -342,7 +342,7 @@ export function Home() {
               </Link>
               <Link
                 to="/shop"
-                className="inline-flex h-12 items-center rounded-[11px] border border-[#D5D5D5] bg-white px-6 text-sm font-medium text-[#1A1A1A] transition-colors hover:bg-[#F1F1F1]"
+                className="inline-flex h-12 items-center rounded-[11px] bg-[#F5F4F0] px-6 text-sm font-medium text-[#1A1A1A] transition-colors hover:bg-[#EBE8E1]"
               >
                 Browse Catalogue
               </Link>
@@ -360,7 +360,7 @@ export function Home() {
 
       {/* 2. Frame Silhouette Showcase Panel */}
       <section className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="flex flex-col-reverse gap-8 border-y border-[#E6E1DA] py-8 lg:flex-row lg:items-center">
+        <div className="flex flex-col-reverse gap-8 py-6 lg:flex-row lg:items-center">
           <div className="flex flex-col justify-between gap-4 lg:w-[320px] lg:shrink-0">
             <div>
               <h2 className="text-2xl font-normal leading-[1.3] text-[#1A1A1A]">
@@ -371,7 +371,7 @@ export function Home() {
             </div>
             <Link
               to="/shop"
-              className="inline-flex h-12 w-fit items-center justify-center rounded-[10px] px-5 text-sm font-medium text-[#1A1A1A] shadow-[inset_0_0_0_1px_rgba(0,0,0,0.15)] transition-colors hover:bg-black/5"
+              className="inline-flex h-12 w-fit items-center justify-center rounded-[10px] bg-[#F5F4F0] px-5 text-sm font-medium text-[#1A1A1A] transition-colors hover:bg-[#EBE8E1]"
             >
               View all frames
             </Link>
@@ -382,7 +382,7 @@ export function Home() {
               <Link
                 key={shape.slug}
                 to={`/shop?shape=${shape.slug}`}
-                className="group flex flex-col items-center justify-center rounded-[6px] border border-[#E6E1DA] bg-white p-4 transition-colors hover:border-[#B57B52]/60"
+                className="group flex flex-col items-center justify-center rounded-xl bg-[#F5F4F0]/65 p-4 transition-colors hover:bg-[#F5F4F0]"
               >
                 <img
                   src={shape.asset}
@@ -427,8 +427,8 @@ export function Home() {
                   onClick={() => setActiveTab(tab.key)}
                   className={`min-h-[40px] flex-1 rounded-[9px] px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm cursor-pointer ${
                     selected
-                      ? "border border-[#D6D6D6] bg-white text-[#1A1A1A]"
-                      : "border border-transparent text-[#6B6B6B] hover:text-[#1A1A1A]"
+                      ? "bg-white text-[#1A1A1A] shadow-2xs"
+                      : "text-[#6B6B6B] hover:text-[#1A1A1A]"
                   }`}
                 >
                   {tab.label}
@@ -458,7 +458,7 @@ export function Home() {
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-white/85 sm:text-sm">{card.desc}</p>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap border-b border-white/80 pb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors group-hover:border-[#D6A17C] group-hover:text-[#F2E4D7]">
+                <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap pb-1 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors group-hover:text-[#F2E4D7]">
                   {card.cta}
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
                 </span>
@@ -470,7 +470,7 @@ export function Home() {
 
       {/* 4. Quick Frame Profile Prompt */}
       <section className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-        <div className="grid items-center gap-8 border-y border-[#E6E1DA] py-10 lg:grid-cols-12">
+        <div className="grid items-center gap-8 py-6 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <h2 className="text-2xl font-medium leading-[1.15] tracking-[-0.015em] text-[#1A1A1A] sm:text-[35px]">
               Search silhouettes, materials, and sizing in seconds
@@ -486,7 +486,7 @@ export function Home() {
                 onChange={(e) => setQuickQuery(e.target.value)}
                 placeholder="e.g. matte black titanium round"
                 aria-label="Search eyewear frames"
-                className="h-12 flex-1 rounded-[10px] border border-[#D6D6D6] bg-white px-4 text-sm font-medium text-[#1A1A1A] placeholder:text-[#8C8C8C] focus:border-[#B57B52] focus:outline-none focus:ring-2 focus:ring-[#B57B52]/20"
+                className="h-12 flex-1 rounded-[10px] bg-[#F5F4F0]/80 px-4 text-sm font-medium text-[#1A1A1A] placeholder:text-[#8C8C8C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B57B52]/25"
               />
               <button
                 type="submit"
@@ -578,7 +578,7 @@ export function Home() {
           {NEED_CARDS.map((card) => (
             <div
               key={card.title}
-              className="flex flex-col overflow-hidden rounded-[10px] border border-black/15"
+              className="flex flex-col overflow-hidden rounded-2xl shadow-[0_4px_24px_-8px_rgba(26,26,26,0.08)]"
             >
               <div
                 className={`flex flex-1 flex-col justify-between p-6 ${

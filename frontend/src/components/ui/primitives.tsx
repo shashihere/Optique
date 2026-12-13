@@ -20,7 +20,7 @@ export function Button({
     secondary:
       "bg-[#E4B492] text-[#1F1E1C] hover:bg-[#D6A17C]",
     outline:
-      "border border-[#E6E1DA] bg-white text-[#1F1E1C] hover:bg-[#F3EFE9]",
+      "bg-[#F5F4F0] text-[#1F1E1C] hover:bg-[#EBE8E1]",
     ghost:
       "bg-transparent text-[#5C5750] hover:bg-[#F3EFE9] hover:text-[#1F1E1C]",
   };
@@ -54,7 +54,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-xl bg-white border border-[#E6E1DA]",
+        "rounded-2xl bg-white shadow-[0_4px_24px_-6px_rgba(26,26,26,0.06)]",
         className
       )}
     >
@@ -73,7 +73,7 @@ export function Badge({
   className?: string;
 }) {
   const tones = {
-    peach: "bg-[#F3EFE9] text-[#5C5750] border border-[#E6E1DA]",
+    peach: "bg-[#F3EFE9] text-[#5C5750]",
     terracotta: "bg-[#1F1E1C] text-[#E4B492]",
     neutral: "bg-[#F3EFE9] text-[#5C5750]",
   };
@@ -97,7 +97,7 @@ export function Input({
   return (
     <input
       className={cn(
-        "h-10 w-full rounded-lg border border-[#E6E1DA] bg-white px-3 text-sm text-[#1F1E1C] placeholder:text-[#78726A] transition-[border-color,background-color] duration-150 focus:border-[#1F1E1C] focus:outline-none focus:ring-2 focus:ring-[#C98E63]/35",
+        "h-10 w-full rounded-xl bg-[#F5F4F0]/80 px-3.5 text-sm text-[#1F1E1C] placeholder:text-[#78726A] transition-[background-color,box-shadow] duration-150 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C98E63]/35",
         className
       )}
       {...props}
@@ -185,8 +185,8 @@ export function Select({
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
         className={cn(
-          "flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-[#E6E1DA] bg-[#F3EFE9]/60 px-3 text-left text-xs font-medium text-[#1F1E1C] transition-[border-color,background-color] duration-150 hover:border-[#C9C1B6] focus-visible:border-[#1F1E1C] focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C98E63]/35 disabled:opacity-50 cursor-pointer",
-          open && "border-[#1F1E1C] bg-white",
+          "flex h-10 w-full items-center justify-between gap-2 rounded-xl bg-[#F5F4F0]/80 px-3.5 text-left text-xs font-medium text-[#1F1E1C] transition-[background-color,box-shadow] duration-150 hover:bg-[#EFEBE4] focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C98E63]/35 disabled:opacity-50 cursor-pointer",
+          open && "bg-white ring-2 ring-[#C98E63]/35",
           className
         )}
       >
@@ -204,7 +204,7 @@ export function Select({
         <ul
           role="listbox"
           aria-label={ariaLabel || label}
-          className="absolute left-0 top-full z-50 mt-1.5 max-h-60 min-w-full w-max max-w-60 overflow-y-auto rounded-xl border border-[#E6E1DA] bg-white py-1 shadow-[0_8px_24px_rgba(31,30,28,0.08)]"
+          className="absolute left-0 top-full z-50 mt-1.5 max-h-60 min-w-full w-max max-w-60 overflow-y-auto rounded-xl bg-white py-1.5 shadow-[0_12px_32px_rgba(26,26,26,0.10)]"
         >
           {options.map((opt) => {
             const isSelected = opt.value === String(value);

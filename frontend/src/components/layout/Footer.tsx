@@ -41,7 +41,7 @@ const FOOTER_GROUPS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-black/10 bg-white">
+    <footer className="bg-white">
       <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="flex flex-col justify-between gap-12 lg:flex-row lg:items-start">
           <div className="grid flex-1 grid-cols-2 gap-8 sm:grid-cols-4">
@@ -80,7 +80,7 @@ export function Footer() {
               </Link>
               <Link
                 to="/try-on"
-                className="inline-flex h-10 items-center justify-center rounded-[10px] border border-black/15 bg-white px-4 text-xs font-medium text-[#1A1A1A] transition-colors hover:bg-[#F5F4F0]"
+                className="inline-flex h-10 items-center justify-center rounded-[10px] bg-[#F5F4F0] px-4 text-xs font-medium text-[#1A1A1A] transition-colors hover:bg-[#EBE8E1]"
               >
                 Try On Canvas
               </Link>
@@ -88,7 +88,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col justify-between gap-4 border-t border-black/10 pt-8 text-xs text-[#707070] sm:flex-row sm:items-center">
+        <div className="mt-16 flex flex-col justify-between gap-4 pt-4 text-xs text-[#707070] sm:flex-row sm:items-center">
           <div className="flex items-center text-[#1A1A1A]">
             <img
               src="/images/optique-logo.png"

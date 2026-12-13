@@ -341,7 +341,7 @@ export function VirtualTryOn() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-      <div className="border-b border-[#E6E1DA] pb-6">
+      <div className="pb-2">
         <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#A8724B]">
           Interactive Mirror
         </p>
@@ -369,7 +369,7 @@ export function VirtualTryOn() {
                 </span>
               )}
             </div>
-            <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-black/15 bg-[#F5F4F0] px-3 text-xs font-medium text-[#1A1A1A] transition-colors hover:border-[#1A1A1A]">
+            <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg bg-[#F5F4F0] px-3 text-xs font-medium text-[#1A1A1A] transition-colors hover:bg-[#EAE8E1]">
               <Upload className="h-4 w-4" strokeWidth={1.5} /> Upload Selfie
               <input
                 type="file"
@@ -383,7 +383,7 @@ export function VirtualTryOn() {
             </label>
           </div>
 
-          <div className="flex min-h-80 items-center justify-center overflow-hidden rounded-xl border border-black/10 bg-[#F5F4F0]/75 p-3">
+          <div className="flex min-h-80 items-center justify-center overflow-hidden rounded-xl bg-[#F5F4F0]/75 p-3">
             {selfieLocalUrl ? (
               <canvas
                 ref={canvasRef}
@@ -411,7 +411,7 @@ export function VirtualTryOn() {
           </div>
 
           {/* Alignment Controls */}
-          <div className="space-y-2 rounded-lg border border-black/10 bg-[#F5F4F0]/60 p-4 text-xs">
+          <div className="space-y-2 rounded-xl bg-[#F5F4F0]/60 p-4 text-xs">
             <div className="flex items-center justify-between">
               <span className="font-medium text-[#1A1A1A]">Fine-Tune Fit (or drag directly on photo)</span>
               <button
@@ -447,7 +447,7 @@ export function VirtualTryOn() {
             </div>
           </div>
 
-          <label className="flex items-start gap-2.5 rounded-lg border-l-2 border-[#A8724B] bg-[#FAF8F6] p-3 text-xs text-[#535353]">
+          <label className="flex items-start gap-2.5 rounded-xl bg-[#FAF8F6] p-3 text-xs text-[#535353]">
             <input
               type="checkbox"
               checked={consentExternal}
@@ -524,7 +524,7 @@ export function VirtualTryOn() {
                 value={frameQuery}
                 onChange={(e) => setFrameQuery(e.target.value)}
                 placeholder="Filter frames by name, brand, shape..."
-                className="h-9 w-full rounded-full border border-black/15 bg-[#FAF8F6] pl-8 pr-3 text-xs text-[#1A1A1A] placeholder:text-[#8C8C8C] focus:border-[#A8724B] focus:bg-white focus:outline-none"
+                className="h-9 w-full rounded-full bg-[#FAF8F6] pl-8 pr-3 text-xs text-[#1A1A1A] placeholder:text-[#8C8C8C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#A8724B]/30"
               />
             </div>
             <div className="mt-3 grid max-h-72 grid-cols-2 gap-2.5 overflow-y-auto pr-1">
@@ -533,10 +533,10 @@ export function VirtualTryOn() {
                   key={frame.id}
                   type="button"
                   onClick={() => handleSelectFrame(frame)}
-                  className={`rounded-xl border p-2.5 text-left transition-colors duration-150 cursor-pointer ${
+                  className={`rounded-xl p-2.5 text-left transition-colors duration-150 cursor-pointer ${
                     selectedProduct?.id === frame.id
-                      ? "border-[#A8724B] bg-[#FAF8F6] ring-1 ring-[#A8724B]/35"
-                      : "border-black/10 bg-white hover:bg-[#FAF8F6]"
+                      ? "bg-[#FAF8F6] ring-2 ring-[#A8724B]/60"
+                      : "bg-white hover:bg-[#FAF8F6]"
                   }`}
                 >
                   <div className="flex h-14 w-full items-center justify-center rounded-lg bg-[#F5F3EE] p-1.5">
@@ -573,7 +573,7 @@ export function VirtualTryOn() {
                         href={outputUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-full border border-[#E6E1DA] bg-white px-2.5 py-1 text-[11px] font-medium text-[#1A1A1A] transition-colors hover:border-[#A8724B] hover:text-[#A8724B]"
+                        className="inline-flex items-center gap-1 rounded-full bg-[#F5F4F0] px-2.5 py-1 text-[11px] font-medium text-[#1A1A1A] transition-colors hover:bg-[#EFECE4] hover:text-[#A8724B]"
                       >
                         Open Full Image <ExternalLink className="h-3 w-3" />
                       </a>
@@ -586,7 +586,7 @@ export function VirtualTryOn() {
                     href={outputUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block overflow-hidden rounded-xl border border-black/10 bg-[#F5F3EE]"
+                    className="block overflow-hidden rounded-xl bg-[#F5F3EE]"
                   >
                     <img
                       src={outputUrl}
@@ -616,7 +616,7 @@ export function VirtualTryOn() {
                 {history.slice(0, 5).map((s) => (
                   <div
                     key={s.id}
-                    className="flex h-9 items-center justify-between rounded-lg border border-black/10 bg-[#F5F4F0]/60 px-3 text-xs"
+                    className="flex h-9 items-center justify-between rounded-xl bg-[#F5F4F0]/60 px-3 text-xs"
                   >
                     <button type="button" onClick={() => setActiveSession(s)} className="text-left font-medium text-[#1A1A1A] cursor-pointer">
                       {s.status} · <span className="font-mono text-[#6B6B6B]">{s.model}</span>

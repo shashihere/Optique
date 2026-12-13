@@ -23,7 +23,7 @@ export function ProductCard({ product, explanation, compact = false }: ProductCa
   const specs = product.specifications;
 
   return (
-    <Card className="group flex flex-col justify-between overflow-hidden rounded-2xl border-[#E6E1DA] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C98E63]/60 hover:shadow-[0_12px_28px_-14px_rgba(26,26,26,0.16)]">
+    <Card className="group flex flex-col justify-between overflow-hidden rounded-2xl bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-12px_rgba(26,26,26,0.14)]">
       <div>
         <div className="relative p-3 pb-0">
           <Link
@@ -70,10 +70,10 @@ export function ProductCard({ product, explanation, compact = false }: ProductCa
             title={user ? "Save to wishlist" : "Sign in to save"}
             aria-label={user ? "Save to wishlist" : "Sign in to save"}
             className={cn(
-              "absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full border transition-all duration-150 cursor-pointer",
+              "absolute right-5 top-5 flex h-8 w-8 items-center justify-center rounded-full transition-all duration-150 cursor-pointer",
               isWished
-                ? "border-[#C98E63] bg-[#F5EFE9] text-[#A8724B]"
-                : "border-black/8 bg-white/90 text-[#6B6B6B] hover:bg-white hover:text-[#1A1A1A]"
+                ? "bg-[#F5EFE9] text-[#A8724B]"
+                : "bg-white/90 text-[#6B6B6B] hover:bg-white hover:text-[#1A1A1A]"
             )}
           >
             <Heart className={cn("h-3.5 w-3.5", isWished && "fill-[#A8724B] text-[#A8724B]")} strokeWidth={1.75} />
@@ -111,14 +111,14 @@ export function ProductCard({ product, explanation, compact = false }: ProductCa
           </div>
 
           {explanation && !compact && (
-            <p className="mt-3 rounded-lg border-l-2 border-[#A8724B] bg-[#FAF8F6] px-3 py-2 text-xs leading-relaxed text-[#5C5750]">
+            <p className="mt-3 rounded-xl bg-[#FAF8F6] px-3 py-2 text-xs leading-relaxed text-[#5C5750]">
               {explanation}
             </p>
           )}
         </div>
       </div>
 
-      <div className="flex items-center gap-2 border-t border-[#EFECE6] px-4 py-2.5">
+      <div className="flex items-center gap-2 px-4 pb-3 pt-1">
         <Link
           to={`/try-on?productId=${product.id}`}
           className="flex h-8 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#1A1A1A] px-3 text-xs font-medium text-white transition-colors duration-150 hover:bg-[#A8724B]"
@@ -133,10 +133,10 @@ export function ProductCard({ product, explanation, compact = false }: ProductCa
           title="Compare frame"
           aria-label="Compare frame"
           className={cn(
-            "flex h-8 items-center justify-center gap-1 rounded-full border px-3 text-xs font-medium transition-colors duration-150 cursor-pointer",
+            "flex h-8 items-center justify-center gap-1 rounded-full px-3 text-xs font-medium transition-colors duration-150 cursor-pointer",
             isCompared
-              ? "border-[#1A1A1A] bg-[#F5F4F0] text-[#1A1A1A]"
-              : "border-[#E6E1DA] bg-white text-[#6B6B6B] hover:border-[#1A1A1A]/30 hover:text-[#1A1A1A]"
+              ? "bg-[#F5F4F0] text-[#1A1A1A] ring-1 ring-[#A8724B]/50"
+              : "bg-[#F5F4F0]/60 text-[#6B6B6B] hover:bg-[#F5F4F0] hover:text-[#1A1A1A]"
           )}
         >
           <Scale className="h-3.5 w-3.5" strokeWidth={1.5} />

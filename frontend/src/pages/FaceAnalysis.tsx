@@ -102,7 +102,7 @@ export function FaceAnalysis() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="border-b border-[#E6E1DA] pb-6">
+      <div className="pb-2">
         <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#A8724B]">
           Proportion Blueprint
         </p>
@@ -120,7 +120,7 @@ export function FaceAnalysis() {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-12">
         <Card className="space-y-4 rounded-2xl p-5 lg:col-span-5">
-          <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl border border-dashed border-[#C9C1B6] bg-[#F5F3EE]">
+          <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl bg-[#F5F3EE]">
             {previewSrc ? (
               <>
                 <img src={previewSrc} alt="Uploaded portrait" className="h-full w-full object-contain" />
@@ -173,10 +173,10 @@ export function FaceAnalysis() {
               setFile(f);
               if (f) setPreviewSrc(URL.createObjectURL(f));
             }}
-            className="block w-full text-xs text-[#5C5750] file:mr-3 file:rounded-lg file:border file:border-[#E6E1DA] file:bg-[#F3EFE9] file:px-4 file:py-2 file:text-xs file:font-medium file:text-[#1F1E1C] file:cursor-pointer"
+            className="block w-full text-xs text-[#5C5750] file:mr-3 file:rounded-lg file:border-0 file:bg-[#F3EFE9] file:px-4 file:py-2 file:text-xs file:font-medium file:text-[#1F1E1C] file:cursor-pointer"
           />
 
-          <label className="flex items-start gap-2.5 border-l-2 border-[#C98E63] bg-[#FAF8F6] p-3 text-xs text-[#5C5750]">
+          <label className="flex items-start gap-2.5 rounded-xl bg-[#FAF8F6] p-3 text-xs text-[#5C5750]">
             <input
               type="checkbox"
               checked={saveConsent}
@@ -202,7 +202,7 @@ export function FaceAnalysis() {
         <div className="space-y-6 lg:col-span-7">
           {result ? (
             <Card className="space-y-5 rounded-2xl p-6">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E6E1DA] pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-1">
                 <div>
                   <p className="text-xs font-medium text-[#9E6A45]">
                     Estimated shape · {result.detector_backend}
@@ -223,7 +223,7 @@ export function FaceAnalysis() {
                   ["Cheekbone Ratio", result.measurements.cheekbone_width_ratio],
                   ["Jaw Ratio", result.measurements.jaw_width_ratio],
                 ].map(([label, val]) => (
-                  <div key={String(label)} className="rounded-lg border border-[#E6E1DA] bg-[#FAF8F6] p-3">
+                  <div key={String(label)} className="rounded-xl bg-[#FAF8F6] p-3">
                     <p className="text-xs text-[#78726A]">{label}</p>
                     <p className="mt-1 font-mono text-base font-medium tabular-nums text-[#1F1E1C]">{val}</p>
                   </div>
@@ -237,7 +237,7 @@ export function FaceAnalysis() {
                     <Link
                       key={s}
                       to={`/shop?shape=${s}`}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-[#E6E1DA] bg-[#F3EFE9] px-3 py-1.5 text-xs font-medium capitalize text-[#1F1E1C] transition-colors hover:border-[#1F1E1C]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#F3EFE9] px-3.5 py-1.5 text-xs font-medium capitalize text-[#1F1E1C] transition-colors hover:bg-[#EAE3D9]"
                     >
                       {s} <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                     </Link>
@@ -246,7 +246,7 @@ export function FaceAnalysis() {
               </div>
 
               {result.id && (
-                <div className="flex flex-wrap items-center gap-3 border-t border-[#E6E1DA] pt-4 text-xs">
+                <div className="flex flex-wrap items-center gap-3 pt-1 text-xs">
                   <span className="text-[#5C5750]">Adjust estimated shape:</span>
                   <Select
                     aria-label="Override face shape"
@@ -277,7 +277,7 @@ export function FaceAnalysis() {
                 {history.map((item) => (
                   <div
                     key={item.id}
-                    className="flex h-10 items-center justify-between rounded-lg border border-[#E6E1DA] bg-[#FAF8F6] px-3 text-xs"
+                    className="flex h-10 items-center justify-between rounded-xl bg-[#FAF8F6] px-3 text-xs"
                   >
                     <button
                       type="button"

@@ -64,7 +64,7 @@ export function Navbar() {
         </div>
       )}
 
-      <header className="border-b border-black/8 bg-white/95 backdrop-blur-md">
+      <header className="bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
@@ -72,7 +72,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-black/12 bg-white text-[#535353] hover:bg-[#F5F4F0] hover:text-[#1A1A1A] md:hidden cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F4F0] text-[#535353] hover:bg-[#EAE8E1] hover:text-[#1A1A1A] md:hidden cursor-pointer"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" strokeWidth={1.5} />
@@ -152,7 +152,7 @@ export function Navbar() {
               <div className="flex items-center gap-1.5">
                 <Link
                   to="/profile"
-                  className="flex h-9 items-center gap-2 rounded-full border border-black/10 bg-[#F5F4F0] px-3.5 text-xs font-medium text-[#1A1A1A] transition-colors duration-150 hover:bg-[#EAE8E1]"
+                  className="flex h-9 items-center gap-2 rounded-full bg-[#F5F4F0] px-3.5 text-xs font-medium text-[#1A1A1A] transition-colors duration-150 hover:bg-[#EAE8E1]"
                 >
                   <UserIcon className="h-3.5 w-3.5 text-[#535353]" strokeWidth={1.5} />
                   <span className="max-w-24 truncate">{user.name.split(" ")[0]}</span>
@@ -177,7 +177,7 @@ export function Navbar() {
         </div>
 
         {mobileOpen && (
-          <nav className="border-t border-black/10 bg-white px-4 py-3 md:hidden">
+          <nav className="bg-white px-4 py-3 shadow-[0_12px_28px_-12px_rgba(26,26,26,0.12)] md:hidden">
             <div className="flex flex-col gap-1">
               {navLinks.map((item) => (
                 <NavLink

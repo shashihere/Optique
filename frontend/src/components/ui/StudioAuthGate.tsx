@@ -25,7 +25,7 @@ export function StudioAuthGate({
 }: StudioAuthGateProps) {
   return (
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="grid overflow-hidden rounded-2xl border border-[#E6E1DA] bg-white lg:grid-cols-12">
+      <div className="grid overflow-hidden rounded-2xl bg-white shadow-[0_6px_28px_-8px_rgba(26,26,26,0.07)] lg:grid-cols-12">
         <div className="flex flex-col justify-between p-8 sm:p-10 lg:col-span-7">
           <div>
             <div className="flex items-center gap-3">
