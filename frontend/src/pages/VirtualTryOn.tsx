@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Camera, RotateCcw, Search, Trash2, Upload } from "lucide-react";
+import { RotateCcw, Search, Trash2, Upload } from "lucide-react";
 import { api } from "@/services/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { useCachedState } from "@/contexts/PageStateContext";
 import type { Product, TryOnAlignment, TryOnSession } from "@/types";
 import { formatINR } from "@/utils/cn";
 import { Badge, Button, Card } from "@/components/ui/primitives";
+import { StudioAuthGate } from "@/components/ui/StudioAuthGate";
 
 type LoadedFrameOverlay = {
   img: HTMLImageElement;
@@ -316,28 +317,38 @@ export function VirtualTryOn() {
 
   if (!user) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-20 text-center">
-        <Card className="rounded-2xl p-8">
-          <Camera className="mx-auto h-6 w-6 text-[#492FFB]" strokeWidth={1.5} />
-          <h1 className="mt-4 text-2xl font-medium text-[#1A1A1A]">Virtual Try-On Studio</h1>
-          <p className="mt-2 text-sm text-[#6B6B6B]">
-            Sign in to align frames locally on canvas and generate studio try-on previews.
-          </p>
-          <div className="mt-6">
-            <Link to="/auth"><Button size="lg">Sign in</Button></Link>
-          </div>
-        </Card>
-      </div>
+      <StudioAuthGate
+        eyebrow="Live Try-On Atelier"
+        heading="Virtual Try-On Studio"
+        accentWord="see every frame on"
+        description="Align transparent front-view cutouts on your portrait canvas with manual fit controls, then opt in for a photorealistic AI studio preview."
+        highlights={[
+          "Instant Stage 1 alignment across 121 straight-on frame cutouts",
+          "Fine-tune scale, bridge height, horizontal shift & tilt live",
+          "Opt-in Stage 2 OpenAI preview using your exact frame & portrait",
+        ]}
+        previewImage="/images/acetate-essentials.jpg"
+        previewAlt="Tortoiseshell acetate eyeglasses editorial preview"
+        ctaLabel="Sign in to Try On"
+      />
     );
   }
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-      <div>
-        <h1 className="text-3xl font-medium text-[#1A1A1A] sm:text-4xl">Virtual Try-On Studio</h1>
+      <div className="rounded-2xl bg-[#F5F4F0] px-6 py-7 sm:px-8">
+        <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#A8724B]">
+          Interactive Mirror
+        </p>
+        <h1 className="mt-1.5 text-3xl font-medium tracking-tight text-[#1A1A1A] sm:text-4xl">
+          Virtual Try-On Studio{" "}
+          <span className="font-cursive text-[1.14em] font-normal text-[#A8724B]">
+            live fit check
+          </span>
+        </h1>
         <p className="mt-1.5 max-w-3xl text-sm text-[#6B6B6B]">
           Stage 1 places the extracted front-view cutout of your selected frame on canvas (drag directly
-          on the photo or use sliders to fine-tune fit). Stage 2 renders a generative preview when opted in.
+          on the photo or use sliders to fine-tune fit). Stage 2 renders an AI preview when opted in.
         </p>
       </div>
 
@@ -414,29 +425,29 @@ export function VirtualTryOn() {
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               <label className="space-y-1.5 text-[#535353]">
                 <span className="block font-mono tabular-nums">Scale ({scale.toFixed(2)}x)</span>
-                <input type="range" min="0.65" max="1.5" step="0.02" value={scale} onChange={(e) => setScale(Number(e.target.value))} className="w-full accent-[#492FFB]" />
+                <input type="range" min="0.65" max="1.5" step="0.02" value={scale} onChange={(e) => setScale(Number(e.target.value))} className="w-full accent-[#A8724B]" />
               </label>
               <label className="space-y-1.5 text-[#535353]">
                 <span className="block font-mono tabular-nums">Horizontal ({offsetX.toFixed(2)})</span>
-                <input type="range" min="-0.2" max="0.2" step="0.01" value={offsetX} onChange={(e) => setOffsetX(Number(e.target.value))} className="w-full accent-[#492FFB]" />
+                <input type="range" min="-0.2" max="0.2" step="0.01" value={offsetX} onChange={(e) => setOffsetX(Number(e.target.value))} className="w-full accent-[#A8724B]" />
               </label>
               <label className="space-y-1.5 text-[#535353]">
                 <span className="block font-mono tabular-nums">Vertical ({offsetY.toFixed(2)})</span>
-                <input type="range" min="-0.2" max="0.2" step="0.01" value={offsetY} onChange={(e) => setOffsetY(Number(e.target.value))} className="w-full accent-[#492FFB]" />
+                <input type="range" min="-0.2" max="0.2" step="0.01" value={offsetY} onChange={(e) => setOffsetY(Number(e.target.value))} className="w-full accent-[#A8724B]" />
               </label>
               <label className="space-y-1.5 text-[#535353]">
                 <span className="block font-mono tabular-nums">Tilt ({rotationDeg}°)</span>
-                <input type="range" min="-15" max="15" step="1" value={rotationDeg} onChange={(e) => setRotationDeg(Number(e.target.value))} className="w-full accent-[#492FFB]" />
+                <input type="range" min="-15" max="15" step="1" value={rotationDeg} onChange={(e) => setRotationDeg(Number(e.target.value))} className="w-full accent-[#A8724B]" />
               </label>
             </div>
           </div>
 
-          <label className="flex items-start gap-2.5 border-l-2 border-[#492FFB] bg-[#F5F4F0]/70 p-3 text-xs text-[#535353]">
+          <label className="flex items-start gap-2.5 rounded-lg border-l-2 border-[#A8724B] bg-[#FAF8F6] p-3 text-xs text-[#535353]">
             <input
               type="checkbox"
               checked={consentExternal}
               onChange={(e) => setConsentExternal(e.target.checked)}
-              className="mt-0.5 accent-[#492FFB]"
+              className="mt-0.5 accent-[#A8724B]"
             />
             <span>
               I consent to sending my uploaded portrait to the configured external AI image service (OpenAI Image API when active) to generate a final try-on preview.
@@ -449,10 +460,9 @@ export function VirtualTryOn() {
             onClick={handleGenerateFinal}
             disabled={!selfieId || !selectedProduct || !consentExternal || generating}
             size="lg"
-            className="w-full"
+            className="w-full rounded-full"
           >
-            <Camera className="h-4 w-4 text-[#E5ED49]" strokeWidth={1.5} />
-            {generating ? "Generating preview" : "Generate Final Try-On"}
+            {generating ? "Generating preview..." : "Generate Final Try-On"}
           </Button>
         </Card>
 
@@ -460,11 +470,13 @@ export function VirtualTryOn() {
         <div className="space-y-6 lg:col-span-5">
           {selectedProduct && (
             <Card className="rounded-2xl p-4">
-              <p className="text-xs font-medium text-[#492FFB]">Active Selected Frame</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#A8724B]">
+                Active Selected Frame
+              </p>
               <div className="mt-2.5 flex items-center gap-3.5">
                 <Link
                   to={`/products/${selectedProduct.id}`}
-                  className="flex h-16 w-24 shrink-0 items-center justify-center rounded-lg bg-[#F5F4F0] p-2"
+                  className="flex h-16 w-24 shrink-0 items-center justify-center rounded-xl bg-[#F5F3EE] p-2"
                 >
                   <img
                     src={selectedProduct.images.primary}
@@ -476,7 +488,7 @@ export function VirtualTryOn() {
                   />
                 </Link>
                 <div className="min-w-0 flex-1">
-                  <Link to={`/products/${selectedProduct.id}`} className="line-clamp-1 text-sm font-medium text-[#1A1A1A] hover:underline">
+                  <Link to={`/products/${selectedProduct.id}`} className="line-clamp-1 text-sm font-medium text-[#1A1A1A] hover:text-[#A8724B]">
                     {selectedProduct.name}
                   </Link>
                   <p className="mt-0.5 text-xs capitalize text-[#6B6B6B]">
@@ -498,7 +510,7 @@ export function VirtualTryOn() {
           <Card className="rounded-2xl p-5">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-lg font-medium text-[#1A1A1A]">Select Frame</h2>
-              <span className="font-mono text-xs text-[#6B6B6B]">{filteredFrames.length} frames</span>
+              <span className="font-mono text-xs text-[#78726A]">{filteredFrames.length} frames</span>
             </div>
             <div className="relative mt-3">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B6B6B]" />
@@ -507,7 +519,7 @@ export function VirtualTryOn() {
                 value={frameQuery}
                 onChange={(e) => setFrameQuery(e.target.value)}
                 placeholder="Filter frames by name, brand, shape..."
-                className="h-9 w-full rounded-lg border border-black/15 bg-white pl-8 pr-3 text-xs text-[#1A1A1A] placeholder:text-[#8C8C8C] focus:border-[#492FFB] focus:outline-none"
+                className="h-9 w-full rounded-full border border-black/15 bg-[#FAF8F6] pl-8 pr-3 text-xs text-[#1A1A1A] placeholder:text-[#8C8C8C] focus:border-[#A8724B] focus:bg-white focus:outline-none"
               />
             </div>
             <div className="mt-3 grid max-h-72 grid-cols-2 gap-2.5 overflow-y-auto pr-1">
@@ -516,19 +528,24 @@ export function VirtualTryOn() {
                   key={frame.id}
                   type="button"
                   onClick={() => handleSelectFrame(frame)}
-                  className={`rounded-lg border p-2.5 text-left transition-colors duration-150 cursor-pointer ${
+                  className={`rounded-xl border p-2.5 text-left transition-colors duration-150 cursor-pointer ${
                     selectedProduct?.id === frame.id
-                      ? "border-[#492FFB] bg-[#F5F4F0] ring-1 ring-[#492FFB]/30"
-                      : "border-black/10 bg-[#F5F4F0]/45 hover:bg-[#F5F4F0]"
+                      ? "border-[#A8724B] bg-[#FAF8F6] ring-1 ring-[#A8724B]/35"
+                      : "border-black/10 bg-white hover:bg-[#FAF8F6]"
                   }`}
                 >
-                  <div className="flex h-12 w-full items-center justify-center rounded bg-white p-1">
+                  <div className="flex h-14 w-full items-center justify-center rounded-lg bg-[#F5F3EE] p-1.5">
                     <img
-                      src={frame.images.primary}
+                      src={`/cutouts/${encodeURIComponent(frame.id)}.png`}
                       alt={frame.name}
-                      className="h-full w-full object-contain mix-blend-multiply"
+                      className="h-full w-full object-contain"
                       onError={(e) => {
-                        e.currentTarget.src = frame.images.tryon_asset;
+                        const target = e.currentTarget;
+                        if (target.src !== frame.images.primary) {
+                          target.src = frame.images.primary;
+                        } else {
+                          target.src = frame.images.tryon_asset;
+                        }
                       }}
                     />
                   </div>

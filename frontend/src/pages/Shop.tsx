@@ -8,6 +8,16 @@ import { Button, Card, Input, Select } from "@/components/ui/primitives";
 import { ProductCard } from "@/components/products/ProductCard";
 
 const SHAPES = ["round", "rectangular", "square", "aviator", "cat-eye", "clubmaster", "wayfarer", "geometric"];
+const SHAPE_ASSETS: Record<string, string> = {
+  round: "/frames/round-black.svg",
+  rectangular: "/frames/rectangular-black.svg",
+  square: "/frames/square-tortoise.svg",
+  aviator: "/frames/aviator-gold.svg",
+  "cat-eye": "/frames/cateye-rose.svg",
+  clubmaster: "/frames/clubmaster-brown.svg",
+  wayfarer: "/frames/wayfarer-navy.svg",
+  geometric: "/frames/geometric-silver.svg",
+};
 const MATERIALS = ["acetate", "titanium", "tr90", "metal", "stainless_steel"];
 const COLORS = ["black", "tortoise", "brown", "gold", "silver", "rose", "navy", "green", "transparent"];
 
@@ -144,53 +154,119 @@ export function Shop() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div>
-          <h1 className="text-3xl font-medium text-[#1F1E1C] sm:text-4xl">Explore Eyewear</h1>
-          <p className="mt-1 text-xs text-[#78726A]">
-            Search by fit description, upload a frame photo, or filter optical specifications.
-          </p>
+      {/* Boutique Header & Visual Silhouette Strip */}
+      <div className="rounded-2xl bg-[#F5F4F0] px-6 py-7 sm:px-8">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#A8724B]">
+              Optique Collection
+            </p>
+            <h1 className="mt-1.5 text-3xl font-medium tracking-tight text-[#1A1A1A] sm:text-4xl">
+              Explore Eyewear{" "}
+              <span className="font-cursive text-[1.14em] font-normal text-[#A8724B]">
+                milled to fit
+              </span>
+            </h1>
+            <p className="mt-1.5 text-sm text-[#6B6B6B]">
+              Filter by millimeter sizing, search in plain language, or match a frame photo.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {[
+              { label: "Under ₹2,000", apply: () => setPriceMax(priceMax === "2000" ? "" : "2000"), active: priceMax === "2000" },
+              { label: "Titanium", apply: () => setMaterial(material === "titanium" ? "" : "titanium"), active: material === "titanium" },
+              { label: "Polarized Sun", apply: () => setCategory(category === "sunglasses" ? "" : "sunglasses"), active: category === "sunglasses" },
+              { label: "Blue-Light Desk", apply: () => setCategory(category === "computer_glasses" ? "" : "computer_glasses"), active: category === "computer_glasses" },
+            ].map((chip) => (
+              <button
+                key={chip.label}
+                type="button"
+                onClick={chip.apply}
+                className={`h-8 rounded-full px-3.5 text-xs font-medium transition-colors cursor-pointer ${
+                  chip.active
+                    ? "bg-[#1A1A1A] text-white"
+                    : "border border-black/10 bg-white text-[#474747] hover:border-[#A8724B] hover:text-[#1A1A1A]"
+                }`}
+              >
+                {chip.label}
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="flex items-center gap-3">
-          <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-[#E6E1DA] bg-white px-4 text-xs font-medium text-[#1F1E1C] transition-colors duration-150 hover:bg-[#F3EFE9]">
-            <ImageIcon className="h-4 w-4 text-[#9E6A45]" strokeWidth={1.5} />
-            Visual Search
-            <input
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              className="hidden"
-              onChange={handleImageUpload}
-            />
-          </label>
+
+        <div className="mt-6 flex items-center gap-2 overflow-x-auto pb-1">
+          <button
+            type="button"
+            onClick={() => setShape("")}
+            className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
+              !shape
+                ? "bg-[#1A1A1A] text-white"
+                : "border border-black/10 bg-white text-[#474747] hover:border-[#A8724B]"
+            }`}
+          >
+            All Shapes
+          </button>
+          {SHAPES.map((s) => (
+            <button
+              key={s}
+              type="button"
+              aria-label={`Filter shape ${s}`}
+              aria-pressed={shape === s}
+              onClick={() => setShape(shape === s ? "" : s)}
+              className={`flex shrink-0 items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-medium capitalize transition-colors cursor-pointer ${
+                shape === s
+                  ? "border-[#A8724B] bg-white text-[#1A1A1A] ring-1 ring-[#A8724B]/40"
+                  : "border-black/10 bg-white/80 text-[#474747] hover:border-black/25 hover:bg-white"
+              }`}
+            >
+              <img src={SHAPE_ASSETS[s]} alt="" aria-hidden="true" className="h-4 w-7 object-contain" />
+              <span>{s}</span>
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* Search & Filters Tray */}
-      <Card className="mt-6 rounded-2xl p-4 sm:p-5">
+      {/* Search & Filter Bar */}
+      <div className="mt-6 rounded-2xl border border-[#E6E1DA] bg-white p-4 sm:p-5">
         <form onSubmit={handleSemanticSearch} className="flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78726A]" strokeWidth={1.5} />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78726A]" strokeWidth={1.5} />
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder='Search by shape, material, or price (e.g. lightweight black rectangular under ₹2000)'
-              className="bg-[#FAF8F6] pl-9 pr-9 focus:bg-white"
+              className="rounded-full bg-[#FAF8F6] pl-10 pr-24 focus:bg-white"
             />
-            {query && (
-              <button
-                type="button"
-                aria-label="Clear search query"
-                onClick={() => {
-                  setQuery("");
-                  if (searchHits) void loadCatalogue("");
-                }}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-[#78726A] hover:text-[#1F1E1C] cursor-pointer"
+            <div className="absolute right-2.5 top-1/2 flex -translate-y-1/2 items-center gap-1">
+              {query && (
+                <button
+                  type="button"
+                  aria-label="Clear search query"
+                  onClick={() => {
+                    setQuery("");
+                    if (searchHits) void loadCatalogue("");
+                  }}
+                  className="rounded-full p-1 text-[#78726A] hover:text-[#1F1E1C] cursor-pointer"
+                >
+                  <X className="h-4 w-4" strokeWidth={1.5} />
+                </button>
+              )}
+              <label
+                title="Visual Search by photo"
+                className="flex h-7 cursor-pointer items-center gap-1 rounded-full border border-[#E6E1DA] bg-white px-2.5 text-[11px] font-medium text-[#474747] transition-colors hover:border-[#A8724B] hover:text-[#A8724B]"
               >
-                <X className="h-4 w-4" strokeWidth={1.5} />
-              </button>
-            )}
+                <ImageIcon className="h-3.5 w-3.5 text-[#A8724B]" strokeWidth={1.5} />
+                <span className="hidden md:inline">Visual Search</span>
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  className="hidden"
+                  onChange={handleImageUpload}
+                />
+              </label>
+            </div>
           </div>
-          <Button type="submit" size="md" className="shrink-0">
+          <Button type="submit" size="md" className="shrink-0 rounded-full px-5">
             <Search className="h-4 w-4 text-[#E4B492]" strokeWidth={1.5} /> Hybrid Search
           </Button>
           {hasActiveFilters && (
@@ -199,7 +275,7 @@ export function Shop() {
               variant="outline"
               size="md"
               onClick={handleResetAll}
-              className="shrink-0"
+              className="shrink-0 rounded-full"
             >
               <RotateCcw className="h-4 w-4" strokeWidth={1.5} /> Reset
             </Button>
@@ -290,7 +366,7 @@ export function Shop() {
             <option value="rating">Top Rated</option>
           </Select>
         </div>
-      </Card>
+      </div>
 
       <div className="mt-6 flex items-center justify-between text-xs text-[#78726A]">
         <span className="inline-flex items-center gap-2 font-mono tabular-nums">

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Scale, Star, X } from "lucide-react";
+import { Camera, Scale, Star, X } from "lucide-react";
 import { api } from "@/services/api";
 import { useCompare } from "@/store/CompareContext";
 import type { ComparisonResponse } from "@/types";
@@ -26,15 +26,25 @@ export function Compare() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="flex items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 rounded-2xl bg-[#F5F4F0] px-6 py-7 sm:px-8">
         <div>
-          <h1 className="text-3xl font-medium text-[#1F1E1C] sm:text-4xl">Compare Eyewear</h1>
-          <p className="mt-1 text-xs text-[#78726A]">
-            Side-by-side temple dimensions, lens geometry, and pricing.
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#A8724B]">
+            Spec Comparison
+          </p>
+          <h1 className="mt-1.5 text-3xl font-medium tracking-tight text-[#1A1A1A] sm:text-4xl">
+            Compare Eyewear{" "}
+            <span className="font-cursive text-[1.14em] font-normal text-[#A8724B]">
+              side by side
+            </span>
+          </h1>
+          <p className="mt-1 text-sm text-[#6B6B6B]">
+            Temple proportions, lens widths, bridge fit, and pricing.
           </p>
         </div>
         {compareIds.length > 0 && (
-          <Button variant="outline" size="sm" onClick={clearCompare}>Clear All</Button>
+          <Button variant="outline" size="sm" className="rounded-full" onClick={clearCompare}>
+            Clear All
+          </Button>
         )}
       </div>
 
@@ -91,8 +101,20 @@ export function Compare() {
                   <td className="py-3 pr-4 text-xs text-[#78726A]">Preview</td>
                   {data.products.map((p) => (
                     <td key={p.id} className="px-4 py-3">
-                      <div className="inline-flex rounded-lg bg-[#F3EFE9] p-3">
-                        <img src={p.images.tryon_asset} alt={p.name} className="h-12 object-contain" />
+                      <div className="inline-flex h-16 w-32 items-center justify-center rounded-xl bg-[#F5F3EE] p-2">
+                        <img
+                          src={`/cutouts/${encodeURIComponent(p.id)}.png`}
+                          alt={p.name}
+                          className="h-full w-full object-contain"
+                          onError={(e) => {
+                            const target = e.currentTarget;
+                            if (target.src !== p.images.primary) {
+                              target.src = p.images.primary;
+                            } else {
+                              target.src = p.images.tryon_asset;
+                            }
+                          }}
+                        />
                       </div>
                     </td>
                   ))}
@@ -126,6 +148,19 @@ export function Compare() {
                         <Star className="h-3.5 w-3.5 fill-[#C98E63] text-[#C98E63]" strokeWidth={1.5} />
                         {p.rating.toFixed(1)}
                       </span>
+                    </td>
+                  ))}
+                </tr>
+                <tr>
+                  <td className="py-3 pr-4 text-xs font-medium text-[#78726A]">Try On</td>
+                  {data.products.map((p) => (
+                    <td key={p.id} className="px-4 py-3">
+                      <Link
+                        to={`/try-on?productId=${p.id}`}
+                        className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#1A1A1A] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#A8724B]"
+                      >
+                        <Camera className="h-3.5 w-3.5" strokeWidth={1.5} /> Try On
+                      </Link>
                     </td>
                   ))}
                 </tr>

@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { AlertCircle, ArrowRight, CheckCircle2, ScanFace, Trash2, Upload } from "lucide-react";
+import { AlertCircle, ArrowRight, CheckCircle2, Trash2, Upload } from "lucide-react";
 import { api } from "@/services/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { useCachedState } from "@/contexts/PageStateContext";
-import type { FaceAnalysisResult } from "@/types";
+import type { FaceAnalysisResult, Product } from "@/types";
 import { Badge, Button, Card, Select } from "@/components/ui/primitives";
+import { StudioAuthGate } from "@/components/ui/StudioAuthGate";
+import { ProductCard } from "@/components/products/ProductCard";
 
 const SHAPES = ["oval", "round", "square", "heart", "diamond", "oblong"];
 
@@ -16,6 +18,7 @@ export function FaceAnalysis() {
   const [saveConsent, setSaveConsent] = useCachedState("face.saveConsent", false);
   const [result, setResult] = useCachedState<FaceAnalysisResult | null>("face.result", null);
   const [history, setHistory] = useCachedState<FaceAnalysisResult[]>("face.history", []);
+  const [matchedFrames, setMatchedFrames] = useCachedState<Product[]>("face.matchedFrames", []);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -31,6 +34,26 @@ export function FaceAnalysis() {
       void loadHistory();
     }
   }, [user]);
+
+  useEffect(() => {
+    const primaryShape = result?.suggested_shapes?.[0];
+    if (!primaryShape) {
+      setMatchedFrames([]);
+      return;
+    }
+    let cancelled = false;
+    void api
+      .listProducts({ shape: primaryShape, page_size: 4 })
+      .then((res) => {
+        if (!cancelled) setMatchedFrames(res.items.slice(0, 4));
+      })
+      .catch(() => {
+        if (!cancelled) setMatchedFrames([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [result?.face_shape]);
 
   const handleAnalyze = async () => {
     if (!file) return;
@@ -60,56 +83,75 @@ export function FaceAnalysis() {
 
   if (!user) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-20 text-center">
-        <Card className="rounded-2xl p-8">
-          <ScanFace className="mx-auto h-6 w-6 text-[#9E6A45]" strokeWidth={1.5} />
-          <h1 className="mt-4 text-2xl font-medium text-[#1F1E1C]">Face Shape Analysis</h1>
-          <p className="mt-2 text-sm text-[#5C5750]">
-            Sign in to analyze facial proportions and save personalized frame shape guidance.
-          </p>
-          <div className="mt-6">
-            <Link to="/auth"><Button size="lg">Sign in</Button></Link>
-          </div>
-        </Card>
-      </div>
+      <StudioAuthGate
+        eyebrow="Proportion Studio"
+        heading="Face Shape Analysis"
+        accentWord="balanced geometry"
+        description="Upload a front-facing portrait to map jaw, cheekbone, and forehead proportions and discover silhouettes tuned for visual balance."
+        highlights={[
+          "EXIF metadata stripped automatically on upload",
+          "Proportion-mapped silhouette & bridge guidance",
+          "Instant matching catalogue picks ready for Virtual Try-On",
+        ]}
+        previewImage="/images/gripzy-eyewear.jpg"
+        previewAlt="Balanced optical frame proportions"
+        ctaLabel="Sign in to Analyze"
+      />
     );
   }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="max-w-2xl">
-        <h1 className="text-3xl font-medium text-[#1F1E1C] sm:text-4xl">Face Shape Studio</h1>
-        <p className="mt-1.5 text-sm text-[#5C5750]">
-          Upload a front-facing portrait. Results are styling heuristics (never calibrated anatomical
-          measurements) and are saved only with your opt-in consent.
+      <div className="rounded-2xl bg-[#F5F4F0] px-6 py-7 sm:px-8">
+        <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#A8724B]">
+          Proportion Blueprint
+        </p>
+        <h1 className="mt-1.5 text-3xl font-medium tracking-tight text-[#1A1A1A] sm:text-4xl">
+          Face Shape Studio{" "}
+          <span className="font-cursive text-[1.14em] font-normal text-[#A8724B]">
+            balanced to you
+          </span>
+        </h1>
+        <p className="mt-1.5 max-w-2xl text-sm text-[#6B6B6B]">
+          Upload a front-facing portrait. Results assist frame styling rather than calibrated
+          anatomical measurement and are retained only with your opt-in consent.
         </p>
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-12">
         <Card className="space-y-4 rounded-2xl p-5 lg:col-span-5">
-          <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl border border-dashed border-[#C9C1B6] bg-[#F3EFE9]/60">
+          <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl border border-dashed border-[#C9C1B6] bg-[#F5F3EE]">
             {previewSrc ? (
               <>
                 <img src={previewSrc} alt="Uploaded portrait" className="h-full w-full object-contain" />
                 {result && (
                   <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full">
+                    <line
+                      x1={result.measurements.left_eye_x * 100}
+                      y1={result.measurements.left_eye_y * 100}
+                      x2={result.measurements.right_eye_x * 100}
+                      y2={result.measurements.right_eye_y * 100}
+                      stroke="#A8724B"
+                      strokeWidth="0.6"
+                      strokeDasharray="1.8 1.4"
+                    />
                     <circle
                       cx={result.measurements.left_eye_x * 100}
                       cy={result.measurements.left_eye_y * 100}
-                      r="1.8"
-                      fill="#C98E63"
+                      r="1.6"
+                      fill="#A8724B"
                     />
                     <circle
                       cx={result.measurements.right_eye_x * 100}
                       cy={result.measurements.right_eye_y * 100}
-                      r="1.8"
-                      fill="#C98E63"
+                      r="1.6"
+                      fill="#A8724B"
                     />
                     <circle
                       cx={result.measurements.nose_bridge_x * 100}
                       cy={result.measurements.nose_bridge_y * 100}
-                      r="1.5"
-                      fill="#1F1E1C"
+                      r="1.4"
+                      fill="#1A1A1A"
                     />
                   </svg>
                 )}
@@ -261,6 +303,32 @@ export function FaceAnalysis() {
           )}
         </div>
       </div>
+
+      {result && matchedFrames.length > 0 && (
+        <section className="mt-10">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#A8724B]">
+                Curated For {result.face_shape} Proportions
+              </p>
+              <h2 className="mt-1 text-2xl font-medium text-[#1A1A1A]">
+                Recommended Silhouettes
+              </h2>
+            </div>
+            <Link
+              to={`/shop?shape=${result.suggested_shapes[0] || ""}`}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A8724B] hover:underline"
+            >
+              Browse All <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {matchedFrames.map((prod) => (
+              <ProductCard key={prod.id} product={prod} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
