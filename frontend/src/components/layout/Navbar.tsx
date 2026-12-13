@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Glasses, Heart, Menu, Scale, Shield, User as UserIcon, X } from "lucide-react";
+import { Heart, Menu, Scale, Shield, User as UserIcon, X } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useCompare } from "@/store/CompareContext";
 import { cn } from "@/utils/cn";
@@ -81,13 +81,13 @@ export function Navbar() {
               )}
             </button>
 
-            <Link to="/" className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-[9px] bg-[#1A1A1A] text-white">
-                <Glasses className="h-4 w-4" strokeWidth={1.75} />
-              </span>
-              <span className="text-lg font-semibold tracking-tight text-[#1A1A1A]">
-                Optique
-              </span>
+            <Link to="/" className="flex items-center gap-3">
+              <img
+                src="/images/optique-logo.jpg"
+                alt="Optique"
+                className="h-10 w-auto rounded-[9px] object-contain shadow-sm ring-1 ring-black/15"
+              />
+              <span className="sr-only">Optique</span>
               <span className="hidden text-xs font-normal text-[#6B6B6B] xl:inline-block">
                 From conversation to{" "}
                 <span className="font-cursive text-[15px] text-[#A8724B]">curation</span>

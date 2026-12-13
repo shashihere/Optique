@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Glasses } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button, Card, Input } from "@/components/ui/primitives";
 
@@ -35,9 +34,13 @@ export function Auth() {
   return (
     <div className="mx-auto max-w-md px-4 py-16">
       <Card className="rounded-2xl p-8">
-        <div className="flex items-center gap-2 text-[#9E6A45]">
-          <Glasses className="h-4 w-4" strokeWidth={1.5} />
-          <span className="text-xs font-medium">Optique account</span>
+        <div className="flex items-center gap-2.5 text-[#9E6A45]">
+          <img
+            src="/images/optique-logo.jpg"
+            alt="Optique"
+            className="h-7 w-auto rounded-[6px] object-contain ring-1 ring-black/15"
+          />
+          <span className="text-xs font-medium">Account</span>
         </div>
         <h1 className="mt-2 text-3xl font-medium text-[#1F1E1C]">
           {mode === "login" ? "Welcome back" : "Create your profile"}

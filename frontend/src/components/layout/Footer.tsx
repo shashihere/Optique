@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { Glasses } from "lucide-react";
 
 const FOOTER_GROUPS = [
   {
@@ -90,13 +89,15 @@ export function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col justify-between gap-4 border-t border-black/10 pt-8 text-xs text-[#707070] sm:flex-row sm:items-center">
-          <div className="flex items-center gap-2.5 text-[#1A1A1A]">
-            <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-[#1A1A1A] text-white">
-              <Glasses className="h-3.5 w-3.5" strokeWidth={1.75} />
-            </span>
-            <span className="font-semibold">Optique</span>
+          <div className="flex items-center gap-3 text-[#1A1A1A]">
+            <img
+              src="/images/optique-logo.jpg"
+              alt="Optique"
+              className="h-9 w-auto rounded-[8px] object-contain ring-1 ring-black/15"
+            />
+            <span className="sr-only">Optique</span>
             <span className="text-[#707070]">
-              · From conversation to{" "}
+              From conversation to{" "}
               <span className="font-cursive text-[15px] text-[#A8724B]">curation</span>
             </span>
           </div>
