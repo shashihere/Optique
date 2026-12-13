@@ -1,8 +1,10 @@
 """Private image storage, upload sanitization, EXIF stripping, and signed URLs."""
 from __future__ import annotations
 
+import asyncio
 import io
 import logging
+import urllib.request
 import uuid
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -29,6 +31,26 @@ ALLOWED_VIDEO_CONTENT_TYPES = {
 ALLOWED_VIDEO_EXTS = {ext: mime for mime, ext in ALLOWED_VIDEO_CONTENT_TYPES.items()}
 MAX_DIMENSION_PX = 4096
 MIN_DIMENSION_PX = 64
+
+_BROWSER_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Referer": "https://www.lenskart.com/",
+}
+
+
+def _fetch_urllib_sync(url: str, timeout: float) -> tuple[bytes, str] | None:
+    req = urllib.request.Request(url, headers=_BROWSER_HEADERS)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        ctype = str(resp.headers.get("Content-Type") or "image/jpeg").split(";")[0].strip().lower()
+        data = resp.read()
+        if ctype.startswith("text/html") or len(data) < 256:
+            return None
+        return data, ctype
 
 
 class PrivateStorageService:
@@ -279,11 +301,32 @@ class PrivateStorageService:
         except Exception:
             pass
         try:
-            async with httpx.AsyncClient(timeout=self.settings.cloud_storage_timeout_seconds, follow_redirects=True) as client:
-                resp = await client.get(source_url)
-                resp.raise_for_status()
-                raw = resp.content
-                ctype = resp.headers.get("content-type", "image/jpeg").split(";")[0].strip().lower()
+            raw: bytes | None = None
+            ctype = "image/jpeg"
+            if "lenskart.com" not in source_url.lower():
+                try:
+                    async with httpx.AsyncClient(
+                        timeout=min(10.0, self.settings.cloud_storage_timeout_seconds),
+                        follow_redirects=True,
+                        headers=_BROWSER_HEADERS,
+                    ) as client:
+                        resp = await client.get(source_url)
+                        if resp.status_code == 200:
+                            cand_type = resp.headers.get("content-type", "image/jpeg").split(";")[0].strip().lower()
+                            if not cand_type.startswith("text/html") and len(resp.content) >= 256:
+                                raw = resp.content
+                                ctype = cand_type
+                except Exception:
+                    raw = None
+
+            if raw is None:
+                fetched = await asyncio.to_thread(
+                    _fetch_urllib_sync, source_url, min(12.0, self.settings.cloud_storage_timeout_seconds)
+                )
+                if fetched is None:
+                    raise RuntimeError("Remote CDN blocked or returned invalid image bytes")
+                raw, ctype = fetched
+
             clean_bytes, mime, ext, _, _ = self.validate_and_strip_image(raw, ctype)
             uploaded = await self.cloud.upload_bytes(
                 data=clean_bytes,
