@@ -40,6 +40,13 @@ def test_cloud_client_config_and_url_extraction() -> None:
     assert extract_media_url({"url": "https://cdn.example.com/a.png"}) == "https://cdn.example.com/a.png"
     assert extract_media_url({"data": {"cdnUrl": "https://cdn.example.com/b.mp4"}}) == "https://cdn.example.com/b.mp4"
     assert extract_media_url({"file": {"public_url": "https://cdn.example.com/c.webp"}}) == "https://cdn.example.com/c.webp"
+    assert extract_media_url(
+        {
+            "url": "http://137.23.42.121.nip.io/api/v1/media/frames/demo.png",
+            "secure_url": "https://137.23.42.121.nip.io/api/v1/media/frames/demo.png",
+        },
+        upload_url="https://drive-edge-cache.karan9302451907.workers.dev/api/v1/media/upload",
+    ) == "https://drive-edge-cache.karan9302451907.workers.dev/api/v1/media/frames/demo.png"
     assert extract_media_url({"status": "ok"}) is None
 
 

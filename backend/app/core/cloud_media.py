@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import logging
 from typing import Any
+from urllib.parse import urlparse, urlunparse
 
 import httpx
 
@@ -25,7 +26,30 @@ _URL_KEYS = (
 _NESTED_KEYS = ("data", "file", "asset", "media", "result")
 
 
-def extract_media_url(payload: Any) -> str | None:
+def normalize_edge_url(raw_url: str, upload_url: str | None = None) -> str:
+    """Route HTTP or nip.io media URLs through the HTTPS Worker edge cache origin when available."""
+    if not upload_url:
+        return raw_url
+    parsed_raw = urlparse(raw_url)
+    parsed_worker = urlparse(upload_url)
+    if (
+        parsed_worker.scheme == "https"
+        and parsed_worker.netloc
+        and parsed_raw.path.startswith("/api/v1/media/")
+        and (parsed_raw.scheme == "http" or parsed_raw.netloc.endswith(".nip.io"))
+    ):
+        return urlunparse((
+            parsed_worker.scheme,
+            parsed_worker.netloc,
+            parsed_raw.path,
+            parsed_raw.params,
+            parsed_raw.query,
+            parsed_raw.fragment,
+        ))
+    return raw_url
+
+
+def extract_media_url(payload: Any, *, upload_url: str | None = None) -> str | None:
     """Extract a public/edge URL from common cloud storage JSON response payloads."""
     if not isinstance(payload, dict):
         return None
@@ -33,12 +57,12 @@ def extract_media_url(payload: Any) -> str | None:
     for key in _URL_KEYS:
         val = payload.get(key)
         if isinstance(val, str) and val.strip().startswith(("http://", "https://", "/")):
-            return val.strip()
+            return normalize_edge_url(val.strip(), upload_url=upload_url)
 
     for container_key in _NESTED_KEYS:
         nested = payload.get(container_key)
         if isinstance(nested, dict):
-            found = extract_media_url(nested)
+            found = extract_media_url(nested, upload_url=upload_url)
             if found:
                 return found
     return None
@@ -100,7 +124,7 @@ class CloudDriveClient:
             resp.raise_for_status()
             payload = resp.json()
 
-        url = extract_media_url(payload)
+        url = extract_media_url(payload, upload_url=self.upload_url)
         if not url:
             logger.warning("Cloud storage upload returned no recognized URL field: %s", list(payload.keys()) if isinstance(payload, dict) else type(payload))
             raise ValueError("Cloud storage response did not include an accessible media URL")
@@ -132,7 +156,7 @@ class CloudDriveClient:
             resp.raise_for_status()
             payload = resp.json()
 
-        url = extract_media_url(payload)
+        url = extract_media_url(payload, upload_url=self.upload_url)
         if not url:
             raise ValueError("Cloud storage response did not include an accessible media URL")
 
