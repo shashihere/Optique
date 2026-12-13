@@ -36,9 +36,9 @@ export function Auth() {
       <Card className="rounded-2xl p-8">
         <div className="flex items-center gap-2.5 text-[#9E6A45]">
           <img
-            src="/images/optique-logo.jpg"
+            src="/images/optique-logo.png"
             alt="Optique"
-            className="h-7 w-auto rounded-[6px] object-contain ring-1 ring-black/15"
+            className="h-8 w-auto object-contain"
           />
           <span className="text-xs font-medium">Account</span>
         </div>

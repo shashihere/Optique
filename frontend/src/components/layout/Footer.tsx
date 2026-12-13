@@ -91,9 +91,9 @@ export function Footer() {
         <div className="mt-16 flex flex-col justify-between gap-4 border-t border-black/10 pt-8 text-xs text-[#707070] sm:flex-row sm:items-center">
           <div className="flex items-center gap-3 text-[#1A1A1A]">
             <img
-              src="/images/optique-logo.jpg"
+              src="/images/optique-logo.png"
               alt="Optique"
-              className="h-9 w-auto rounded-[8px] object-contain ring-1 ring-black/15"
+              className="h-10 w-auto object-contain"
             />
             <span className="sr-only">Optique</span>
             <span className="text-[#707070]">

@@ -83,9 +83,9 @@ export function Navbar() {
 
             <Link to="/" className="flex items-center gap-3">
               <img
-                src="/images/optique-logo.jpg"
+                src="/images/optique-logo.png"
                 alt="Optique"
-                className="h-10 w-auto rounded-[9px] object-contain shadow-sm ring-1 ring-black/15"
+                className="h-11 w-auto object-contain"
               />
               <span className="sr-only">Optique</span>
               <span className="hidden text-xs font-normal text-[#6B6B6B] xl:inline-block">
