@@ -86,6 +86,8 @@ describe("Optique App", () => {
     render(<App />);
     expect(await screen.findByText("Explore Eyewear")).toBeInTheDocument();
     expect(await screen.findByText(mockProduct.name)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Filters/i }));
     expect(screen.getByLabelText("Category")).toBeInTheDocument();
 
     const shapeBtn = screen.getByRole("button", { name: "Shape" });
@@ -187,6 +189,7 @@ describe("Optique App", () => {
     render(<App />);
     expect(await screen.findByText("Explore Eyewear")).toBeInTheDocument();
 
+    fireEvent.click(screen.getByRole("button", { name: /Filters/i }));
     fireEvent.click(screen.getByRole("button", { name: "Shape" }));
     fireEvent.click(await screen.findByRole("button", { name: "round" }));
     await waitFor(() => {
