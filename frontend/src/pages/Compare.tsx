@@ -26,18 +26,18 @@ export function Compare() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 rounded-2xl bg-[#F5F4F0] px-6 py-7 sm:px-8">
+      <div className="flex flex-wrap items-end justify-between gap-4 rounded-3xl bg-[#EFE9DC] px-6 py-7 sm:px-8">
         <div>
-          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#A8724B]">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2F6BFF]">
             Spec Comparison
           </p>
-          <h1 className="mt-1.5 text-3xl font-medium tracking-tight text-[#1A1A1A] sm:text-4xl">
+          <h1 className="mt-1.5 text-3xl font-medium tracking-tight text-[#1E1E1C] sm:text-4xl">
             Compare Eyewear{" "}
-            <span className="font-cursive text-[1.14em] font-normal text-[#A8724B]">
+            <span className="font-cursive text-[1.14em] font-normal text-[#2F6BFF]">
               side by side
             </span>
           </h1>
-          <p className="mt-1 text-sm text-[#6B6B6B]">
+          <p className="mt-1 text-sm text-[#525049]">
             Temple proportions, lens widths, bridge fit, and pricing.
           </p>
         </div>
@@ -50,8 +50,8 @@ export function Compare() {
 
       {compareIds.length < 2 ? (
         <Card className="mt-6 p-10 text-center">
-          <Scale className="mx-auto h-6 w-6 text-[#9E6A45]" strokeWidth={1.5} />
-          <p className="mt-3 text-sm font-medium text-[#1F1E1C]">
+          <Scale className="mx-auto h-6 w-6 text-[#2F6BFF]" strokeWidth={1.5} />
+          <p className="mt-3 text-sm font-medium text-[#1E1E1C]">
             Select at least 2 frames ({compareIds.length} currently selected)
           </p>
           <div className="mt-5">
@@ -59,13 +59,13 @@ export function Compare() {
           </div>
         </Card>
       ) : loading ? (
-        <div className="mt-6 h-64 rounded-xl border border-[#E6E1DA] bg-[#F3EFE9]/60" />
+        <div className="mt-6 h-64 rounded-2xl bg-[#EFE9DC]" />
       ) : data ? (
         <div className="mt-6 space-y-6">
-          <Card className="border-l-2 border-l-[#C98E63] bg-white p-5">
-            <p className="text-xs font-medium text-[#9E6A45]">Comparison Summary</p>
-            <p className="mt-2 max-w-4xl text-sm leading-relaxed text-[#1F1E1C]">{data.ai_summary}</p>
-            <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-[#5C5750]">
+          <Card className="bg-white p-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#2F6BFF]">Comparison Summary</p>
+            <p className="mt-2 max-w-4xl text-sm leading-relaxed text-[#1E1E1C]">{data.ai_summary}</p>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-xs text-[#525049]">
               {data.highlights.map((h) => (
                 <li key={h}>{h}</li>
               ))}
@@ -75,19 +75,19 @@ export function Compare() {
           <Card className="overflow-x-auto p-5">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-[#E6E1DA]">
-                  <th className="py-3 pr-4 text-xs font-medium text-[#78726A]">Specification</th>
+                <tr className="border-b border-[#EFE9DC]">
+                  <th className="py-3 pr-4 text-xs font-medium text-[#767268]">Specification</th>
                   {data.products.map((p) => (
                     <th key={p.id} className="min-w-48 px-4 py-3 font-medium">
                       <div className="flex items-start justify-between gap-2">
-                        <Link to={`/products/${p.id}`} className="text-[#1F1E1C] hover:text-[#9E6A45]">
+                        <Link to={`/products/${p.id}`} className="text-[#1E1E1C] hover:text-[#2F6BFF]">
                           {p.name}
                         </Link>
                         <button
                           type="button"
                           onClick={() => toggleCompare(p.id)}
                           aria-label={`Remove ${p.name}`}
-                          className="text-[#78726A] hover:text-[#1F1E1C] cursor-pointer"
+                          className="text-[#767268] hover:text-[#1E1E1C] cursor-pointer"
                         >
                           <X className="h-4 w-4" strokeWidth={1.5} />
                         </button>
@@ -96,12 +96,12 @@ export function Compare() {
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E6E1DA]">
+              <tbody className="divide-y divide-[#EFE9DC]">
                 <tr>
-                  <td className="py-3 pr-4 text-xs text-[#78726A]">Preview</td>
+                  <td className="py-3 pr-4 text-xs text-[#767268]">Preview</td>
                   {data.products.map((p) => (
                     <td key={p.id} className="px-4 py-3">
-                      <div className="inline-flex h-16 w-32 items-center justify-center rounded-xl bg-[#F5F3EE] p-2">
+                      <div className="inline-flex h-16 w-32 items-center justify-center rounded-xl bg-[#F4F0E7] p-2">
                         <img
                           src={`/cutouts/${encodeURIComponent(p.id)}.png`}
                           alt={p.name}
@@ -129,11 +129,11 @@ export function Compare() {
                   ["Lens / Bridge", (p: (typeof data.products)[number]) => `${p.specifications.lens_width_mm} / ${p.specifications.bridge_width_mm} mm`, true],
                 ].map(([label, getter, mono]) => (
                   <tr key={String(label)}>
-                    <td className="py-3 pr-4 text-xs font-medium text-[#78726A]">{String(label)}</td>
+                    <td className="py-3 pr-4 text-xs font-medium text-[#767268]">{String(label)}</td>
                     {data.products.map((p) => (
                       <td
                         key={p.id}
-                        className={`px-4 py-3 capitalize text-[#1F1E1C] ${mono ? "font-mono text-xs tabular-nums" : "text-sm"}`}
+                        className={`px-4 py-3 capitalize text-[#1E1E1C] ${mono ? "font-mono text-xs tabular-nums" : "text-sm"}`}
                       >
                         {(getter as (prod: typeof p) => string)(p)}
                       </td>
@@ -141,23 +141,23 @@ export function Compare() {
                   </tr>
                 ))}
                 <tr>
-                  <td className="py-3 pr-4 text-xs font-medium text-[#78726A]">Rating</td>
+                  <td className="py-3 pr-4 text-xs font-medium text-[#767268]">Rating</td>
                   {data.products.map((p) => (
-                    <td key={p.id} className="px-4 py-3 font-mono text-xs tabular-nums text-[#1F1E1C]">
+                    <td key={p.id} className="px-4 py-3 font-mono text-xs tabular-nums text-[#1E1E1C]">
                       <span className="inline-flex items-center gap-1">
-                        <Star className="h-3.5 w-3.5 fill-[#C98E63] text-[#C98E63]" strokeWidth={1.5} />
+                        <Star className="h-3.5 w-3.5 fill-[#2F6BFF] text-[#2F6BFF]" strokeWidth={1.5} />
                         {p.rating.toFixed(1)}
                       </span>
                     </td>
                   ))}
                 </tr>
                 <tr>
-                  <td className="py-3 pr-4 text-xs font-medium text-[#78726A]">Try On</td>
+                  <td className="py-3 pr-4 text-xs font-medium text-[#767268]">Try On</td>
                   {data.products.map((p) => (
                     <td key={p.id} className="px-4 py-3">
                       <Link
                         to={`/try-on?productId=${p.id}`}
-                        className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#1A1A1A] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#A8724B]"
+                        className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#2F6BFF] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#1E58E8]"
                       >
                         <Camera className="h-3.5 w-3.5" strokeWidth={1.5} /> Try On
                       </Link>

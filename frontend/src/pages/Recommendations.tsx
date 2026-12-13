@@ -16,11 +16,11 @@ export function Recommendations() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <h1 className="text-3xl font-medium text-[#1F1E1C] sm:text-4xl">Recommended For You</h1>
-      <p className="mt-1 text-xs text-[#78726A]">
+      <h1 className="text-3xl font-medium text-[#1E1E1C] sm:text-4xl">Recommended For You</h1>
+      <p className="mt-1 text-xs text-[#767268]">
         {faceShape ? (
           <>
-            Ranked using your saved preferences and <span className="font-medium capitalize text-[#1F1E1C]">{faceShape}</span> styling heuristics.
+            Ranked using your saved preferences and <span className="font-medium capitalize text-[#2F6BFF]">{faceShape}</span> styling heuristics.
           </>
         ) : (
           "Versatile frames tailored to your saved preferences and fit profile."

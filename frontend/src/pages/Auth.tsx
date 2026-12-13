@@ -34,7 +34,7 @@ export function Auth() {
   return (
     <div className="mx-auto max-w-md px-4 py-16">
       <Card className="rounded-2xl p-8">
-        <div className="flex items-center gap-2.5 text-[#9E6A45]">
+        <div className="flex items-center gap-2.5 text-[#2F6BFF]">
           <img
             src="/images/optique-logo.png"
             alt="Optique"
@@ -42,14 +42,14 @@ export function Auth() {
           />
           <span className="text-xs font-medium">Account</span>
         </div>
-        <h1 className="mt-2 text-3xl font-medium text-[#1F1E1C]">
+        <h1 className="mt-2 text-3xl font-medium text-[#1E1E1C]">
           {mode === "login" ? "Welcome back" : "Create your profile"}
         </h1>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           {mode === "register" && (
             <div>
-              <label className="text-xs font-medium text-[#5C5750]">Name</label>
+              <label className="text-xs font-medium text-[#525049]">Name</label>
               <Input
                 required
                 value={name}
@@ -60,7 +60,7 @@ export function Auth() {
             </div>
           )}
           <div>
-            <label className="text-xs font-medium text-[#5C5750]">Email</label>
+            <label className="text-xs font-medium text-[#525049]">Email</label>
             <Input
               required
               type="email"
@@ -71,7 +71,7 @@ export function Auth() {
             />
           </div>
           <div>
-            <label className="text-xs font-medium text-[#5C5750]">Password</label>
+            <label className="text-xs font-medium text-[#525049]">Password</label>
             <Input
               required
               minLength={8}
@@ -93,7 +93,7 @@ export function Auth() {
         <button
           type="button"
           onClick={() => setMode(mode === "login" ? "register" : "login")}
-          className="mt-5 block w-full text-center text-xs font-medium text-[#78726A] transition-colors hover:text-[#1F1E1C] cursor-pointer"
+          className="mt-5 block w-full text-center text-xs font-medium text-[#767268] transition-colors hover:text-[#1E1E1C] cursor-pointer"
         >
           {mode === "login" ? "New to Optique? Create an account" : "Already have an account? Sign in"}
         </button>

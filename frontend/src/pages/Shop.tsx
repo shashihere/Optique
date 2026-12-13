@@ -153,23 +153,23 @@ export function Shop() {
   };
 
   const pillSelectClass =
-    "h-9 rounded-full border-[#E6E1DA] bg-white px-4 text-xs text-[#1A1A1A] hover:border-[#C9C1B6]";
+    "h-9 rounded-full bg-white px-4 text-xs text-[#1E1E1C] hover:bg-[#D8CBB3]/40";
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Unified Boutique Header, Silhouettes, Search & Filter Bar */}
-      <div className="rounded-2xl border border-[#E6E1DA] bg-[#F5F4F0] p-6 sm:p-7">
+      <div className="rounded-3xl bg-[#EFE9DC] p-6 sm:p-8">
         <div>
-          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#A8724B]">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2F6BFF]">
             Optique Collection
           </p>
-          <h1 className="mt-1.5 text-3xl font-medium tracking-tight text-[#1A1A1A] sm:text-4xl">
+          <h1 className="mt-1.5 text-3xl font-medium tracking-tight text-[#1E1E1C] sm:text-4xl">
             Explore Eyewear{" "}
-            <span className="font-cursive text-[1.14em] font-normal text-[#A8724B]">
+            <span className="font-cursive text-[1.14em] font-normal text-[#2F6BFF]">
               milled to fit
             </span>
           </h1>
-          <p className="mt-1.5 text-sm text-[#6B6B6B]">
+          <p className="mt-1.5 text-sm text-[#525049]">
             Filter by millimeter sizing, search in plain language, or match a frame photo.
           </p>
         </div>
@@ -186,10 +186,10 @@ export function Shop() {
               key={chip.label}
               type="button"
               onClick={chip.apply}
-              className={`h-8 rounded-full border px-4 text-xs font-medium transition-colors cursor-pointer ${
+              className={`h-8 rounded-full px-4 text-xs font-medium transition-colors cursor-pointer ${
                 chip.active
-                  ? "border-[#1A1A1A] bg-[#1A1A1A] text-white"
-                  : "border-[#E6E1DA] bg-white text-[#474747] hover:border-[#A8724B] hover:text-[#1A1A1A]"
+                  ? "bg-[#1E1E1C] text-[#FAF7F0]"
+                  : "bg-white text-[#525049] hover:bg-[#D8CBB3]/50 hover:text-[#1E1E1C]"
               }`}
             >
               {chip.label}
@@ -202,10 +202,10 @@ export function Shop() {
           <button
             type="button"
             onClick={() => setShape("")}
-            className={`h-9 rounded-full border px-4 text-xs font-medium transition-colors cursor-pointer ${
+            className={`h-9 rounded-full px-4 text-xs font-medium transition-colors cursor-pointer ${
               !shape
-                ? "border-[#1A1A1A] bg-[#1A1A1A] text-white"
-                : "border-[#E6E1DA] bg-white text-[#474747] hover:border-[#A8724B]"
+                ? "bg-[#1E1E1C] text-[#FAF7F0]"
+                : "bg-white text-[#525049] hover:bg-[#D8CBB3]/50 hover:text-[#1E1E1C]"
             }`}
           >
             All Shapes
@@ -217,10 +217,10 @@ export function Shop() {
               aria-label={`Filter shape ${s}`}
               aria-pressed={shape === s}
               onClick={() => setShape(shape === s ? "" : s)}
-              className={`flex h-9 items-center gap-2 rounded-full border px-3.5 text-xs font-medium capitalize transition-colors cursor-pointer ${
+              className={`flex h-9 items-center gap-2 rounded-full px-3.5 text-xs font-medium capitalize transition-colors cursor-pointer ${
                 shape === s
-                  ? "border-[#A8724B] bg-white text-[#1A1A1A] ring-1 ring-[#A8724B]/40"
-                  : "border-[#E6E1DA] bg-white text-[#474747] hover:border-[#C9C1B6] hover:text-[#1A1A1A]"
+                  ? "bg-[#2F6BFF] text-white shadow-[0_6px_16px_-6px_rgba(47,107,255,0.55)]"
+                  : "bg-white text-[#525049] hover:bg-[#D8CBB3]/50 hover:text-[#1E1E1C]"
               }`}
             >
               <img src={SHAPE_ASSETS[s]} alt="" aria-hidden="true" className="h-4 w-7 object-contain" />
@@ -230,15 +230,15 @@ export function Shop() {
         </div>
 
         {/* Search & Filter Controls Divider */}
-        <div className="mt-5 border-t border-[#E6E1DA] pt-5">
+        <div className="mt-5 pt-2">
           <form onSubmit={handleSemanticSearch} className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78726A]" strokeWidth={1.5} />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#767268]" strokeWidth={1.5} />
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder='Search by shape, material, or price (e.g. lightweight black rectangular under ₹2000)'
-                className="h-11 rounded-full border-[#E6E1DA] bg-white pl-10 pr-36 focus:bg-white"
+                className="h-11 rounded-full bg-white pl-10 pr-36 shadow-[0_2px_12px_-4px_rgba(30,30,28,0.06)] focus:bg-white"
               />
               <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1.5">
                 {query && (
@@ -249,16 +249,16 @@ export function Shop() {
                       setQuery("");
                       if (searchHits) void loadCatalogue("");
                     }}
-                    className="rounded-full p-1 text-[#78726A] hover:text-[#1F1E1C] cursor-pointer"
+                    className="rounded-full p-1 text-[#767268] hover:text-[#1E1E1C] cursor-pointer"
                   >
                     <X className="h-4 w-4" strokeWidth={1.5} />
                   </button>
                 )}
                 <label
                   title="Visual Search by photo"
-                  className="flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-[#E6E1DA] bg-[#FAF8F6] px-3 text-xs font-medium text-[#1A1A1A] transition-colors hover:border-[#A8724B] hover:text-[#A8724B]"
+                  className="flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-[#EFE9DC] px-3 text-xs font-medium text-[#1E1E1C] transition-colors hover:bg-[#D8CBB3]"
                 >
-                  <ImageIcon className="h-3.5 w-3.5 text-[#A8724B]" strokeWidth={1.5} />
+                  <ImageIcon className="h-3.5 w-3.5 text-[#2F6BFF]" strokeWidth={1.5} />
                   <span>Visual Search</span>
                   <input
                     type="file"
@@ -359,7 +359,7 @@ export function Shop() {
               value={sort}
               onChange={(e) => setSort(e.target.value)}
               wrapperClassName="sm:ml-auto"
-              className="h-9 rounded-full border-[#E6E1DA] bg-[#FAF8F6] px-4 text-xs text-[#535353] hover:border-[#C9C1B6]"
+              className="h-9 rounded-full bg-white px-4 text-xs text-[#525049] hover:bg-[#D8CBB3]/40"
             >
               <option value="featured">Sort: Featured</option>
               <option value="price_asc">Sort: Price Low to High</option>
@@ -370,9 +370,9 @@ export function Shop() {
         </div>
       </div>
 
-      <div className="mt-6 flex items-center justify-between text-xs text-[#78726A]">
+      <div className="mt-6 flex items-center justify-between text-xs text-[#767268]">
         <span className="inline-flex items-center gap-2 font-mono tabular-nums">
-          <SlidersHorizontal className="h-4 w-4 text-[#9E6A45]" strokeWidth={1.5} />
+          <SlidersHorizontal className="h-4 w-4 text-[#2F6BFF]" strokeWidth={1.5} />
           {modeLabel || `Showing ${products.length} of ${total} frames`}
         </span>
       </div>
@@ -380,13 +380,13 @@ export function Shop() {
       {loading ? (
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {Array.from({ length: 8 }).map((_, idx) => (
-            <div key={idx} className="h-72 rounded-xl border border-[#E6E1DA] bg-[#F3EFE9]/60" />
+            <div key={idx} className="h-72 rounded-2xl bg-[#EFE9DC]" />
           ))}
         </div>
       ) : searchHits ? (
         searchHits.length === 0 ? (
           <Card className="mt-8 p-8 text-center">
-            <p className="text-sm font-medium text-[#1F1E1C]">No matching frames found for that query</p>
+            <p className="text-sm font-medium text-[#1E1E1C]">No matching frames found for that query</p>
             <Button variant="outline" size="sm" onClick={handleResetAll} className="mt-4">
               Reset Filters
             </Button>
@@ -400,7 +400,7 @@ export function Shop() {
         )
       ) : products.length === 0 ? (
         <Card className="mt-8 p-8 text-center">
-          <p className="text-sm font-medium text-[#1F1E1C]">No frames match the selected filters</p>
+          <p className="text-sm font-medium text-[#1E1E1C]">No frames match the selected filters</p>
           <Button variant="outline" size="sm" onClick={handleResetAll} className="mt-4">
             Clear All Filters
           </Button>

@@ -197,33 +197,33 @@ export function AIStylist() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-      <div className="grid overflow-hidden rounded-2xl border border-[#E6E1DA] bg-white lg:h-[calc(100vh-8.5rem)] lg:min-h-[580px] lg:grid-cols-12 lg:divide-x lg:divide-[#E6E1DA]">
+      <div className="grid overflow-hidden rounded-3xl bg-white shadow-[0_12px_36px_-14px_rgba(30,30,28,0.09)] lg:h-[calc(100vh-8.5rem)] lg:min-h-[580px] lg:grid-cols-12">
         {/* Left: Conversation History */}
         {showSessions && (
-          <aside className="flex flex-col border-b border-[#E6E1DA] bg-[#FAF8F6] p-4 lg:col-span-3 lg:border-b-0 lg:overflow-hidden">
-            <div className="flex items-center justify-between border-b border-[#E6E1DA] pb-3">
-              <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#1A1A1A]">
+          <aside className="flex flex-col bg-[#EFE9DC]/65 p-4 lg:col-span-3 lg:overflow-hidden">
+            <div className="flex items-center justify-between pb-3">
+              <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#1E1E1C]">
                 Sessions
               </h2>
               <div className="flex items-center gap-1.5">
                 <Button
                   size="sm"
                   variant="outline"
-                  className="rounded-full"
+                  className="rounded-full bg-white"
                   onClick={() => {
                     setActiveConvId(undefined);
                     setMessages([]);
                     setRecommended([]);
                   }}
                 >
-                  <MessageSquarePlus className="h-3.5 w-3.5 text-[#A8724B]" strokeWidth={1.5} /> New
+                  <MessageSquarePlus className="h-3.5 w-3.5 text-[#2F6BFF]" strokeWidth={1.5} /> New
                 </Button>
                 <button
                   type="button"
                   onClick={() => setShowSessions(false)}
                   title="Hide sessions"
                   aria-label="Hide sessions sidebar"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E6E1DA] bg-white text-[#78726A] transition-colors duration-150 hover:bg-[#F3EFE9] hover:text-[#1F1E1C] cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#767268] transition-colors duration-150 hover:bg-[#D8CBB3] hover:text-[#1E1E1C] cursor-pointer"
                 >
                   <PanelLeftClose className="h-4 w-4" strokeWidth={1.5} />
                 </button>
@@ -237,16 +237,16 @@ export function AIStylist() {
                     key={c.id}
                     className={
                       isActive
-                        ? "flex h-9 items-center justify-between rounded-xl border border-[#C98E63]/60 bg-white px-3 text-xs shadow-2xs"
-                        : "flex h-9 items-center justify-between rounded-xl border border-transparent px-3 text-xs transition-colors hover:bg-white/80"
+                        ? "flex h-9 items-center justify-between rounded-xl bg-white px-3 text-xs shadow-2xs"
+                        : "flex h-9 items-center justify-between rounded-xl px-3 text-xs transition-colors hover:bg-white/75"
                     }
                   >
                     <button
                       type="button"
                       onClick={() => void openConversation(c.id)}
-                      className="flex flex-1 items-center gap-2 truncate text-left font-medium text-[#1F1E1C] cursor-pointer"
+                      className="flex flex-1 items-center gap-2 truncate text-left font-medium text-[#1E1E1C] cursor-pointer"
                     >
-                      {isActive && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#A8724B]" />}
+                      {isActive && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2F6BFF]" />}
                       <span className="truncate">{c.title}</span>
                     </button>
                     <button
@@ -261,7 +261,7 @@ export function AIStylist() {
                           return loadConversations();
                         });
                       }}
-                      className="ml-2 text-[#78726A] transition-colors hover:text-[#DC2626] cursor-pointer"
+                      className="ml-2 text-[#767268] transition-colors hover:text-[#DC2626] cursor-pointer"
                       aria-label="Delete conversation"
                     >
                       <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -270,7 +270,7 @@ export function AIStylist() {
                 );
               })}
               {conversations.length === 0 && (
-                <p className="pt-6 text-center text-xs text-[#78726A]">No saved chats yet</p>
+                <p className="pt-6 text-center text-xs text-[#767268]">No saved chats yet</p>
               )}
             </div>
           </aside>
@@ -278,27 +278,27 @@ export function AIStylist() {
 
         {/* Center: Chat Stream */}
         <div className={`flex min-h-[540px] flex-col p-5 lg:min-h-0 lg:overflow-hidden ${showSessions ? "lg:col-span-5" : "lg:col-span-7"}`}>
-          <div className="flex items-center justify-between gap-3 border-b border-[#E6E1DA] pb-3.5">
+          <div className="flex items-center justify-between gap-3 border-b border-[#EFE9DC] pb-3.5">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setShowSessions((prev) => !prev)}
                 title={showSessions ? "Hide sessions" : "Show sessions"}
                 aria-label={showSessions ? "Hide sessions sidebar" : "Show sessions sidebar"}
-                className="flex h-8 items-center gap-2 rounded-full border border-[#E6E1DA] bg-[#FAF8F6] px-3 text-xs font-medium text-[#1F1E1C] transition-colors duration-150 hover:bg-[#F3EFE9] cursor-pointer"
+                className="flex h-8 items-center gap-2 rounded-full bg-[#EFE9DC] px-3 text-xs font-medium text-[#1E1E1C] transition-colors duration-150 hover:bg-[#D8CBB3] cursor-pointer"
               >
                 {showSessions ? (
-                  <PanelLeftClose className="h-3.5 w-3.5 text-[#5C5750]" strokeWidth={1.5} />
+                  <PanelLeftClose className="h-3.5 w-3.5 text-[#525049]" strokeWidth={1.5} />
                 ) : (
-                  <PanelLeftOpen className="h-3.5 w-3.5 text-[#A8724B]" strokeWidth={1.5} />
+                  <PanelLeftOpen className="h-3.5 w-3.5 text-[#2F6BFF]" strokeWidth={1.5} />
                 )}
                 <span className="hidden sm:inline">{showSessions ? "Hide" : "Sessions"}</span>
               </button>
               <div>
-                <h1 className="text-lg font-medium text-[#1A1A1A]">
+                <h1 className="text-lg font-medium text-[#1E1E1C]">
                   Optique AI Stylist
                 </h1>
-                <p className="text-[11px] text-[#78726A]">Catalog-grounded styling assistant</p>
+                <p className="text-[11px] text-[#767268]">Catalog-grounded styling assistant</p>
               </div>
             </div>
             <div className="flex items-center gap-2.5">
@@ -313,10 +313,10 @@ export function AIStylist() {
                     setRecommended([]);
                   }}
                 >
-                  <MessageSquarePlus className="h-3.5 w-3.5 text-[#A8724B]" strokeWidth={1.5} /> New
+                  <MessageSquarePlus className="h-3.5 w-3.5 text-[#2F6BFF]" strokeWidth={1.5} /> New
                 </Button>
               )}
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F4F0] px-2.5 py-1 text-[11px] font-medium text-[#535353]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EFE9DC] px-2.5 py-1 text-[11px] font-medium text-[#525049]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" />
                 Live catalog
               </span>
@@ -327,11 +327,11 @@ export function AIStylist() {
             {messages.length === 0 && (
               <div className="space-y-4 pt-3">
                 <div>
-                  <p className="text-xl font-medium text-[#1A1A1A]">
+                  <p className="text-xl font-medium text-[#1E1E1C]">
                     What feel are you{" "}
-                    <span className="font-cursive text-[1.18em] text-[#A8724B]">curating today?</span>
+                    <span className="font-cursive text-[1.18em] text-[#2F6BFF]">curating today?</span>
                   </p>
-                  <p className="mt-1 text-xs text-[#6B6B6B]">
+                  <p className="mt-1 text-xs text-[#525049]">
                     Pick a styling brief below or ask in plain words.
                   </p>
                 </div>
@@ -341,15 +341,15 @@ export function AIStylist() {
                       key={s.tag}
                       type="button"
                       onClick={() => void sendMessage(s.prompt)}
-                      className="group flex flex-col justify-between rounded-xl border border-[#E6E1DA] bg-[#FAF8F6] p-3.5 text-left transition-all duration-150 hover:border-[#A8724B] hover:bg-white cursor-pointer"
+                      className="group flex flex-col justify-between rounded-2xl bg-[#F4F0E7] p-3.5 text-left transition-all duration-150 hover:bg-[#EFE9DC] cursor-pointer"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#A8724B]">
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#2F6BFF]">
                           {s.tag}
                         </span>
                         <img src={s.asset} alt="" aria-hidden="true" className="h-4 w-8 object-contain opacity-75 group-hover:opacity-100" />
                       </div>
-                      <p className="mt-2 text-xs leading-relaxed text-[#1A1A1A]">{s.prompt}</p>
+                      <p className="mt-2 text-xs leading-relaxed text-[#1E1E1C]">{s.prompt}</p>
                     </button>
                   ))}
                 </div>
@@ -361,8 +361,8 @@ export function AIStylist() {
                 key={idx}
                 className={
                   m.role === "user"
-                    ? "ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-[#1A1A1A] px-4 py-2.5 text-sm text-white"
-                    : "mr-auto max-w-[94%] rounded-2xl rounded-bl-sm border border-[#E6E1DA] bg-[#FAF8F6] px-4 py-3 text-sm text-[#1A1A1A]"
+                    ? "ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-[#1E1E1C] px-4 py-2.5 text-sm text-[#FAF7F0]"
+                    : "mr-auto max-w-[94%] rounded-2xl rounded-bl-sm bg-[#F4F0E7] px-4 py-3 text-sm text-[#1E1E1C]"
                 }
               >
                 {m.role === "user" ? (
@@ -376,9 +376,9 @@ export function AIStylist() {
                       <Link
                         key={hit.product.id}
                         to={`/try-on?productId=${hit.product.id}`}
-                        className="flex flex-col rounded-lg border border-[#E6E1DA] bg-white p-2 transition-colors hover:border-[#A8724B]"
+                        className="flex flex-col rounded-xl bg-white p-2 shadow-2xs transition-all hover:ring-1 hover:ring-[#2F6BFF]/40"
                       >
-                        <div className="flex h-11 items-center justify-center rounded bg-[#F5F4F0] p-1">
+                        <div className="flex h-11 items-center justify-center rounded-lg bg-[#F4F0E7] p-1">
                           <img
                             src={`/cutouts/${encodeURIComponent(hit.product.id)}.png`}
                             onError={(e) => {
@@ -388,10 +388,10 @@ export function AIStylist() {
                             className="h-full w-full object-contain"
                           />
                         </div>
-                        <p className="mt-1.5 truncate text-[11px] font-medium text-[#1A1A1A]">
+                        <p className="mt-1.5 truncate text-[11px] font-medium text-[#1E1E1C]">
                           {hit.product.name}
                         </p>
-                        <span className="mt-0.5 text-[10px] font-medium text-[#A8724B]">
+                        <span className="mt-0.5 text-[10px] font-semibold text-[#2F6BFF]">
                           Try On →
                         </span>
                       </Link>
@@ -426,13 +426,13 @@ export function AIStylist() {
                     </Button>
                   </div>
                 )}
-                {m.meta && <p className="mt-2 font-mono text-[11px] text-[#78726A]">{m.meta}</p>}
+                {m.meta && <p className="mt-2 font-mono text-[11px] text-[#767268]">{m.meta}</p>}
               </div>
             ))}
 
             {sending && (
-              <div className="mr-auto inline-flex items-center gap-2 rounded-full border border-[#E6E1DA] bg-[#FAF8F6] px-4 py-2 text-xs text-[#5C5750]">
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#A8724B]" strokeWidth={1.5} />
+              <div className="mr-auto inline-flex items-center gap-2 rounded-full bg-[#F4F0E7] px-4 py-2 text-xs text-[#525049]">
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#2F6BFF]" strokeWidth={1.5} />
                 Curating matches...
               </div>
             )}
@@ -446,7 +446,7 @@ export function AIStylist() {
                   key={s}
                   type="button"
                   onClick={() => void sendMessage(s)}
-                  className="rounded-full border border-[#E6E1DA] bg-[#FAF8F6] px-3 py-1 text-xs text-[#5C5750] transition-colors hover:border-[#A8724B] hover:text-[#1A1A1A] cursor-pointer"
+                  className="rounded-full bg-[#EFE9DC] px-3 py-1 text-xs text-[#525049] transition-colors hover:bg-[#D8CBB3] hover:text-[#1E1E1C] cursor-pointer"
                 >
                   {s}
                 </button>
@@ -468,7 +468,7 @@ export function AIStylist() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about frame shapes, budget, or try-on..."
               disabled={sending}
-              className="rounded-full bg-[#FAF8F6] px-4 focus:bg-white"
+              className="rounded-full bg-[#F4F0E7] px-4 focus:bg-white"
             />
             <Button type="submit" size="md" className="rounded-full px-4" disabled={sending || !input.trim()} aria-label="Send message">
               <Send className="h-4 w-4" strokeWidth={1.5} />
@@ -477,14 +477,14 @@ export function AIStylist() {
         </div>
 
         {/* Right: Matched Frames Fitting Tray */}
-        <aside className={`${showSessions ? "lg:col-span-4" : "lg:col-span-5"} flex min-h-[320px] flex-col border-t border-[#E6E1DA] bg-[#F7F5F0] p-4 lg:border-t-0 lg:overflow-hidden`}>
-          <div className="flex items-center justify-between border-b border-[#E6E1DA] pb-3.5">
+        <aside className={`${showSessions ? "lg:col-span-4" : "lg:col-span-5"} flex min-h-[320px] flex-col bg-[#F4F0E7] p-4 lg:overflow-hidden`}>
+          <div className="flex items-center justify-between pb-3.5">
             <div className="flex items-baseline gap-2">
-              <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#1A1A1A]">
+              <h2 className="text-sm font-semibold uppercase tracking-[0.08em] text-[#1E1E1C]">
                 Curated Tray
               </h2>
               {recommended.length > 0 && (
-                <span className="font-mono text-xs tabular-nums text-[#A8724B]">
+                <span className="font-mono text-xs tabular-nums text-[#2F6BFF]">
                   {recommended.length}
                 </span>
               )}
@@ -493,7 +493,7 @@ export function AIStylist() {
               <Button
                 size="sm"
                 variant="outline"
-                className="rounded-full"
+                className="rounded-full bg-white"
                 onClick={() => {
                   setCompareProducts(recommended.slice(0, 4).map((hit) => hit.product.id));
                   navigate("/compare");
@@ -505,7 +505,7 @@ export function AIStylist() {
           </div>
           <div className="mt-4 flex-1 overflow-y-auto pr-1">
             {recommended.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-[#D6CFC5] bg-white/70 p-6 text-center text-xs leading-relaxed text-[#78726A]">
+              <div className="rounded-2xl bg-white/80 p-6 text-center text-xs leading-relaxed text-[#767268]">
                 Frames recommended during conversation will populate this moodboard with specs and 1-click Try-On.
               </div>
             ) : (

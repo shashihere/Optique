@@ -35,8 +35,8 @@ export function AdminDashboard() {
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
         <Card className="rounded-2xl p-8">
-          <h1 className="text-2xl font-medium text-[#1F1E1C]">Admin Access Required</h1>
-          <p className="mt-2 text-sm text-[#5C5750]">
+          <h1 className="text-2xl font-medium text-[#1E1E1C]">Admin Access Required</h1>
+          <p className="mt-2 text-sm text-[#525049]">
             Sign in with an administrator account to manage catalog sync and telemetry.
           </p>
           <div className="mt-6"><Link to="/auth"><Button>Sign in</Button></Link></div>
@@ -49,8 +49,8 @@ export function AdminDashboard() {
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-medium text-[#1F1E1C] sm:text-4xl">Admin Console</h1>
-          <p className="mt-1 text-xs text-[#78726A]">
+          <h1 className="text-3xl font-medium text-[#1E1E1C] sm:text-4xl">Admin Console</h1>
+          <p className="mt-1 text-xs text-[#767268]">
             Catalog synchronization, Qdrant vector index, and inference telemetry.
           </p>
         </div>
@@ -82,7 +82,7 @@ export function AdminDashboard() {
       </div>
 
       {statusMsg && (
-        <div className="border-l-2 border-[#C98E63] bg-white px-4 py-3 text-xs font-medium text-[#1F1E1C]">
+        <div className="rounded-xl bg-[#EFE9DC] px-4 py-3 text-xs font-medium text-[#1E1E1C]">
           {statusMsg}
         </div>
       )}
@@ -112,9 +112,9 @@ export function AdminDashboard() {
             ],
           ].map(([label, val, sub]) => (
             <Card key={String(label)} className="p-4">
-              <p className="text-xs text-[#78726A]">{label}</p>
-              <p className="mt-2 font-mono text-2xl font-medium tabular-nums text-[#1F1E1C]">{val}</p>
-              <p className="mt-1 font-mono text-xs tabular-nums text-[#78726A]">{sub}</p>
+              <p className="text-xs text-[#767268]">{label}</p>
+              <p className="mt-2 font-mono text-2xl font-medium tabular-nums text-[#1E1E1C]">{val}</p>
+              <p className="mt-1 font-mono text-xs tabular-nums text-[#767268]">{sub}</p>
             </Card>
           ))}
         </div>
@@ -122,18 +122,18 @@ export function AdminDashboard() {
 
       <div className="grid gap-6 lg:grid-cols-12">
         <Card className="overflow-hidden rounded-2xl p-5 lg:col-span-7">
-          <div className="flex items-center justify-between border-b border-[#E6E1DA] pb-3">
-            <h2 className="flex items-center gap-2 text-base font-medium text-[#1F1E1C]">
-              <Glasses className="h-4 w-4 text-[#9E6A45]" strokeWidth={1.5} />
+          <div className="flex items-center justify-between pb-3">
+            <h2 className="flex items-center gap-2 text-base font-medium text-[#1E1E1C]">
+              <Glasses className="h-4 w-4 text-[#2F6BFF]" strokeWidth={1.5} />
               Catalogue
             </h2>
-            <span className="font-mono text-xs tabular-nums text-[#78726A]">
+            <span className="font-mono text-xs tabular-nums text-[#767268]">
               {products.length} frames
             </span>
           </div>
           <div className="mt-3 max-h-96 overflow-y-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#E6E1DA] text-[#78726A]">
+              <thead className="border-b border-[#EFE9DC] text-[#767268]">
                 <tr>
                   <th className="py-2 pr-3 font-medium">Frame</th>
                   <th className="py-2 px-3 font-medium">Shape</th>
@@ -141,15 +141,15 @@ export function AdminDashboard() {
                   <th className="py-2 pl-3 text-right font-medium">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E6E1DA]">
+              <tbody className="divide-y divide-[#EFE9DC]">
                 {products.map((p) => (
-                  <tr key={p.id} className="transition-colors hover:bg-[#FAF8F6]">
+                  <tr key={p.id} className="transition-colors hover:bg-[#FAF7F0]">
                     <td className="py-2.5 pr-3">
-                      <p className="font-medium text-[#1F1E1C]">{p.name}</p>
-                      <p className="text-[#78726A]">{p.brand}</p>
+                      <p className="font-medium text-[#1E1E1C]">{p.name}</p>
+                      <p className="text-[#767268]">{p.brand}</p>
                     </td>
-                    <td className="px-3 py-2.5 capitalize text-[#5C5750]">{p.specifications.shape}</td>
-                    <td className="px-3 py-2.5 text-right font-mono tabular-nums text-[#1F1E1C]">
+                    <td className="px-3 py-2.5 capitalize text-[#525049]">{p.specifications.shape}</td>
+                    <td className="px-3 py-2.5 text-right font-mono tabular-nums text-[#1E1E1C]">
                       {formatINR(p.price)}
                     </td>
                     <td className="py-2.5 pl-3 text-right">
@@ -169,12 +169,12 @@ export function AdminDashboard() {
         </Card>
 
         <Card className="rounded-2xl p-5 lg:col-span-5">
-          <div className="flex items-center justify-between border-b border-[#E6E1DA] pb-3">
-            <h2 className="flex items-center gap-2 text-base font-medium text-[#1F1E1C]">
-              <Activity className="h-4 w-4 text-[#9E6A45]" strokeWidth={1.5} />
+          <div className="flex items-center justify-between pb-3">
+            <h2 className="flex items-center gap-2 text-base font-medium text-[#1E1E1C]">
+              <Activity className="h-4 w-4 text-[#2F6BFF]" strokeWidth={1.5} />
               AI Request Logs
             </h2>
-            <span className="font-mono text-xs tabular-nums text-[#78726A]">
+            <span className="font-mono text-xs tabular-nums text-[#767268]">
               {logs.length} entries
             </span>
           </div>
@@ -182,9 +182,9 @@ export function AdminDashboard() {
             {logs.map((log) => {
               const isError = log.status !== "ok" && log.status !== "success";
               return (
-                <div key={log.id} className="rounded-lg border border-[#E6E1DA] bg-[#FAF8F6] px-3 py-2.5">
+                <div key={log.id} className="rounded-xl bg-[#F4F0E7] px-3 py-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="flex items-center gap-2 truncate font-medium text-[#1F1E1C]">
+                    <span className="flex items-center gap-2 truncate font-medium text-[#1E1E1C]">
                       <span
                         className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                           isError ? "bg-[#DC2626]" : "bg-[#16A34A]"
@@ -192,7 +192,7 @@ export function AdminDashboard() {
                       />
                       <span className="truncate">{log.feature} · {log.model}</span>
                     </span>
-                    <span className="shrink-0 font-mono tabular-nums text-[#5C5750]">
+                    <span className="shrink-0 font-mono tabular-nums text-[#525049]">
                       {log.status} · {log.latency_ms} ms
                     </span>
                   </div>

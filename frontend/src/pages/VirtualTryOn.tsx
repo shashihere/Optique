@@ -341,17 +341,17 @@ export function VirtualTryOn() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-      <div className="rounded-2xl bg-[#F5F4F0] px-6 py-7 sm:px-8">
-        <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#A8724B]">
+      <div className="rounded-3xl bg-[#EFE9DC] px-6 py-7 sm:px-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2F6BFF]">
           Interactive Mirror
         </p>
-        <h1 className="mt-1.5 text-3xl font-medium tracking-tight text-[#1A1A1A] sm:text-4xl">
+        <h1 className="mt-1.5 text-3xl font-medium tracking-tight text-[#1E1E1C] sm:text-4xl">
           Virtual Try-On Studio{" "}
-          <span className="font-cursive text-[1.14em] font-normal text-[#A8724B]">
+          <span className="font-cursive text-[1.14em] font-normal text-[#2F6BFF]">
             live fit check
           </span>
         </h1>
-        <p className="mt-1.5 max-w-3xl text-sm text-[#6B6B6B]">
+        <p className="mt-1.5 max-w-3xl text-sm text-[#525049]">
           Stage 1 places the extracted front-view cutout of your selected frame on canvas (drag directly
           on the photo or use sliders to fine-tune fit). Stage 2 renders an AI preview when opted in.
         </p>
@@ -362,14 +362,14 @@ export function VirtualTryOn() {
         <Card className="space-y-4 rounded-2xl p-5 lg:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
-              <h2 className="text-lg font-medium text-[#1A1A1A]">Stage 1 · Canvas Alignment</h2>
+              <h2 className="text-lg font-medium text-[#1E1E1C]">Stage 1 · Canvas Alignment</h2>
               {loadingFrame && (
-                <span className="rounded-md bg-[#F5F4F0] px-2 py-0.5 text-xs text-[#6B6B6B]">
+                <span className="rounded-full bg-[#EFE9DC] px-2.5 py-0.5 text-xs text-[#525049]">
                   Loading frame...
                 </span>
               )}
             </div>
-            <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-black/15 bg-[#F5F4F0] px-3 text-xs font-medium text-[#1A1A1A] transition-colors hover:border-[#1A1A1A]">
+            <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full bg-[#EFE9DC] px-4 text-xs font-medium text-[#1E1E1C] transition-colors hover:bg-[#D8CBB3]">
               <Upload className="h-4 w-4" strokeWidth={1.5} /> Upload Selfie
               <input
                 type="file"
@@ -383,7 +383,7 @@ export function VirtualTryOn() {
             </label>
           </div>
 
-          <div className="flex min-h-80 items-center justify-center overflow-hidden rounded-xl border border-black/10 bg-[#F5F4F0]/75 p-3">
+          <div className="flex min-h-80 items-center justify-center overflow-hidden rounded-2xl bg-[#F4F0E7] p-3">
             {selfieLocalUrl ? (
               <canvas
                 ref={canvasRef}
@@ -406,14 +406,14 @@ export function VirtualTryOn() {
                 className="max-h-[460px] w-auto cursor-grab rounded-lg active:cursor-grabbing"
               />
             ) : (
-              <p className="text-sm text-[#6B6B6B]">Upload a front-facing portrait to align frames</p>
+              <p className="text-sm text-[#767268]">Upload a front-facing portrait to align frames</p>
             )}
           </div>
 
           {/* Alignment Controls */}
-          <div className="space-y-2 rounded-lg border border-black/10 bg-[#F5F4F0]/60 p-4 text-xs">
+          <div className="space-y-2 rounded-2xl bg-[#F4F0E7] p-4 text-xs">
             <div className="flex items-center justify-between">
-              <span className="font-medium text-[#1A1A1A]">Fine-Tune Fit (or drag directly on photo)</span>
+              <span className="font-medium text-[#1E1E1C]">Fine-Tune Fit (or drag directly on photo)</span>
               <button
                 type="button"
                 onClick={() => {
@@ -422,37 +422,37 @@ export function VirtualTryOn() {
                   setOffsetY(0.0);
                   setRotationDeg(0.0);
                 }}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#6B6B6B] hover:text-[#1A1A1A] cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#767268] hover:text-[#1E1E1C] cursor-pointer"
               >
                 <RotateCcw className="h-3 w-3" /> Reset
               </button>
             </div>
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <label className="space-y-1.5 text-[#535353]">
+              <label className="space-y-1.5 text-[#525049]">
                 <span className="block font-mono tabular-nums">Scale ({scale.toFixed(2)}x)</span>
-                <input type="range" min="0.65" max="1.5" step="0.02" value={scale} onChange={(e) => setScale(Number(e.target.value))} className="w-full accent-[#A8724B]" />
+                <input type="range" min="0.65" max="1.5" step="0.02" value={scale} onChange={(e) => setScale(Number(e.target.value))} className="w-full accent-[#2F6BFF]" />
               </label>
-              <label className="space-y-1.5 text-[#535353]">
+              <label className="space-y-1.5 text-[#525049]">
                 <span className="block font-mono tabular-nums">Horizontal ({offsetX.toFixed(2)})</span>
-                <input type="range" min="-0.2" max="0.2" step="0.01" value={offsetX} onChange={(e) => setOffsetX(Number(e.target.value))} className="w-full accent-[#A8724B]" />
+                <input type="range" min="-0.2" max="0.2" step="0.01" value={offsetX} onChange={(e) => setOffsetX(Number(e.target.value))} className="w-full accent-[#2F6BFF]" />
               </label>
-              <label className="space-y-1.5 text-[#535353]">
+              <label className="space-y-1.5 text-[#525049]">
                 <span className="block font-mono tabular-nums">Vertical ({offsetY.toFixed(2)})</span>
-                <input type="range" min="-0.2" max="0.2" step="0.01" value={offsetY} onChange={(e) => setOffsetY(Number(e.target.value))} className="w-full accent-[#A8724B]" />
+                <input type="range" min="-0.2" max="0.2" step="0.01" value={offsetY} onChange={(e) => setOffsetY(Number(e.target.value))} className="w-full accent-[#2F6BFF]" />
               </label>
-              <label className="space-y-1.5 text-[#535353]">
+              <label className="space-y-1.5 text-[#525049]">
                 <span className="block font-mono tabular-nums">Tilt ({rotationDeg}°)</span>
-                <input type="range" min="-15" max="15" step="1" value={rotationDeg} onChange={(e) => setRotationDeg(Number(e.target.value))} className="w-full accent-[#A8724B]" />
+                <input type="range" min="-15" max="15" step="1" value={rotationDeg} onChange={(e) => setRotationDeg(Number(e.target.value))} className="w-full accent-[#2F6BFF]" />
               </label>
             </div>
           </div>
 
-          <label className="flex items-start gap-2.5 rounded-lg border-l-2 border-[#A8724B] bg-[#FAF8F6] p-3 text-xs text-[#535353]">
+          <label className="flex items-start gap-2.5 rounded-xl bg-[#F4F0E7] p-3 text-xs text-[#525049]">
             <input
               type="checkbox"
               checked={consentExternal}
               onChange={(e) => setConsentExternal(e.target.checked)}
-              className="mt-0.5 accent-[#A8724B]"
+              className="mt-0.5 accent-[#2F6BFF]"
             />
             <span>
               I consent to sending my uploaded portrait to the configured external AI image service (OpenAI Image API when active) to generate a final try-on preview.
@@ -475,13 +475,13 @@ export function VirtualTryOn() {
         <div className="space-y-6 lg:col-span-5">
           {selectedProduct && (
             <Card className="rounded-2xl p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#A8724B]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#2F6BFF]">
                 Active Selected Frame
               </p>
               <div className="mt-2.5 flex items-center gap-3.5">
                 <Link
                   to={`/products/${selectedProduct.id}`}
-                  className="flex h-16 w-24 shrink-0 items-center justify-center rounded-xl bg-[#F5F3EE] p-2"
+                  className="flex h-16 w-24 shrink-0 items-center justify-center rounded-xl bg-[#F4F0E7] p-2"
                 >
                   <img
                     src={selectedProduct.images.primary}
@@ -493,17 +493,17 @@ export function VirtualTryOn() {
                   />
                 </Link>
                 <div className="min-w-0 flex-1">
-                  <Link to={`/products/${selectedProduct.id}`} className="line-clamp-1 text-sm font-medium text-[#1A1A1A] hover:text-[#A8724B]">
+                  <Link to={`/products/${selectedProduct.id}`} className="line-clamp-1 text-sm font-medium text-[#1E1E1C] hover:text-[#2F6BFF]">
                     {selectedProduct.name}
                   </Link>
-                  <p className="mt-0.5 text-xs capitalize text-[#6B6B6B]">
+                  <p className="mt-0.5 text-xs capitalize text-[#767268]">
                     {selectedProduct.brand} · {selectedProduct.specifications.color} · {selectedProduct.specifications.shape}
                   </p>
                   <div className="mt-1 flex items-center gap-3">
-                    <span className="font-mono text-xs font-medium tabular-nums text-[#1A1A1A]">
+                    <span className="font-mono text-xs font-medium tabular-nums text-[#1E1E1C]">
                       {formatINR(selectedProduct.price)}
                     </span>
-                    <span className="font-mono text-[11px] tabular-nums text-[#6B6B6B]">
+                    <span className="font-mono text-[11px] tabular-nums text-[#767268]">
                       {selectedProduct.specifications.lens_width_mm}·{selectedProduct.specifications.bridge_width_mm}·{selectedProduct.specifications.temple_length_mm}
                     </span>
                   </div>
@@ -514,17 +514,17 @@ export function VirtualTryOn() {
 
           <Card className="rounded-2xl p-5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-lg font-medium text-[#1A1A1A]">Select Frame</h2>
-              <span className="font-mono text-xs text-[#78726A]">{filteredFrames.length} frames</span>
+              <h2 className="text-lg font-medium text-[#1E1E1C]">Select Frame</h2>
+              <span className="font-mono text-xs text-[#767268]">{filteredFrames.length} frames</span>
             </div>
             <div className="relative mt-3">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#6B6B6B]" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#767268]" />
               <input
                 type="text"
                 value={frameQuery}
                 onChange={(e) => setFrameQuery(e.target.value)}
                 placeholder="Filter frames by name, brand, shape..."
-                className="h-9 w-full rounded-full border border-black/15 bg-[#FAF8F6] pl-8 pr-3 text-xs text-[#1A1A1A] placeholder:text-[#8C8C8C] focus:border-[#A8724B] focus:bg-white focus:outline-none"
+                className="h-9 w-full rounded-full bg-[#F4F0E7] pl-8 pr-3 text-xs text-[#1E1E1C] placeholder:text-[#767268] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2F6BFF]/35"
               />
             </div>
             <div className="mt-3 grid max-h-72 grid-cols-2 gap-2.5 overflow-y-auto pr-1">
@@ -533,13 +533,13 @@ export function VirtualTryOn() {
                   key={frame.id}
                   type="button"
                   onClick={() => handleSelectFrame(frame)}
-                  className={`rounded-xl border p-2.5 text-left transition-colors duration-150 cursor-pointer ${
+                  className={`rounded-2xl p-2.5 text-left transition-all duration-150 cursor-pointer ${
                     selectedProduct?.id === frame.id
-                      ? "border-[#A8724B] bg-[#FAF8F6] ring-1 ring-[#A8724B]/35"
-                      : "border-black/10 bg-white hover:bg-[#FAF8F6]"
+                      ? "bg-[#EFE9DC] ring-2 ring-[#2F6BFF]"
+                      : "bg-[#FAF7F0] hover:bg-[#EFE9DC]/75"
                   }`}
                 >
-                  <div className="flex h-14 w-full items-center justify-center rounded-lg bg-[#F5F3EE] p-1.5">
+                  <div className="flex h-14 w-full items-center justify-center rounded-xl bg-white p-1.5">
                     <img
                       src={`/cutouts/${encodeURIComponent(frame.id)}.png`}
                       alt={frame.name}
@@ -554,8 +554,8 @@ export function VirtualTryOn() {
                       }}
                     />
                   </div>
-                  <p className="mt-1.5 truncate text-xs font-medium text-[#1A1A1A]">{frame.name}</p>
-                  <p className="font-mono text-xs tabular-nums text-[#6B6B6B]">{formatINR(frame.price)}</p>
+                  <p className="mt-1.5 truncate text-xs font-medium text-[#1E1E1C]">{frame.name}</p>
+                  <p className="font-mono text-xs tabular-nums text-[#767268]">{formatINR(frame.price)}</p>
                 </button>
               ))}
             </div>
@@ -566,14 +566,14 @@ export function VirtualTryOn() {
             return (
               <Card className="space-y-3 rounded-2xl p-5">
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-lg font-medium text-[#1A1A1A]">Stage 2 · AI Output</h2>
+                  <h2 className="text-lg font-medium text-[#1E1E1C]">Stage 2 · AI Output</h2>
                   <div className="flex items-center gap-2">
                     {outputUrl && !stage2Broken && (
                       <a
                         href={outputUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-full border border-[#E6E1DA] bg-white px-2.5 py-1 text-[11px] font-medium text-[#1A1A1A] transition-colors hover:border-[#A8724B] hover:text-[#A8724B]"
+                        className="inline-flex items-center gap-1 rounded-full bg-[#EFE9DC] px-3 py-1 text-[11px] font-medium text-[#1E1E1C] transition-colors hover:bg-[#2F6BFF] hover:text-white"
                       >
                         Open Full Image <ExternalLink className="h-3 w-3" />
                       </a>
@@ -586,7 +586,7 @@ export function VirtualTryOn() {
                     href={outputUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block overflow-hidden rounded-xl border border-black/10 bg-[#F5F3EE]"
+                    className="block overflow-hidden rounded-2xl bg-[#F4F0E7]"
                   >
                     <img
                       src={outputUrl}
@@ -596,35 +596,35 @@ export function VirtualTryOn() {
                     />
                   </a>
                 ) : stage2Broken ? (
-                  <p className="rounded-lg bg-[#FAF8F6] p-3 text-xs text-[#6B6B6B]">
+                  <p className="rounded-xl bg-[#F4F0E7] p-3 text-xs text-[#525049]">
                     Preview asset expired from temporary server storage. Click Generate Final Try-On to create a fresh preview.
                   </p>
                 ) : (
-                  <p className="text-xs text-[#6B6B6B]">
+                  <p className="text-xs text-[#767268]">
                     {activeSession.error || `Processing with ${activeSession.model}`}
                   </p>
                 )}
-                <p className="text-xs text-[#6B6B6B]">{activeSession.disclaimer}</p>
+                <p className="text-xs text-[#767268]">{activeSession.disclaimer}</p>
               </Card>
             );
           })()}
 
           {history.length > 0 && (
             <Card className="rounded-2xl p-5">
-              <h3 className="text-base font-medium text-[#1A1A1A]">Recent Try-On Sessions</h3>
+              <h3 className="text-base font-medium text-[#1E1E1C]">Recent Try-On Sessions</h3>
               <div className="mt-3 space-y-2">
                 {history.slice(0, 5).map((s) => (
                   <div
                     key={s.id}
-                    className="flex h-9 items-center justify-between rounded-lg border border-black/10 bg-[#F5F4F0]/60 px-3 text-xs"
+                    className="flex h-9 items-center justify-between rounded-xl bg-[#F4F0E7] px-3 text-xs"
                   >
-                    <button type="button" onClick={() => setActiveSession(s)} className="text-left font-medium text-[#1A1A1A] cursor-pointer">
-                      {s.status} · <span className="font-mono text-[#6B6B6B]">{s.model}</span>
+                    <button type="button" onClick={() => setActiveSession(s)} className="text-left font-medium text-[#1E1E1C] cursor-pointer">
+                      {s.status} · <span className="font-mono text-[#767268]">{s.model}</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => void api.deleteTryOnSession(s.id).then(loadHistory)}
-                      className="text-[#6B6B6B] transition-colors hover:text-[#DC2626] cursor-pointer"
+                      className="text-[#767268] transition-colors hover:text-[#DC2626] cursor-pointer"
                       aria-label="Delete try-on session"
                     >
                       <Trash2 className="h-4 w-4" strokeWidth={1.5} />
