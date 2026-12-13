@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "@/App";
 import { pickFrontProductImageUrl } from "@/pages/VirtualTryOn";
+import { resolveApiUrl } from "@/services/api";
 
 const mockProduct = {
   id: "prod_001",
@@ -173,6 +174,12 @@ describe("Optique App", () => {
       },
     });
     expect(orderedUrl).toBe("https://static5.lenskart.com/jj_001_front.png");
+    expect(
+      resolveApiUrl(
+        "/api/v1/tryon/assets/u1/tryon_1.png?exp=123&sig=abc",
+        "https://optique-xyw0.onrender.com/api/v1"
+      )
+    ).toBe("https://optique-xyw0.onrender.com/api/v1/tryon/assets/u1/tryon_1.png?exp=123&sig=abc");
   });
 
   it("holds page state across SPA navigation until full refresh", async () => {

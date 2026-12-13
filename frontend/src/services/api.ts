@@ -17,6 +17,27 @@ import type {
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "/api/v1";
 
+export function resolveApiUrl(url: string | null | undefined, base = API_BASE): string | null {
+  if (!url) return null;
+  if (/^https?:\/\//i.test(url)) return url;
+  if (url.startsWith("/api/") && /^https?:\/\//i.test(base)) {
+    try {
+      return `${new URL(base).origin}${url}`;
+    } catch {
+      return url;
+    }
+  }
+  return url;
+}
+
+function hydrateTryOnSession(session: TryOnSession): TryOnSession {
+  return {
+    ...session,
+    original_image_url: resolveApiUrl(session.original_image_url) || session.original_image_url,
+    generated_image_url: resolveApiUrl(session.generated_image_url),
+  };
+}
+
 const ACCESS_KEY = "lensly_access_token";
 const REFRESH_KEY = "lensly_refresh_token";
 
@@ -177,15 +198,19 @@ export const api = {
 
   // Try-On
   tryOnCutoutUrl: (productId: string) => `${API_BASE}/tryon/frame-cutout/${encodeURIComponent(productId)}`,
-  uploadTryOnSelfie: (file: File) => {
+  uploadTryOnSelfie: async (file: File) => {
     const fd = new FormData();
     fd.append("file", file);
-    return request<{
+    const res = await request<{
       selfie_id: string;
       preview_url: string;
       alignment: TryOnAlignment;
       detector_backend: string;
     }>("/tryon/upload", { method: "POST", body: fd });
+    return {
+      ...res,
+      preview_url: resolveApiUrl(res.preview_url) || res.preview_url,
+    };
   },
   previewTryOn: (body: {
     selfie_id: string;
@@ -204,8 +229,8 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ product_id, selfie_id, consent_external_ai }),
     }),
-  getTryOnSession: (sessionId: string) => request<TryOnSession>(`/tryon/${sessionId}`),
-  getTryOnHistory: () => request<TryOnSession[]>("/tryon/history"),
+  getTryOnSession: async (sessionId: string) => hydrateTryOnSession(await request<TryOnSession>(`/tryon/${sessionId}`)),
+  getTryOnHistory: async () => (await request<TryOnSession[]>("/tryon/history")).map(hydrateTryOnSession),
   deleteTryOnSession: (sessionId: string) =>
     request<{ deleted: boolean }>(`/tryon/${sessionId}`, { method: "DELETE" }),
 

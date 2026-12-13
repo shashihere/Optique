@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { RotateCcw, Search, Trash2, Upload } from "lucide-react";
-import { api } from "@/services/api";
+import { ExternalLink, RotateCcw, Search, Trash2, Upload } from "lucide-react";
+import { api, resolveApiUrl } from "@/services/api";
 import { useAuth } from "@/contexts/AuthContext";
 import { useCachedState } from "@/contexts/PageStateContext";
 import type { Product, TryOnAlignment, TryOnSession } from "@/types";
@@ -73,7 +73,12 @@ export function VirtualTryOn() {
   const [activeSession, setActiveSession] = useCachedState<TryOnSession | null>("tryon.activeSession", null);
   const [history, setHistory] = useCachedState<TryOnSession[]>("tryon.history", []);
   const [generating, setGenerating] = useState(false);
+  const [stage2Broken, setStage2Broken] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setStage2Broken(false);
+  }, [activeSession?.id, activeSession?.generated_image_url]);
 
   useEffect(() => {
     let cancelled = false;
@@ -556,26 +561,53 @@ export function VirtualTryOn() {
             </div>
           </Card>
 
-          {activeSession && (
-            <Card className="space-y-3 rounded-2xl p-5">
-              <div className="flex items-center justify-between">
-                <h2 className="text-lg font-medium text-[#1A1A1A]">Stage 2 · AI Output</h2>
-                <Badge tone="terracotta">{activeSession.status}</Badge>
-              </div>
-              {activeSession.generated_image_url ? (
-                <img
-                  src={activeSession.generated_image_url}
-                  alt="Generated virtual try-on"
-                  className="w-full rounded-xl border border-black/10"
-                />
-              ) : (
-                <p className="text-xs text-[#6B6B6B]">
-                  {activeSession.error || `Processing with ${activeSession.model}`}
-                </p>
-              )}
-              <p className="text-xs text-[#6B6B6B]">{activeSession.disclaimer}</p>
-            </Card>
-          )}
+          {activeSession && (() => {
+            const outputUrl = resolveApiUrl(activeSession.generated_image_url);
+            return (
+              <Card className="space-y-3 rounded-2xl p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-lg font-medium text-[#1A1A1A]">Stage 2 · AI Output</h2>
+                  <div className="flex items-center gap-2">
+                    {outputUrl && !stage2Broken && (
+                      <a
+                        href={outputUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-full border border-[#E6E1DA] bg-white px-2.5 py-1 text-[11px] font-medium text-[#1A1A1A] transition-colors hover:border-[#A8724B] hover:text-[#A8724B]"
+                      >
+                        Open Full Image <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
+                    <Badge tone="terracotta">{activeSession.status}</Badge>
+                  </div>
+                </div>
+                {outputUrl && !stage2Broken ? (
+                  <a
+                    href={outputUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block overflow-hidden rounded-xl border border-black/10 bg-[#F5F3EE]"
+                  >
+                    <img
+                      src={outputUrl}
+                      alt="Generated virtual try-on"
+                      onError={() => setStage2Broken(true)}
+                      className="w-full object-contain transition-transform duration-300 hover:scale-[1.01]"
+                    />
+                  </a>
+                ) : stage2Broken ? (
+                  <p className="rounded-lg bg-[#FAF8F6] p-3 text-xs text-[#6B6B6B]">
+                    Preview asset expired from temporary server storage. Click Generate Final Try-On to create a fresh preview.
+                  </p>
+                ) : (
+                  <p className="text-xs text-[#6B6B6B]">
+                    {activeSession.error || `Processing with ${activeSession.model}`}
+                  </p>
+                )}
+                <p className="text-xs text-[#6B6B6B]">{activeSession.disclaimer}</p>
+              </Card>
+            );
+          })()}
 
           {history.length > 0 && (
             <Card className="rounded-2xl p-5">
