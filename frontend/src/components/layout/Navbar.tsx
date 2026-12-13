@@ -64,15 +64,15 @@ export function Navbar() {
         </div>
       )}
 
-      <header className="border-b border-black/10 bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-4">
+      <header className="border-b border-black/8 bg-white/95 backdrop-blur-md">
+        <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
-              className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-black/15 bg-white text-[#535353] hover:bg-[#F5F4F0] hover:text-[#1A1A1A] md:hidden cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-black/12 bg-white text-[#535353] hover:bg-[#F5F4F0] hover:text-[#1A1A1A] md:hidden cursor-pointer"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" strokeWidth={1.5} />
@@ -81,49 +81,45 @@ export function Navbar() {
               )}
             </button>
 
-            <Link to="/" className="flex items-center gap-3">
+            <Link to="/" className="flex shrink-0 items-center py-1">
               <img
                 src="/images/optique-logo.png"
                 alt="Optique"
-                className="h-11 w-auto object-contain"
+                className="h-11 w-auto object-contain sm:h-12"
               />
               <span className="sr-only">Optique</span>
-              <span className="hidden text-xs font-normal text-[#6B6B6B] xl:inline-block">
-                From conversation to{" "}
-                <span className="font-cursive text-[15px] text-[#A8724B]">curation</span>
-              </span>
             </Link>
-
-            <nav className="hidden items-center gap-1 pl-2 md:flex">
-              {navLinks.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  className={({ isActive }) =>
-                    cn(
-                      "flex h-10 items-center rounded-[11px] px-3.5 text-sm font-medium transition-colors duration-150",
-                      isActive
-                        ? "bg-[#F2F2F2] text-[#1A1A1A]"
-                        : "text-[#474747] hover:bg-[#F2F2F2] hover:text-[#1A1A1A]"
-                    )
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-            </nav>
           </div>
 
-          <div className="flex items-center gap-2">
+          <nav className="hidden items-center gap-1 md:flex">
+            {navLinks.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  cn(
+                    "relative flex h-9 items-center rounded-full px-4 text-sm font-medium transition-colors duration-150",
+                    isActive
+                      ? "bg-[#F5F4F0] text-[#1A1A1A]"
+                      : "text-[#535353] hover:bg-[#F5F4F0]/70 hover:text-[#1A1A1A]"
+                  )
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <Link
               to="/compare"
               aria-label="Compare frames"
-              className="flex h-10 items-center gap-2 rounded-[11px] border border-[#D5D5D5] bg-white px-3 text-xs font-medium text-[#1A1A1A] transition-colors duration-150 hover:bg-[#F1F1F1]"
+              className="flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-[#474747] transition-colors duration-150 hover:bg-[#F5F4F0] hover:text-[#1A1A1A]"
             >
               <Scale className="h-4 w-4 text-[#6B6B6B]" strokeWidth={1.5} />
               <span className="hidden sm:inline">Compare</span>
               {compareIds.length > 0 && (
-                <span className="font-mono text-xs tabular-nums text-[#A8724B]">
+                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#A8724B] px-1 font-mono text-[10px] tabular-nums text-white">
                   {compareIds.length}
                 </span>
               )}
@@ -132,11 +128,11 @@ export function Navbar() {
             <Link
               to="/wishlist"
               aria-label="Wishlist"
-              className="flex h-10 items-center gap-2 rounded-[11px] border border-[#D5D5D5] bg-white px-3 text-xs font-medium text-[#1A1A1A] transition-colors duration-150 hover:bg-[#F1F1F1]"
+              className="flex h-9 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium text-[#474747] transition-colors duration-150 hover:bg-[#F5F4F0] hover:text-[#1A1A1A]"
             >
               <Heart className="h-4 w-4 text-[#6B6B6B]" strokeWidth={1.5} />
               {wishlistIds.length > 0 && (
-                <span className="font-mono text-xs tabular-nums text-[#A8724B]">
+                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#A8724B] px-1 font-mono text-[10px] tabular-nums text-white">
                   {wishlistIds.length}
                 </span>
               )}
@@ -145,26 +141,26 @@ export function Navbar() {
             {user?.role === "admin" && (
               <Link
                 to="/admin"
-                className="flex h-10 items-center gap-1.5 rounded-[11px] bg-[#1A1A1A] px-3 text-xs font-medium text-[#E5ED49] transition-colors duration-150 hover:bg-[#333333]"
+                className="flex h-9 items-center gap-1.5 rounded-full bg-[#1A1A1A] px-3 text-xs font-medium text-[#E5ED49] transition-colors duration-150 hover:bg-[#333333]"
               >
-                <Shield className="h-4 w-4" strokeWidth={1.5} />
+                <Shield className="h-3.5 w-3.5" strokeWidth={1.5} />
                 <span className="hidden lg:inline">Admin</span>
               </Link>
             )}
 
             {user ? (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 <Link
                   to="/profile"
-                  className="flex h-10 items-center gap-2 rounded-[11px] bg-[#F5F4F0] px-3 text-xs font-medium text-[#1A1A1A] transition-colors duration-150 hover:bg-[#EAE8E1]"
+                  className="flex h-9 items-center gap-2 rounded-full border border-black/10 bg-[#F5F4F0] px-3.5 text-xs font-medium text-[#1A1A1A] transition-colors duration-150 hover:bg-[#EAE8E1]"
                 >
-                  <UserIcon className="h-4 w-4 text-[#535353]" strokeWidth={1.5} />
+                  <UserIcon className="h-3.5 w-3.5 text-[#535353]" strokeWidth={1.5} />
                   <span className="max-w-24 truncate">{user.name.split(" ")[0]}</span>
                 </Link>
                 <button
                   type="button"
                   onClick={logout}
-                  className="hidden h-10 items-center rounded-[11px] px-2.5 text-xs font-medium text-[#6B6B6B] transition-colors duration-150 hover:bg-[#F1F1F1] hover:text-[#1A1A1A] sm:inline-flex cursor-pointer"
+                  className="hidden h-9 items-center rounded-full px-3 text-xs font-medium text-[#6B6B6B] transition-colors duration-150 hover:bg-[#F5F4F0] hover:text-[#1A1A1A] sm:inline-flex cursor-pointer"
                 >
                   Sign out
                 </button>
@@ -172,7 +168,7 @@ export function Navbar() {
             ) : (
               <Link
                 to="/auth"
-                className="flex h-10 items-center rounded-[11px] bg-[#1A1A1A] px-4 text-xs font-medium text-white transition-colors duration-150 hover:bg-[#333333]"
+                className="ml-1 flex h-9 items-center rounded-full bg-[#1A1A1A] px-4 text-xs font-medium text-white transition-colors duration-150 hover:bg-[#333333]"
               >
                 Sign in
               </Link>
