@@ -152,56 +152,60 @@ export function Shop() {
     void loadCatalogue("");
   };
 
+  const pillSelectClass =
+    "h-9 rounded-full border-[#E6E1DA] bg-white px-4 text-xs text-[#1A1A1A] hover:border-[#C9C1B6]";
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      {/* Boutique Header & Visual Silhouette Strip */}
-      <div className="rounded-2xl bg-[#F5F4F0] px-6 py-7 sm:px-8">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#A8724B]">
-              Optique Collection
-            </p>
-            <h1 className="mt-1.5 text-3xl font-medium tracking-tight text-[#1A1A1A] sm:text-4xl">
-              Explore Eyewear{" "}
-              <span className="font-cursive text-[1.14em] font-normal text-[#A8724B]">
-                milled to fit
-              </span>
-            </h1>
-            <p className="mt-1.5 text-sm text-[#6B6B6B]">
-              Filter by millimeter sizing, search in plain language, or match a frame photo.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {[
-              { label: "Under ₹2,000", apply: () => setPriceMax(priceMax === "2000" ? "" : "2000"), active: priceMax === "2000" },
-              { label: "Titanium", apply: () => setMaterial(material === "titanium" ? "" : "titanium"), active: material === "titanium" },
-              { label: "Polarized Sun", apply: () => setCategory(category === "sunglasses" ? "" : "sunglasses"), active: category === "sunglasses" },
-              { label: "Blue-Light Desk", apply: () => setCategory(category === "computer_glasses" ? "" : "computer_glasses"), active: category === "computer_glasses" },
-            ].map((chip) => (
-              <button
-                key={chip.label}
-                type="button"
-                onClick={chip.apply}
-                className={`h-8 rounded-full px-3.5 text-xs font-medium transition-colors cursor-pointer ${
-                  chip.active
-                    ? "bg-[#1A1A1A] text-white"
-                    : "border border-black/10 bg-white text-[#474747] hover:border-[#A8724B] hover:text-[#1A1A1A]"
-                }`}
-              >
-                {chip.label}
-              </button>
-            ))}
-          </div>
+      {/* Unified Boutique Header, Silhouettes, Search & Filter Bar */}
+      <div className="rounded-2xl border border-[#E6E1DA] bg-[#F5F4F0] p-6 sm:p-7">
+        <div>
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#A8724B]">
+            Optique Collection
+          </p>
+          <h1 className="mt-1.5 text-3xl font-medium tracking-tight text-[#1A1A1A] sm:text-4xl">
+            Explore Eyewear{" "}
+            <span className="font-cursive text-[1.14em] font-normal text-[#A8724B]">
+              milled to fit
+            </span>
+          </h1>
+          <p className="mt-1.5 text-sm text-[#6B6B6B]">
+            Filter by millimeter sizing, search in plain language, or match a frame photo.
+          </p>
         </div>
 
-        <div className="mt-6 flex items-center gap-2 overflow-x-auto pb-1">
+        {/* Quick Preset Vibes */}
+        <div className="mt-5 flex flex-wrap gap-2">
+          {[
+            { label: "Under ₹2,000", apply: () => setPriceMax(priceMax === "2000" ? "" : "2000"), active: priceMax === "2000" },
+            { label: "Titanium", apply: () => setMaterial(material === "titanium" ? "" : "titanium"), active: material === "titanium" },
+            { label: "Polarized Sun", apply: () => setCategory(category === "sunglasses" ? "" : "sunglasses"), active: category === "sunglasses" },
+            { label: "Blue-Light Desk", apply: () => setCategory(category === "computer_glasses" ? "" : "computer_glasses"), active: category === "computer_glasses" },
+          ].map((chip) => (
+            <button
+              key={chip.label}
+              type="button"
+              onClick={chip.apply}
+              className={`h-8 rounded-full border px-4 text-xs font-medium transition-colors cursor-pointer ${
+                chip.active
+                  ? "border-[#1A1A1A] bg-[#1A1A1A] text-white"
+                  : "border-[#E6E1DA] bg-white text-[#474747] hover:border-[#A8724B] hover:text-[#1A1A1A]"
+              }`}
+            >
+              {chip.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Visual Frame Silhouettes */}
+        <div className="mt-3 flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setShape("")}
-            className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
+            className={`h-9 rounded-full border px-4 text-xs font-medium transition-colors cursor-pointer ${
               !shape
-                ? "bg-[#1A1A1A] text-white"
-                : "border border-black/10 bg-white text-[#474747] hover:border-[#A8724B]"
+                ? "border-[#1A1A1A] bg-[#1A1A1A] text-white"
+                : "border-[#E6E1DA] bg-white text-[#474747] hover:border-[#A8724B]"
             }`}
           >
             All Shapes
@@ -213,10 +217,10 @@ export function Shop() {
               aria-label={`Filter shape ${s}`}
               aria-pressed={shape === s}
               onClick={() => setShape(shape === s ? "" : s)}
-              className={`flex shrink-0 items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-medium capitalize transition-colors cursor-pointer ${
+              className={`flex h-9 items-center gap-2 rounded-full border px-3.5 text-xs font-medium capitalize transition-colors cursor-pointer ${
                 shape === s
                   ? "border-[#A8724B] bg-white text-[#1A1A1A] ring-1 ring-[#A8724B]/40"
-                  : "border-black/10 bg-white/80 text-[#474747] hover:border-black/25 hover:bg-white"
+                  : "border-[#E6E1DA] bg-white text-[#474747] hover:border-[#C9C1B6] hover:text-[#1A1A1A]"
               }`}
             >
               <img src={SHAPE_ASSETS[s]} alt="" aria-hidden="true" className="h-4 w-7 object-contain" />
@@ -224,147 +228,145 @@ export function Shop() {
             </button>
           ))}
         </div>
-      </div>
 
-      {/* Search & Filter Bar */}
-      <div className="mt-6 rounded-2xl border border-[#E6E1DA] bg-white p-4 sm:p-5">
-        <form onSubmit={handleSemanticSearch} className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78726A]" strokeWidth={1.5} />
-            <Input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder='Search by shape, material, or price (e.g. lightweight black rectangular under ₹2000)'
-              className="rounded-full bg-[#FAF8F6] pl-10 pr-24 focus:bg-white"
-            />
-            <div className="absolute right-2.5 top-1/2 flex -translate-y-1/2 items-center gap-1">
-              {query && (
-                <button
-                  type="button"
-                  aria-label="Clear search query"
-                  onClick={() => {
-                    setQuery("");
-                    if (searchHits) void loadCatalogue("");
-                  }}
-                  className="rounded-full p-1 text-[#78726A] hover:text-[#1F1E1C] cursor-pointer"
+        {/* Search & Filter Controls Divider */}
+        <div className="mt-5 border-t border-[#E6E1DA] pt-5">
+          <form onSubmit={handleSemanticSearch} className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#78726A]" strokeWidth={1.5} />
+              <Input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder='Search by shape, material, or price (e.g. lightweight black rectangular under ₹2000)'
+                className="h-11 rounded-full border-[#E6E1DA] bg-white pl-10 pr-36 focus:bg-white"
+              />
+              <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1.5">
+                {query && (
+                  <button
+                    type="button"
+                    aria-label="Clear search query"
+                    onClick={() => {
+                      setQuery("");
+                      if (searchHits) void loadCatalogue("");
+                    }}
+                    className="rounded-full p-1 text-[#78726A] hover:text-[#1F1E1C] cursor-pointer"
+                  >
+                    <X className="h-4 w-4" strokeWidth={1.5} />
+                  </button>
+                )}
+                <label
+                  title="Visual Search by photo"
+                  className="flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-[#E6E1DA] bg-[#FAF8F6] px-3 text-xs font-medium text-[#1A1A1A] transition-colors hover:border-[#A8724B] hover:text-[#A8724B]"
                 >
-                  <X className="h-4 w-4" strokeWidth={1.5} />
-                </button>
-              )}
-              <label
-                title="Visual Search by photo"
-                className="flex h-7 cursor-pointer items-center gap-1 rounded-full border border-[#E6E1DA] bg-white px-2.5 text-[11px] font-medium text-[#474747] transition-colors hover:border-[#A8724B] hover:text-[#A8724B]"
-              >
-                <ImageIcon className="h-3.5 w-3.5 text-[#A8724B]" strokeWidth={1.5} />
-                <span className="hidden md:inline">Visual Search</span>
-                <input
-                  type="file"
-                  accept="image/png,image/jpeg,image/webp"
-                  className="hidden"
-                  onChange={handleImageUpload}
-                />
-              </label>
+                  <ImageIcon className="h-3.5 w-3.5 text-[#A8724B]" strokeWidth={1.5} />
+                  <span>Visual Search</span>
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    className="hidden"
+                    onChange={handleImageUpload}
+                  />
+                </label>
+              </div>
             </div>
-          </div>
-          <Button type="submit" size="md" className="shrink-0 rounded-full px-5">
-            <Search className="h-4 w-4 text-[#E4B492]" strokeWidth={1.5} /> Hybrid Search
-          </Button>
-          {hasActiveFilters && (
-            <Button
-              type="button"
-              variant="outline"
-              size="md"
-              onClick={handleResetAll}
-              className="shrink-0 rounded-full"
-            >
-              <RotateCcw className="h-4 w-4" strokeWidth={1.5} /> Reset
+            <Button type="submit" size="lg" className="h-11 shrink-0 rounded-full px-6">
+              <Search className="h-4 w-4 text-white" strokeWidth={1.5} /> Hybrid Search
             </Button>
-          )}
-        </form>
+            {hasActiveFilters && (
+              <Button
+                type="button"
+                variant="outline"
+                size="lg"
+                onClick={handleResetAll}
+                className="h-11 shrink-0 rounded-full"
+              >
+                <RotateCcw className="h-4 w-4" strokeWidth={1.5} /> Reset
+              </Button>
+            )}
+          </form>
 
-        <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#E6E1DA] pt-4 sm:grid-cols-3 lg:grid-cols-6">
-          <Select
-            label="Category"
-            aria-label="Category"
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-          >
-            <option value="">All Categories</option>
-            <option value="eyeglasses">Eyeglasses</option>
-            <option value="sunglasses">Sunglasses</option>
-            <option value="computer_glasses">Computer Glasses</option>
-            <option value="reading_glasses">Reading Glasses</option>
-          </Select>
+          <div className="mt-3.5 flex flex-wrap items-center gap-2">
+            <Select
+              aria-label="Category"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              className={pillSelectClass}
+            >
+              <option value="">All Categories</option>
+              <option value="eyeglasses">Eyeglasses</option>
+              <option value="sunglasses">Sunglasses</option>
+              <option value="computer_glasses">Computer Glasses</option>
+              <option value="reading_glasses">Reading Glasses</option>
+            </Select>
 
-          <Select
-            label="Shape"
-            aria-label="Shape"
-            value={shape}
-            onChange={(e) => setShape(e.target.value)}
-            className="capitalize"
-          >
-            <option value="">All Shapes</option>
-            {SHAPES.map((s) => (
-              <option key={s} value={s} className="capitalize">
-                {s}
-              </option>
-            ))}
-          </Select>
+            <Select
+              aria-label="Shape"
+              value={shape}
+              onChange={(e) => setShape(e.target.value)}
+              className={`${pillSelectClass} capitalize`}
+            >
+              <option value="">All Shapes</option>
+              {SHAPES.map((s) => (
+                <option key={s} value={s} className="capitalize">
+                  {s}
+                </option>
+              ))}
+            </Select>
 
-          <Select
-            label="Material"
-            aria-label="Material"
-            value={material}
-            onChange={(e) => setMaterial(e.target.value)}
-            className="capitalize"
-          >
-            <option value="">All Materials</option>
-            {MATERIALS.map((m) => (
-              <option key={m} value={m} className="capitalize">
-                {m.replace("_", " ")}
-              </option>
-            ))}
-          </Select>
+            <Select
+              aria-label="Material"
+              value={material}
+              onChange={(e) => setMaterial(e.target.value)}
+              className={`${pillSelectClass} capitalize`}
+            >
+              <option value="">All Materials</option>
+              {MATERIALS.map((m) => (
+                <option key={m} value={m} className="capitalize">
+                  {m.replace("_", " ")}
+                </option>
+              ))}
+            </Select>
 
-          <Select
-            label="Color"
-            aria-label="Color"
-            value={color}
-            onChange={(e) => setColor(e.target.value)}
-            className="capitalize"
-          >
-            <option value="">All Colors</option>
-            {COLORS.map((c) => (
-              <option key={c} value={c} className="capitalize">
-                {c}
-              </option>
-            ))}
-          </Select>
+            <Select
+              aria-label="Color"
+              value={color}
+              onChange={(e) => setColor(e.target.value)}
+              className={`${pillSelectClass} capitalize`}
+            >
+              <option value="">All Colors</option>
+              {COLORS.map((c) => (
+                <option key={c} value={c} className="capitalize">
+                  {c}
+                </option>
+              ))}
+            </Select>
 
-          <Select
-            label="Budget"
-            aria-label="Max Price"
-            value={priceMax}
-            onChange={(e) => setPriceMax(e.target.value)}
-          >
-            <option value="">Any Price</option>
-            <option value="1500">Under ₹1,500</option>
-            <option value="2000">Under ₹2,000</option>
-            <option value="3000">Under ₹3,000</option>
-            <option value="4500">Under ₹4,500</option>
-          </Select>
+            <Select
+              aria-label="Max Price"
+              value={priceMax}
+              onChange={(e) => setPriceMax(e.target.value)}
+              className={pillSelectClass}
+            >
+              <option value="">Any Price</option>
+              <option value="1500">Under ₹1,500</option>
+              <option value="2000">Under ₹2,000</option>
+              <option value="3000">Under ₹3,000</option>
+              <option value="4500">Under ₹4,500</option>
+            </Select>
 
-          <Select
-            label="Sort"
-            aria-label="Sort"
-            value={sort}
-            onChange={(e) => setSort(e.target.value)}
-          >
-            <option value="featured">Featured</option>
-            <option value="price_asc">Price: Low to High</option>
-            <option value="price_desc">Price: High to Low</option>
-            <option value="rating">Top Rated</option>
-          </Select>
+            <Select
+              aria-label="Sort"
+              value={sort}
+              onChange={(e) => setSort(e.target.value)}
+              wrapperClassName="sm:ml-auto"
+              className="h-9 rounded-full border-[#E6E1DA] bg-[#FAF8F6] px-4 text-xs text-[#535353] hover:border-[#C9C1B6]"
+            >
+              <option value="featured">Sort: Featured</option>
+              <option value="price_asc">Sort: Price Low to High</option>
+              <option value="price_desc">Sort: Price High to Low</option>
+              <option value="rating">Sort: Top Rated</option>
+            </Select>
+          </div>
         </div>
       </div>
 

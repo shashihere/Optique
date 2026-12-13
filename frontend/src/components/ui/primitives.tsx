@@ -204,7 +204,7 @@ export function Select({
         <ul
           role="listbox"
           aria-label={ariaLabel || label}
-          className="absolute left-0 right-0 top-full z-50 mt-1.5 max-h-60 overflow-y-auto rounded-xl border border-[#E6E1DA] bg-white py-1 shadow-[0_8px_24px_rgba(31,30,28,0.08)]"
+          className="absolute left-0 top-full z-50 mt-1.5 max-h-60 min-w-full w-max max-w-60 overflow-y-auto rounded-xl border border-[#E6E1DA] bg-white py-1 shadow-[0_8px_24px_rgba(31,30,28,0.08)]"
         >
           {options.map((opt) => {
             const isSelected = opt.value === String(value);
