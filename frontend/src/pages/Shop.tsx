@@ -287,7 +287,7 @@ export function Shop() {
 
       {/* Expandable Filter Tray */}
       {filtersOpen && (
-        <div className="border-b border-[#E6E1DA] bg-[#FAF8F6] px-4 py-4">
+        <div className="border-b border-[#E6E1DA] bg-white py-4">
           <div className="flex flex-wrap items-center gap-2">
             {[
               { label: "Under ₹2,000", apply: () => setPriceMax(priceMax === "2000" ? "" : "2000"), active: priceMax === "2000" },

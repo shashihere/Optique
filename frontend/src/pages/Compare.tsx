@@ -26,7 +26,7 @@ export function Compare() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="flex flex-wrap items-end justify-between gap-4 rounded-2xl bg-[#F5F4F0] px-6 py-7 sm:px-8">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E6E1DA] pb-6">
         <div>
           <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#A8724B]">
             Spec Comparison

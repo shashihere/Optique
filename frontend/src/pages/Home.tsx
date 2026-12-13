@@ -286,7 +286,7 @@ export function Home() {
   return (
     <div className="bg-white text-[#1A1A1A]">
       {/* 1. Full-Screen Editorial Banner + Coded Action Buttons */}
-      <section className="w-full bg-[#F5F4F0]">
+      <section className="w-full bg-white">
         <div className="relative w-full overflow-hidden bg-[#1A1A1A] aspect-[16/9] lg:aspect-auto lg:h-[calc(100svh-6.75rem)] lg:min-h-[500px] lg:max-h-[920px]">
           <img
             src="/images/optique-hero-banner.jpg"
@@ -360,8 +360,8 @@ export function Home() {
 
       {/* 2. Frame Silhouette Showcase Panel */}
       <section className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="flex flex-col-reverse gap-6 overflow-hidden rounded-[10px] bg-[#F5F4F0] p-3 lg:flex-row lg:items-stretch">
-          <div className="flex flex-col justify-between gap-4 p-3 lg:w-[320px] lg:shrink-0">
+        <div className="flex flex-col-reverse gap-8 border-y border-[#E6E1DA] py-8 lg:flex-row lg:items-center">
+          <div className="flex flex-col justify-between gap-4 lg:w-[320px] lg:shrink-0">
             <div>
               <h2 className="text-2xl font-normal leading-[1.3] text-[#1A1A1A]">
                 Browse by{" "}
@@ -382,7 +382,7 @@ export function Home() {
               <Link
                 key={shape.slug}
                 to={`/shop?shape=${shape.slug}`}
-                className="group flex flex-col items-center justify-center rounded-[6px] bg-white p-4 transition-colors hover:bg-[#FFFFFF]/90 hover:shadow-[inset_0_0_0_1px_rgba(181,123,82,0.45)]"
+                className="group flex flex-col items-center justify-center rounded-[6px] border border-[#E6E1DA] bg-white p-4 transition-colors hover:border-[#B57B52]/60"
               >
                 <img
                   src={shape.asset}
@@ -470,7 +470,7 @@ export function Home() {
 
       {/* 4. Quick Frame Profile Prompt */}
       <section className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-        <div className="grid items-center gap-8 overflow-hidden rounded-[10px] bg-[#F5F4F0] p-6 sm:p-8 lg:grid-cols-12 lg:px-12">
+        <div className="grid items-center gap-8 border-y border-[#E6E1DA] py-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <h2 className="text-2xl font-medium leading-[1.15] tracking-[-0.015em] text-[#1A1A1A] sm:text-[35px]">
               Search silhouettes, materials, and sizing in seconds
