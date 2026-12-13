@@ -41,23 +41,23 @@ const FOOTER_GROUPS = [
 
 export function Footer() {
   return (
-    <footer className="bg-[#EFE9DC]">
+    <footer className="border-t border-black/10 bg-white">
       <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="flex flex-col justify-between gap-12 lg:flex-row lg:items-start">
           <div className="grid flex-1 grid-cols-2 gap-8 sm:grid-cols-4">
             {FOOTER_GROUPS.map((group) => (
               <div key={group.title}>
-                <h3 className="text-sm font-medium text-[#1E1E1C]">{group.title}</h3>
-                <ul className="mt-5 space-y-3.5 text-sm text-[#525049]">
+                <h3 className="text-sm font-medium text-[#0F172A]">{group.title}</h3>
+                <ul className="mt-5 space-y-3.5 text-sm text-[#334155]">
                   {group.links.map((item) => (
                     <li key={item.to}>
                       <Link
                         to={item.to}
-                        className="inline-flex items-center gap-1.5 transition-colors hover:text-[#1E1E1C]"
+                        className="inline-flex items-center gap-1.5 transition-colors hover:text-[#0F172A]"
                       >
                         <span>{item.label}</span>
                         {item.badge && (
-                          <span className="rounded-full bg-[#2F6BFF] px-1.5 py-0.5 text-[10px] font-medium leading-none text-white">
+                          <span className="rounded bg-[#132D56] px-1.5 py-0.5 text-[10px] font-medium leading-none text-white">
                             {item.badge}
                           </span>
                         )}
@@ -70,17 +70,17 @@ export function Footer() {
           </div>
 
           <div className="shrink-0 space-y-4 lg:w-44">
-            <h3 className="text-sm font-medium text-[#1E1E1C]">Quick Launch</h3>
+            <h3 className="text-sm font-medium text-[#0F172A]">Quick Launch</h3>
             <div className="flex flex-wrap gap-2 lg:flex-col">
               <Link
                 to="/stylist"
-                className="inline-flex h-10 items-center justify-center rounded-full bg-[#2F6BFF] px-4 text-xs font-medium text-white transition-colors hover:bg-[#1E58E8]"
+                className="inline-flex h-10 items-center justify-center rounded-[10px] bg-[#132D56] px-4 text-xs font-medium text-white transition-colors hover:bg-[#0D203E]"
               >
                 Open AI Stylist
               </Link>
               <Link
                 to="/try-on"
-                className="inline-flex h-10 items-center justify-center rounded-full bg-white px-4 text-xs font-medium text-[#1E1E1C] transition-colors hover:bg-[#D8CBB3]"
+                className="inline-flex h-10 items-center justify-center rounded-[10px] border border-black/15 bg-white px-4 text-xs font-medium text-[#0F172A] transition-colors hover:bg-[#F1F5F9]"
               >
                 Try On Canvas
               </Link>
@@ -88,8 +88,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col justify-between gap-4 pt-8 text-xs text-[#767268] sm:flex-row sm:items-center">
-          <div className="flex items-center text-[#1E1E1C]">
+        <div className="mt-16 flex flex-col justify-between gap-4 border-t border-black/10 pt-8 text-xs text-[#64748B] sm:flex-row sm:items-center">
+          <div className="flex items-center text-[#0F172A]">
             <img
               src="/images/optique-logo.png"
               alt="Optique"

@@ -16,13 +16,13 @@ export function Button({
 }: ButtonProps) {
   const variants = {
     primary:
-      "bg-[#2F6BFF] text-white hover:bg-[#1E58E8] shadow-[0_6px_18px_-6px_rgba(47,107,255,0.45)]",
+      "bg-[#132D56] text-white hover:bg-[#0D203E] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]",
     secondary:
-      "bg-[#D8CBB3] text-[#1E1E1C] hover:bg-[#CBBC9F]",
+      "bg-[#F1F5F9] text-[#0F172A] hover:bg-[#E2E8F0]",
     outline:
-      "bg-[#EFE9DC] text-[#1E1E1C] hover:bg-[#E4DAC5]",
+      "border border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-[#F1F5F9]",
     ghost:
-      "bg-transparent text-[#525049] hover:bg-[#EFE9DC] hover:text-[#1E1E1C]",
+      "bg-transparent text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]",
   };
   const sizes = {
     sm: "h-8 px-3 text-xs rounded-md",
@@ -32,7 +32,7 @@ export function Button({
   return (
     <button
       className={cn(
-        "inline-flex items-center justify-center gap-2 font-medium transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F6BFF]/45 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
+        "inline-flex items-center justify-center gap-2 font-medium transition-[color,background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#132D56]/50 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer",
         variants[variant],
         sizes[size],
         className
@@ -54,7 +54,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl bg-white shadow-[0_6px_28px_-10px_rgba(30,30,28,0.08)]",
+        "rounded-xl bg-white border border-[#E2E8F0]",
         className
       )}
     >
@@ -73,9 +73,9 @@ export function Badge({
   className?: string;
 }) {
   const tones = {
-    peach: "bg-[#EFE9DC] text-[#525049]",
-    terracotta: "bg-[#1E1E1C] text-[#D8CBB3]",
-    neutral: "bg-[#EFE9DC] text-[#525049]",
+    peach: "bg-[#F1F5F9] text-[#475569] border border-[#E2E8F0]",
+    terracotta: "bg-[#132D56] text-white",
+    neutral: "bg-[#F1F5F9] text-[#475569]",
   };
   return (
     <span
@@ -97,7 +97,7 @@ export function Input({
   return (
     <input
       className={cn(
-        "h-10 w-full rounded-xl bg-[#F4F0E7] px-3.5 text-sm text-[#1E1E1C] placeholder:text-[#767268] transition-[background-color,box-shadow] duration-150 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2F6BFF]/35",
+        "h-10 w-full rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#0F172A] placeholder:text-[#64748B] transition-[border-color,background-color] duration-150 focus:border-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#132D56]/35",
         className
       )}
       {...props}
@@ -173,7 +173,7 @@ export function Select({
   return (
     <div ref={rootRef} className={cn("relative flex flex-col gap-1.5", wrapperClassName)}>
       {label && (
-        <span className="text-xs font-medium text-[#525049]">
+        <span className="text-xs font-medium text-[#475569]">
           {label}
         </span>
       )}
@@ -185,16 +185,16 @@ export function Select({
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
         className={cn(
-          "flex h-10 w-full items-center justify-between gap-2 rounded-xl bg-[#EFE9DC]/85 px-3.5 text-left text-xs font-medium text-[#1E1E1C] transition-[background-color,box-shadow] duration-150 hover:bg-[#E7DEC9] focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2F6BFF]/35 disabled:opacity-50 cursor-pointer",
-          open && "bg-white ring-2 ring-[#2F6BFF]/35",
+          "flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-[#E2E8F0] bg-[#F1F5F9]/60 px-3 text-left text-xs font-medium text-[#0F172A] transition-[border-color,background-color] duration-150 hover:border-[#CBD5E1] focus-visible:border-[#0F172A] focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#132D56]/35 disabled:opacity-50 cursor-pointer",
+          open && "border-[#0F172A] bg-white",
           className
         )}
       >
         <span className="truncate">{activeOption?.label ?? "Select"}</span>
         <ChevronDown
           className={cn(
-            "h-4 w-4 shrink-0 text-[#767268] transition-transform duration-150",
-            open && "rotate-180 text-[#2F6BFF]"
+            "h-4 w-4 shrink-0 text-[#64748B] transition-transform duration-150",
+            open && "rotate-180 text-[#0F172A]"
           )}
           strokeWidth={1.5}
         />
@@ -204,7 +204,7 @@ export function Select({
         <ul
           role="listbox"
           aria-label={ariaLabel || label}
-          className="absolute left-0 top-full z-50 mt-1.5 max-h-60 min-w-full w-max max-w-60 overflow-y-auto rounded-2xl bg-white py-1.5 shadow-[0_14px_34px_rgba(30,30,28,0.12)]"
+          className="absolute left-0 top-full z-50 mt-1.5 max-h-60 min-w-full w-max max-w-60 overflow-y-auto rounded-xl border border-[#E2E8F0] bg-white py-1 shadow-[0_8px_24px_rgba(15,23,42,0.08)]"
         >
           {options.map((opt) => {
             const isSelected = opt.value === String(value);
@@ -219,13 +219,13 @@ export function Select({
                   className={cn(
                     "flex h-9 w-full items-center justify-between px-3 text-left text-xs transition-colors duration-150 cursor-pointer",
                     isSelected
-                      ? "bg-[#EFE9DC] font-medium text-[#1E1E1C]"
-                      : "text-[#525049] hover:bg-[#FAF7F0] hover:text-[#1E1E1C]",
+                      ? "bg-[#F1F5F9] font-medium text-[#0F172A]"
+                      : "text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]",
                     opt.className
                   )}
                 >
                   <span className="truncate">{opt.label}</span>
-                  {isSelected && <Check className="h-4 w-4 shrink-0 text-[#2F6BFF]" strokeWidth={1.75} />}
+                  {isSelected && <Check className="h-4 w-4 shrink-0 text-[#0F172A]" strokeWidth={1.5} />}
                 </button>
               </li>
             );

@@ -102,17 +102,17 @@ export function FaceAnalysis() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="rounded-3xl bg-[#EFE9DC] px-6 py-7 sm:px-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2F6BFF]">
+      <div className="rounded-2xl bg-[#F1F5F9] px-6 py-7 sm:px-8">
+        <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#132D56]">
           Proportion Blueprint
         </p>
-        <h1 className="mt-1.5 text-3xl font-medium tracking-tight text-[#1E1E1C] sm:text-4xl">
+        <h1 className="mt-1.5 text-3xl font-medium tracking-tight text-[#0F172A] sm:text-4xl">
           Face Shape Studio{" "}
-          <span className="font-cursive text-[1.14em] font-normal text-[#2F6BFF]">
+          <span className="font-cursive text-[1.14em] font-normal text-[#132D56]">
             balanced to you
           </span>
         </h1>
-        <p className="mt-1.5 max-w-2xl text-sm text-[#525049]">
+        <p className="mt-1.5 max-w-2xl text-sm text-[#64748B]">
           Upload a front-facing portrait. Results assist frame styling rather than calibrated
           anatomical measurement and are retained only with your opt-in consent.
         </p>
@@ -120,7 +120,7 @@ export function FaceAnalysis() {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-12">
         <Card className="space-y-4 rounded-2xl p-5 lg:col-span-5">
-          <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-2xl bg-[#F4F0E7]">
+          <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl border border-dashed border-[#CBD5E1] bg-[#F1F5F9]">
             {previewSrc ? (
               <>
                 <img src={previewSrc} alt="Uploaded portrait" className="h-full w-full object-contain" />
@@ -131,7 +131,7 @@ export function FaceAnalysis() {
                       y1={result.measurements.left_eye_y * 100}
                       x2={result.measurements.right_eye_x * 100}
                       y2={result.measurements.right_eye_y * 100}
-                      stroke="#2F6BFF"
+                      stroke="#132D56"
                       strokeWidth="0.6"
                       strokeDasharray="1.8 1.4"
                     />
@@ -139,28 +139,28 @@ export function FaceAnalysis() {
                       cx={result.measurements.left_eye_x * 100}
                       cy={result.measurements.left_eye_y * 100}
                       r="1.6"
-                      fill="#2F6BFF"
+                      fill="#132D56"
                     />
                     <circle
                       cx={result.measurements.right_eye_x * 100}
                       cy={result.measurements.right_eye_y * 100}
                       r="1.6"
-                      fill="#2F6BFF"
+                      fill="#132D56"
                     />
                     <circle
                       cx={result.measurements.nose_bridge_x * 100}
                       cy={result.measurements.nose_bridge_y * 100}
                       r="1.4"
-                      fill="#1E1E1C"
+                      fill="#0F172A"
                     />
                   </svg>
                 )}
               </>
             ) : (
               <div className="p-6 text-center">
-                <Upload className="mx-auto h-6 w-6 text-[#2F6BFF]" strokeWidth={1.5} />
-                <p className="mt-2 text-sm font-medium text-[#1E1E1C]">Choose a clear portrait photo</p>
-                <p className="mt-1 text-xs text-[#767268]">JPEG, PNG, or WebP · EXIF stripped automatically</p>
+                <Upload className="mx-auto h-6 w-6 text-[#132D56]" strokeWidth={1.5} />
+                <p className="mt-2 text-sm font-medium text-[#0F172A]">Choose a clear portrait photo</p>
+                <p className="mt-1 text-xs text-[#64748B]">JPEG, PNG, or WebP · EXIF stripped automatically</p>
               </div>
             )}
           </div>
@@ -173,15 +173,15 @@ export function FaceAnalysis() {
               setFile(f);
               if (f) setPreviewSrc(URL.createObjectURL(f));
             }}
-            className="block w-full text-xs text-[#525049] file:mr-3 file:rounded-full file:border-0 file:bg-[#EFE9DC] file:px-4 file:py-2 file:text-xs file:font-medium file:text-[#1E1E1C] hover:file:bg-[#D8CBB3] file:cursor-pointer"
+            className="block w-full text-xs text-[#475569] file:mr-3 file:rounded-lg file:border file:border-[#E2E8F0] file:bg-[#F1F5F9] file:px-4 file:py-2 file:text-xs file:font-medium file:text-[#0F172A] file:cursor-pointer"
           />
 
-          <label className="flex items-start gap-2.5 rounded-xl bg-[#F4F0E7] p-3 text-xs text-[#525049]">
+          <label className="flex items-start gap-2.5 border-l-2 border-[#132D56] bg-[#F8FAFC] p-3 text-xs text-[#475569]">
             <input
               type="checkbox"
               checked={saveConsent}
               onChange={(e) => setSaveConsent(e.target.checked)}
-              className="mt-0.5 accent-[#2F6BFF]"
+              className="mt-0.5 accent-[#132D56]"
             />
             <span>
               I consent to saving my face shape styling summary to personalize frame recommendations (deletable anytime).
@@ -202,19 +202,19 @@ export function FaceAnalysis() {
         <div className="space-y-6 lg:col-span-7">
           {result ? (
             <Card className="space-y-5 rounded-2xl p-6">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EFE9DC] pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] pb-4">
                 <div>
-                  <p className="text-xs font-semibold text-[#2F6BFF]">
+                  <p className="text-xs font-medium text-[#132D56]">
                     Estimated shape · {result.detector_backend}
                   </p>
-                  <h2 className="mt-1 text-3xl font-medium capitalize text-[#1E1E1C]">{result.face_shape}</h2>
+                  <h2 className="mt-1 text-3xl font-medium capitalize text-[#0F172A]">{result.face_shape}</h2>
                 </div>
                 <Badge tone="terracotta" className="font-mono tabular-nums">
                   <CheckCircle2 className="h-4 w-4" strokeWidth={1.5} /> {Math.round(result.confidence * 100)}% confidence
                 </Badge>
               </div>
 
-              <p className="max-w-2xl text-sm leading-relaxed text-[#525049]">{result.styling_notes}</p>
+              <p className="max-w-2xl text-sm leading-relaxed text-[#475569]">{result.styling_notes}</p>
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {[
@@ -223,21 +223,21 @@ export function FaceAnalysis() {
                   ["Cheekbone Ratio", result.measurements.cheekbone_width_ratio],
                   ["Jaw Ratio", result.measurements.jaw_width_ratio],
                 ].map(([label, val]) => (
-                  <div key={String(label)} className="rounded-xl bg-[#F4F0E7] p-3">
-                    <p className="text-xs text-[#767268]">{label}</p>
-                    <p className="mt-1 font-mono text-base font-medium tabular-nums text-[#1E1E1C]">{val}</p>
+                  <div key={String(label)} className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+                    <p className="text-xs text-[#64748B]">{label}</p>
+                    <p className="mt-1 font-mono text-base font-medium tabular-nums text-[#0F172A]">{val}</p>
                   </div>
                 ))}
               </div>
 
               <div>
-                <p className="text-xs font-medium text-[#1E1E1C]">Suggested Frame Silhouettes</p>
+                <p className="text-xs font-medium text-[#0F172A]">Suggested Frame Silhouettes</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {result.suggested_shapes.map((s) => (
                     <Link
                       key={s}
                       to={`/shop?shape=${s}`}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#EFE9DC] px-3.5 py-1.5 text-xs font-medium capitalize text-[#1E1E1C] transition-colors hover:bg-[#D8CBB3]"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#F1F5F9] px-3 py-1.5 text-xs font-medium capitalize text-[#0F172A] transition-colors hover:border-[#0F172A]"
                     >
                       {s} <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
                     </Link>
@@ -246,8 +246,8 @@ export function FaceAnalysis() {
               </div>
 
               {result.id && (
-                <div className="flex flex-wrap items-center gap-3 border-t border-[#EFE9DC] pt-4 text-xs">
-                  <span className="text-[#525049]">Adjust estimated shape:</span>
+                <div className="flex flex-wrap items-center gap-3 border-t border-[#E2E8F0] pt-4 text-xs">
+                  <span className="text-[#475569]">Adjust estimated shape:</span>
                   <Select
                     aria-label="Override face shape"
                     value={result.face_shape}
@@ -262,35 +262,35 @@ export function FaceAnalysis() {
                 </div>
               )}
 
-              <p className="text-xs text-[#767268]">{result.disclaimer}</p>
+              <p className="text-xs text-[#64748B]">{result.disclaimer}</p>
             </Card>
           ) : (
-            <Card className="p-8 text-center text-sm text-[#767268]">
+            <Card className="p-8 text-center text-sm text-[#64748B]">
               Upload a portrait on the left to inspect facial proportions and get frame shape guidance.
             </Card>
           )}
 
           {history.length > 0 && (
             <Card className="rounded-2xl p-5">
-              <h3 className="text-base font-medium text-[#1E1E1C]">Saved Analyses</h3>
+              <h3 className="text-base font-medium text-[#0F172A]">Saved Analyses</h3>
               <div className="mt-3 space-y-2">
                 {history.map((item) => (
                   <div
                     key={item.id}
-                    className="flex h-10 items-center justify-between rounded-xl bg-[#F4F0E7] px-3 text-xs"
+                    className="flex h-10 items-center justify-between rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-xs"
                   >
                     <button
                       type="button"
                       onClick={() => setResult(item)}
-                      className="text-left font-medium capitalize text-[#1E1E1C] cursor-pointer"
+                      className="text-left font-medium capitalize text-[#0F172A] cursor-pointer"
                     >
-                      {item.face_shape} · <span className="font-mono tabular-nums text-[#767268]">{new Date(item.created_at).toLocaleDateString()}</span>
+                      {item.face_shape} · <span className="font-mono tabular-nums text-[#64748B]">{new Date(item.created_at).toLocaleDateString()}</span>
                     </button>
                     {item.id && (
                       <button
                         type="button"
                         onClick={() => void api.deleteFaceAnalysis(item.id!).then(loadHistory)}
-                        className="text-[#767268] transition-colors hover:text-[#DC2626] cursor-pointer"
+                        className="text-[#64748B] transition-colors hover:text-[#DC2626] cursor-pointer"
                         aria-label="Delete face analysis"
                       >
                         <Trash2 className="h-4 w-4" strokeWidth={1.5} />
@@ -308,16 +308,16 @@ export function FaceAnalysis() {
         <section className="mt-10">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#2F6BFF]">
+              <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#132D56]">
                 Curated For {result.face_shape} Proportions
               </p>
-              <h2 className="mt-1 text-2xl font-medium text-[#1E1E1C]">
+              <h2 className="mt-1 text-2xl font-medium text-[#0F172A]">
                 Recommended Silhouettes
               </h2>
             </div>
             <Link
               to={`/shop?shape=${result.suggested_shapes[0] || ""}`}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#2F6BFF] hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#132D56] hover:underline"
             >
               Browse All <ArrowRight className="h-3.5 w-3.5" />
             </Link>

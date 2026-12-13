@@ -24,7 +24,7 @@ export function App() {
       <AuthProvider>
         <PageStateProvider>
           <CompareProvider>
-            <div className="flex min-h-screen flex-col bg-[#FAF7F0] text-[#1E1E1C]">
+            <div className="flex min-h-screen flex-col bg-white text-[#0F172A]">
               <Navbar />
               <main className="flex-1 overflow-x-clip">
                 <PageTransition>

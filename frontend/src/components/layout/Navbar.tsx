@@ -37,10 +37,10 @@ export function Navbar() {
   return (
     <div className="sticky top-0 z-40">
       {showAnnouncement && (
-        <div className="relative flex min-h-[44px] items-center justify-center bg-[#1E1E1C] px-10 py-2 text-xs text-[#FAF7F0] sm:text-sm">
+        <div className="relative flex min-h-[44px] items-center justify-center bg-[#0F172A] px-10 py-2 text-xs text-white sm:text-sm">
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-center">
             <span className="inline-flex items-center gap-2 font-medium">
-              <span className="h-2 w-2 rounded-full bg-[#2F6BFF]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[linear-gradient(135deg,#93C5FD,#1D4ED8)]" />
               New
             </span>
             <span className="text-white/90">
@@ -48,7 +48,7 @@ export function Navbar() {
             </span>
             <Link
               to="/stylist"
-              className="rounded-full bg-[#2F6BFF] px-3.5 py-1 text-xs font-medium text-white transition-colors hover:bg-[#1E58E8]"
+              className="rounded-[9px] bg-[#1E293B] px-3 py-1 text-xs font-medium text-white transition-colors hover:bg-[#334155]"
             >
               Try AI Stylist
             </Link>
@@ -57,14 +57,14 @@ export function Navbar() {
             type="button"
             onClick={dismissAnnouncement}
             aria-label="Dismiss announcement"
-            className="absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-white/75 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
+            className="absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-white/75 transition-colors hover:bg-[#1E293B] hover:text-white cursor-pointer"
           >
             <X className="h-3.5 w-3.5" strokeWidth={1.75} />
           </button>
         </div>
       )}
 
-      <header className="bg-[#FAF7F0]/90 backdrop-blur-md">
+      <header className="border-b border-black/8 bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
@@ -72,7 +72,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#EFE9DC] text-[#525049] hover:bg-[#E4DAC5] hover:text-[#1E1E1C] md:hidden cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-black/12 bg-white text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A] md:hidden cursor-pointer"
             >
               {mobileOpen ? (
                 <X className="h-4 w-4" strokeWidth={1.5} />
@@ -100,8 +100,8 @@ export function Navbar() {
                   cn(
                     "relative flex h-9 items-center rounded-full px-4 text-sm font-medium transition-colors duration-150",
                     isActive
-                      ? "bg-[#EFE9DC] text-[#1E1E1C]"
-                      : "text-[#525049] hover:bg-[#EFE9DC]/65 hover:text-[#1E1E1C]"
+                      ? "bg-[#F1F5F9] text-[#0F172A]"
+                      : "text-[#475569] hover:bg-[#F1F5F9]/70 hover:text-[#0F172A]"
                   )
                 }
               >
@@ -114,12 +114,12 @@ export function Navbar() {
             <Link
               to="/compare"
               aria-label="Compare frames"
-              className="flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-[#525049] transition-colors duration-150 hover:bg-[#EFE9DC] hover:text-[#1E1E1C]"
+              className="flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-[#334155] transition-colors duration-150 hover:bg-[#F1F5F9] hover:text-[#0F172A]"
             >
-              <Scale className="h-4 w-4 text-[#767268]" strokeWidth={1.5} />
+              <Scale className="h-4 w-4 text-[#64748B]" strokeWidth={1.5} />
               <span className="hidden sm:inline">Compare</span>
               {compareIds.length > 0 && (
-                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#2F6BFF] px-1 font-mono text-[10px] tabular-nums text-white">
+                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#132D56] px-1 font-mono text-[10px] tabular-nums text-white">
                   {compareIds.length}
                 </span>
               )}
@@ -128,11 +128,11 @@ export function Navbar() {
             <Link
               to="/wishlist"
               aria-label="Wishlist"
-              className="flex h-9 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium text-[#525049] transition-colors duration-150 hover:bg-[#EFE9DC] hover:text-[#1E1E1C]"
+              className="flex h-9 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium text-[#334155] transition-colors duration-150 hover:bg-[#F1F5F9] hover:text-[#0F172A]"
             >
-              <Heart className="h-4 w-4 text-[#767268]" strokeWidth={1.5} />
+              <Heart className="h-4 w-4 text-[#64748B]" strokeWidth={1.5} />
               {wishlistIds.length > 0 && (
-                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#2F6BFF] px-1 font-mono text-[10px] tabular-nums text-white">
+                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#132D56] px-1 font-mono text-[10px] tabular-nums text-white">
                   {wishlistIds.length}
                 </span>
               )}
@@ -141,7 +141,7 @@ export function Navbar() {
             {user?.role === "admin" && (
               <Link
                 to="/admin"
-                className="flex h-9 items-center gap-1.5 rounded-full bg-[#1E1E1C] px-3 text-xs font-medium text-[#D8CBB3] transition-colors duration-150 hover:bg-[#32302D]"
+                className="flex h-9 items-center gap-1.5 rounded-full bg-[#0F172A] px-3 text-xs font-medium text-[#FFFFFF] transition-colors duration-150 hover:bg-[#1E293B]"
               >
                 <Shield className="h-3.5 w-3.5" strokeWidth={1.5} />
                 <span className="hidden lg:inline">Admin</span>
@@ -152,15 +152,15 @@ export function Navbar() {
               <div className="flex items-center gap-1.5">
                 <Link
                   to="/profile"
-                  className="flex h-9 items-center gap-2 rounded-full bg-[#EFE9DC] px-3.5 text-xs font-medium text-[#1E1E1C] transition-colors duration-150 hover:bg-[#E4DAC5]"
+                  className="flex h-9 items-center gap-2 rounded-full border border-black/10 bg-[#F1F5F9] px-3.5 text-xs font-medium text-[#0F172A] transition-colors duration-150 hover:bg-[#E2E8F0]"
                 >
-                  <UserIcon className="h-3.5 w-3.5 text-[#525049]" strokeWidth={1.5} />
+                  <UserIcon className="h-3.5 w-3.5 text-[#475569]" strokeWidth={1.5} />
                   <span className="max-w-24 truncate">{user.name.split(" ")[0]}</span>
                 </Link>
                 <button
                   type="button"
                   onClick={logout}
-                  className="hidden h-9 items-center rounded-full px-3 text-xs font-medium text-[#767268] transition-colors duration-150 hover:bg-[#EFE9DC] hover:text-[#1E1E1C] sm:inline-flex cursor-pointer"
+                  className="hidden h-9 items-center rounded-full px-3 text-xs font-medium text-[#64748B] transition-colors duration-150 hover:bg-[#F1F5F9] hover:text-[#0F172A] sm:inline-flex cursor-pointer"
                 >
                   Sign out
                 </button>
@@ -168,7 +168,7 @@ export function Navbar() {
             ) : (
               <Link
                 to="/auth"
-                className="ml-1 flex h-9 items-center rounded-full bg-[#2F6BFF] px-4 text-xs font-medium text-white transition-colors duration-150 hover:bg-[#1E58E8]"
+                className="ml-1 flex h-9 items-center rounded-full bg-[#132D56] px-4 text-xs font-medium text-white transition-colors duration-150 hover:bg-[#0D203E]"
               >
                 Sign in
               </Link>
@@ -177,7 +177,7 @@ export function Navbar() {
         </div>
 
         {mobileOpen && (
-          <nav className="bg-[#FAF7F0] px-4 py-3 shadow-[0_12px_28px_rgba(30,30,28,0.08)] md:hidden">
+          <nav className="border-t border-black/10 bg-white px-4 py-3 md:hidden">
             <div className="flex flex-col gap-1">
               {navLinks.map((item) => (
                 <NavLink
@@ -188,8 +188,8 @@ export function Navbar() {
                     cn(
                       "flex h-11 items-center rounded-[10px] px-3 text-sm font-medium transition-colors duration-150",
                       isActive
-                        ? "bg-[#EFE9DC] text-[#1E1E1C]"
-                        : "text-[#525049] hover:bg-[#EFE9DC]/65 hover:text-[#1E1E1C]"
+                        ? "bg-[#F1F5F9] text-[#0F172A]"
+                        : "text-[#334155] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
                     )
                   }
                 >
@@ -203,7 +203,7 @@ export function Navbar() {
                     setMobileOpen(false);
                     logout();
                   }}
-                  className="mt-1 flex h-11 items-center rounded-[10px] px-3 text-left text-sm font-medium text-[#767268] hover:bg-[#EFE9DC] hover:text-[#1E1E1C] cursor-pointer"
+                  className="mt-1 flex h-11 items-center rounded-[10px] px-3 text-left text-sm font-medium text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A] cursor-pointer"
                 >
                   Sign out
                 </button>
