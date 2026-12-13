@@ -49,6 +49,11 @@ async def admin_create_product(
     payload = body.model_dump()
     if not payload.get("description"):
         payload["description"] = build_standardized_description(payload)
+    if container.storage.cloud_configured:
+        payload = await container.storage.mirror_product_images(
+            payload,
+            frontend_public_dir=container.frontend_public_dir,
+        )
     created = await container.product_repo.create(payload)
     info = container.indexer.index_products([created])
     updated = await container.product_repo.update(
@@ -127,6 +132,16 @@ async def admin_sync_lenskart(
         items = generate_curated_lenskart_catalog()
 
     saved = [await container.product_repo.upsert_by_external_id(item) for item in items]
+    if container.storage.cloud_configured:
+        mirrored = []
+        for prod in saved:
+            updated_prod = await container.storage.mirror_product_images(
+                prod,
+                frontend_public_dir=container.frontend_public_dir,
+            )
+            persisted = await container.product_repo.update(prod["id"], {"images": updated_prod["images"]})
+            mirrored.append(persisted or updated_prod)
+        saved = mirrored
     if body.use_live_api and container.lenskart_client.configured:
         active = await container.product_repo.list_all_active()
         info = container.indexer.index_products(active)
@@ -142,6 +157,30 @@ async def admin_sync_lenskart(
         "live_apish_used": bool(body.use_live_api and container.lenskart_client.configured),
         "indexed": info["indexed"],
     }
+
+
+@router.post("/products/sync-cloud-media")
+async def admin_sync_cloud_media(
+    _: dict[str, Any] = Depends(require_admin),
+    container: ServiceContainer = Depends(_container),
+) -> dict[str, Any]:
+    """Mirror all active catalog product frame images & cutouts into Unified Pooled Drive."""
+    if not container.storage.cloud_configured:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Cloud storage credentials (CLOUD_STORAGE_API_KEY / CLOUD_STORAGE_API_SECRET) are not configured.",
+        )
+    active = await container.product_repo.list_all_active()
+    updated_count = 0
+    for prod in active:
+        mirrored = await container.storage.mirror_product_images(
+            prod,
+            frontend_public_dir=container.frontend_public_dir,
+        )
+        if mirrored.get("images") != prod.get("images"):
+            await container.product_repo.update(prod["id"], {"images": mirrored["images"]})
+            updated_count += 1
+    return {"total_products": len(active), "mirrored_products": updated_count}
 
 
 @router.post("/products/reindex")

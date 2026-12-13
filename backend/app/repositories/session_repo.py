@@ -18,10 +18,19 @@ class SessionRepository:
         self.uploads = db["selfie_uploads"]
 
     # --- Uploads ---
-    async def save_selfie_upload(self, user_id: str, object_key: str, mime: str, width: int, height: int) -> dict[str, Any]:
+    async def save_selfie_upload(
+        self,
+        user_id: str,
+        object_key: str,
+        mime: str,
+        width: int,
+        height: int,
+        cloud_url: str | None = None,
+    ) -> dict[str, Any]:
         doc = {
             "user_id": user_id,
             "object_key": object_key,
+            "cloud_url": cloud_url,
             "mime": mime,
             "width": width,
             "height": height,

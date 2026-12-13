@@ -66,6 +66,11 @@ class Settings(BaseSettings):
     storage_secret_key: str = ""
     signed_url_ttl_seconds: int = 900
     image_retention_days: int = 30
+    cloud_storage_upload_url: str = "https://drive-edge-cache.karan9302451907.workers.dev/api/v1/media/upload"
+    cloud_storage_api_key: str = ""
+    cloud_storage_api_secret: str = ""
+    cloud_storage_timeout_seconds: float = 30.0
+    max_video_upload_mb: int = 50
 
     # Security & Rate Limits
     access_token_expire_minutes: int = 30
@@ -77,6 +82,15 @@ class Settings(BaseSettings):
     @property
     def storage_root(self) -> Path:
         return Path(self.storage_local_dir).resolve()
+
+    @property
+    def cloud_storage_configured(self) -> bool:
+        return bool(
+            self.cloud_storage_upload_url.strip()
+            and self.cloud_storage_api_key.strip()
+            and self.cloud_storage_api_secret.strip()
+            and "your_api_secret_here" not in self.cloud_storage_api_secret
+        )
 
 
 @lru_cache

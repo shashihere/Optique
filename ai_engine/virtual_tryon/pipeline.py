@@ -59,6 +59,7 @@ async def run_tryon_generation_job(
     user_id: str,
     product: dict[str, Any],
     selfie_object_key: str,
+    selfie_cloud_url: str | None = None,
     image_provider: ImageProvider,
     storage: PrivateStorageService,
     session_repo: SessionRepository,
@@ -69,7 +70,11 @@ async def run_tryon_generation_job(
     start = time.perf_counter()
     await session_repo.update_tryon_session(session_id, {"status": "processing"})
     try:
-        face_bytes = storage.read_private_bytes(user_id, selfie_object_key)
+        face_bytes = await storage.read_media_bytes(
+            user_id,
+            selfie_object_key,
+            fallback_url=selfie_cloud_url,
+        )
         measurements, _ = landmarker.analyze_image(face_bytes)
         overlay_hint = compute_tryon_alignment(measurements)
         frame_bytes = await resolve_frame_reference_bytes(product, frontend_public_dir)
@@ -81,12 +86,21 @@ async def run_tryon_generation_job(
             prompt=prompt,
             overlay_hint=overlay_hint,
         )
-        gen_key = storage.save_private_bytes(user_id, "tryon", result.image_bytes, ".png")
+        gen_key, gen_cloud_url = await storage.save_private_media(
+            user_id,
+            "tryon",
+            result.image_bytes,
+            ".png",
+            "image/png",
+            folder="tryon-outputs",
+            tags="optique,tryon,output",
+        )
         await session_repo.update_tryon_session(
             session_id,
             {
                 "status": "completed",
                 "generated_object_key": gen_key,
+                "generated_cloud_url": gen_cloud_url,
                 "model": result.model_used,
                 "error": None,
             },

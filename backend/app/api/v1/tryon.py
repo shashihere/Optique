@@ -36,10 +36,16 @@ def _hydrate_session_urls(session: dict[str, Any], container: ServiceContainer) 
     owner = session["user_id"]
     orig_key = session.get("original_object_key", "")
     gen_key = session.get("generated_object_key")
+    orig_cloud = session.get("original_cloud_url")
+    gen_cloud = session.get("generated_cloud_url")
     return {
         **session,
-        "original_image_url": container.storage.build_signed_url(owner, orig_key) if orig_key else "",
-        "generated_image_url": container.storage.build_signed_url(owner, gen_key) if gen_key else None,
+        "original_image_url": container.storage.resolve_asset_url(owner, orig_key, orig_cloud)
+        if (orig_key or orig_cloud)
+        else "",
+        "generated_image_url": container.storage.resolve_asset_url(owner, gen_key, gen_cloud)
+        if (gen_key or gen_cloud)
+        else None,
     }
 
 
@@ -53,13 +59,22 @@ async def upload_tryon_selfie(
     rate_limiter.check(f"tryon_upload:{current_user['id']}", limit=container.settings.rate_limit_upload_per_min)
     raw = await file.read()
     clean_bytes, mime, ext, width, height = container.storage.validate_and_strip_image(raw, file.content_type)
-    object_key = container.storage.save_private_bytes(current_user["id"], "selfie", clean_bytes, ext)
+    object_key, cloud_url = await container.storage.save_private_media(
+        current_user["id"],
+        "selfie",
+        clean_bytes,
+        ext,
+        mime,
+        folder="tryon-selfies",
+        tags="optique,tryon,selfie",
+    )
     upload = await container.session_repo.save_selfie_upload(
         user_id=current_user["id"],
         object_key=object_key,
         mime=mime,
         width=width,
         height=height,
+        cloud_url=cloud_url,
     )
     measurements, backend_name = container.landmarker.analyze_image(clean_bytes)
     alignment = compute_tryon_alignment(measurements)
@@ -67,7 +82,8 @@ async def upload_tryon_selfie(
         "selfie_id": upload["id"],
         "width": width,
         "height": height,
-        "preview_url": container.storage.build_signed_url(current_user["id"], object_key),
+        "cloud_url": cloud_url,
+        "preview_url": container.storage.resolve_asset_url(current_user["id"], object_key, cloud_url),
         "measurements": measurements,
         "alignment": alignment,
         "detector_backend": backend_name,
@@ -91,7 +107,11 @@ async def create_local_preview_metadata(
     latest = await container.session_repo.get_latest_face_analysis(current_user["id"])
     measurements = latest.get("measurements") if latest else None
     if not measurements:
-        face_bytes = container.storage.read_private_bytes(current_user["id"], upload["object_key"])
+        face_bytes = await container.storage.read_media_bytes(
+            current_user["id"],
+            upload["object_key"],
+            fallback_url=upload.get("cloud_url"),
+        )
         measurements, _ = container.landmarker.analyze_image(face_bytes)
 
     alignment = compute_tryon_alignment(
@@ -144,7 +164,9 @@ async def generate_tryon(
             "product_id": product["id"],
             "selfie_id": body.selfie_id,
             "original_object_key": upload["object_key"],
+            "original_cloud_url": upload.get("cloud_url"),
             "generated_object_key": None,
+            "generated_cloud_url": None,
             "status": "queued",
             "model": configured_model,
             "error": None,
@@ -157,6 +179,7 @@ async def generate_tryon(
         user_id=user_id,
         product=product,
         selfie_object_key=upload["object_key"],
+        selfie_cloud_url=upload.get("cloud_url"),
         image_provider=container.image_provider,
         storage=container.storage,
         session_repo=container.session_repo,

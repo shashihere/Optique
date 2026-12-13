@@ -219,6 +219,15 @@ async def resolve_product_frame_cutout(
                     _cache_put(cache_key, result)
                     return result
 
+    tryon_asset_url = str(images.get("tryon_asset") or "").strip()
+    if tryon_asset_url.startswith(("http://", "https://")) and ".png" in tryon_asset_url.lower():
+        async with httpx.AsyncClient(timeout=http_timeout, follow_redirects=True) as client:
+            fetched_cutout = await _fetch_image_bytes(client, tryon_asset_url, http_timeout)
+            if fetched_cutout is not None:
+                result = (fetched_cutout[1], "image/png")
+                _cache_put(cache_key, result)
+                return result
+
     if candidates:
         async with httpx.AsyncClient(timeout=http_timeout, follow_redirects=True, headers=_BROWSER_HEADERS) as client:
             first = await _fetch_image_bytes(client, candidates[0], http_timeout)

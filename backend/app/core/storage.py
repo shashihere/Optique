@@ -2,29 +2,52 @@
 from __future__ import annotations
 
 import io
+import logging
 import uuid
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
+import httpx
 from fastapi import HTTPException, status
 from PIL import Image, ImageOps, UnidentifiedImageError
 
+from backend.app.core.cloud_media import CloudDriveClient
 from backend.app.core.config import Settings
 from backend.app.core.security import sign_storage_object
 
+logger = logging.getLogger(__name__)
+
 ALLOWED_FORMATS = {"JPEG": ("image/jpeg", ".jpg"), "PNG": ("image/png", ".png"), "WEBP": ("image/webp", ".webp")}
 ALLOWED_CONTENT_TYPES = {"image/jpeg", "image/jpg", "image/png", "image/webp"}
+ALLOWED_VIDEO_CONTENT_TYPES = {
+    "video/mp4": ".mp4",
+    "video/webm": ".webm",
+    "video/quicktime": ".mov",
+    "video/x-m4v": ".m4v",
+}
+ALLOWED_VIDEO_EXTS = {ext: mime for mime, ext in ALLOWED_VIDEO_CONTENT_TYPES.items()}
 MAX_DIMENSION_PX = 4096
 MIN_DIMENSION_PX = 64
 
 
 class PrivateStorageService:
-    """Manages private user image assets with EXIF stripping and signed access URLs."""
+    """Manages private user media assets with EXIF stripping, signed access URLs, and optional cloud mirroring."""
 
     def __init__(self, settings: Settings):
         self.settings = settings
         self.root = settings.storage_root
         self.root.mkdir(parents=True, exist_ok=True)
+        self.cloud = CloudDriveClient(
+            upload_url=settings.cloud_storage_upload_url,
+            api_key=settings.cloud_storage_api_key,
+            api_secret=settings.cloud_storage_api_secret,
+            timeout_seconds=settings.cloud_storage_timeout_seconds,
+        )
+
+    @property
+    def cloud_configured(self) -> bool:
+        return self.cloud.configured
 
     def validate_and_strip_image(self, raw_bytes: bytes, content_type: str | None) -> tuple[bytes, str, str, int, int]:
         """Validate MIME, size, and dimensions; re-encode to strip EXIF/metadata."""
@@ -142,3 +165,204 @@ class PrivateStorageService:
                 file_path.unlink(missing_ok=True)
                 removed += 1
         return removed
+
+    def validate_video(
+        self,
+        raw_bytes: bytes,
+        content_type: str | None,
+        filename: str | None = None,
+    ) -> tuple[bytes, str, str]:
+        """Validate uploaded video MIME/extension and byte size."""
+        max_bytes = self.settings.max_video_upload_mb * 1024 * 1024
+        if not raw_bytes:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Empty video uploaded")
+        if len(raw_bytes) > max_bytes:
+            raise HTTPException(
+                status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                detail=f"Video exceeds maximum size of {self.settings.max_video_upload_mb} MB",
+            )
+        normalized_mime = (content_type or "").split(";")[0].strip().lower()
+        ext = ALLOWED_VIDEO_CONTENT_TYPES.get(normalized_mime)
+        if ext is None and filename:
+            suffix = Path(filename).suffix.lower()
+            if suffix in ALLOWED_VIDEO_EXTS:
+                ext = suffix
+                normalized_mime = ALLOWED_VIDEO_EXTS[suffix]
+        if ext is None:
+            raise HTTPException(
+                status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+                detail="Only MP4, WebM, MOV, and M4V videos are supported",
+            )
+        return raw_bytes, normalized_mime, ext
+
+    async def save_private_media(
+        self,
+        owner_id: str,
+        prefix: str,
+        data: bytes,
+        ext: str,
+        mime: str,
+        *,
+        folder: str = "backend-uploads",
+        tags: str = "optique,automated",
+    ) -> tuple[str, str | None]:
+        """Persist bytes locally and upload to Unified Pooled Drive when configured."""
+        object_key = self.save_private_bytes(owner_id, prefix, data, ext)
+        cloud_url: str | None = None
+        if self.cloud_configured:
+            try:
+                uploaded = await self.cloud.upload_bytes(
+                    data=data,
+                    filename=object_key,
+                    content_type=mime,
+                    folder=folder,
+                    tags=tags,
+                )
+                cloud_url = uploaded["url"]
+            except Exception as exc:
+                logger.warning("Cloud storage upload failed for %s (%s); kept local copy", object_key, exc)
+        return object_key, cloud_url
+
+    async def read_media_bytes(
+        self,
+        owner_id: str,
+        object_key: str,
+        *,
+        fallback_url: str | None = None,
+    ) -> bytes:
+        """Read local private bytes, falling back to cloud URL when ephemeral local storage is cold."""
+        if object_key:
+            target = self._safe_path(owner_id, object_key)
+            if target.is_file():
+                return target.read_bytes()
+        if fallback_url and fallback_url.startswith(("http://", "https://")):
+            try:
+                data = await self.cloud.fetch_bytes(fallback_url)
+                if object_key:
+                    target = self._safe_path(owner_id, object_key)
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(data)
+                return data
+            except Exception as exc:
+                logger.warning("Failed fetching fallback cloud asset %s: %s", fallback_url, exc)
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Stored media not found")
+
+    def resolve_asset_url(
+        self,
+        owner_id: str,
+        object_key: str,
+        cloud_url: str | None = None,
+    ) -> str:
+        """Prefer immutable CDN/cloud URL when available, else return signed backend link."""
+        if cloud_url and cloud_url.startswith(("http://", "https://")):
+            return cloud_url
+        return self.build_signed_url(owner_id, object_key)
+
+    async def mirror_url_to_cloud(
+        self,
+        source_url: str,
+        *,
+        folder: str = "frames",
+        tags: str = "optique,frame,sync",
+        filename_prefix: str = "frame",
+    ) -> str:
+        """Download a remote image URL and store it in Unified Pooled Drive, returning the new URL."""
+        if not source_url or not source_url.startswith(("http://", "https://")) or not self.cloud_configured:
+            return source_url
+        upload_host = ""
+        try:
+            from urllib.parse import urlparse
+
+            upload_host = urlparse(self.cloud.upload_url).netloc
+            if upload_host and urlparse(source_url).netloc == upload_host:
+                return source_url
+        except Exception:
+            pass
+        try:
+            async with httpx.AsyncClient(timeout=self.settings.cloud_storage_timeout_seconds, follow_redirects=True) as client:
+                resp = await client.get(source_url)
+                resp.raise_for_status()
+                raw = resp.content
+                ctype = resp.headers.get("content-type", "image/jpeg").split(";")[0].strip().lower()
+            clean_bytes, mime, ext, _, _ = self.validate_and_strip_image(raw, ctype)
+            uploaded = await self.cloud.upload_bytes(
+                data=clean_bytes,
+                filename=f"{filename_prefix}_{uuid.uuid4().hex[:10]}{ext}",
+                content_type=mime,
+                folder=folder,
+                tags=tags,
+            )
+            return str(uploaded["url"])
+        except Exception as exc:
+            logger.warning("Could not mirror %s to cloud storage: %s", source_url, exc)
+            return source_url
+
+    async def mirror_product_images(
+        self,
+        product: dict[str, Any],
+        *,
+        frontend_public_dir: Path | None = None,
+    ) -> dict[str, Any]:
+        """Upload a product's primary/gallery images and PNG cutout to cloud storage when configured."""
+        if not self.cloud_configured:
+            return product
+        images = dict(product.get("images") or {})
+        pid = str(product.get("external_id") or product.get("id") or "frame")
+
+        primary = str(images.get("primary") or "")
+        if primary.startswith(("http://", "https://")):
+            images["primary"] = await self.mirror_url_to_cloud(
+                primary, folder="frames", tags="optique,frame,primary", filename_prefix=pid
+            )
+
+        gallery = [str(u) for u in (images.get("gallery") or []) if u]
+        new_gallery: list[str] = []
+        for idx, g_url in enumerate(gallery[:6]):
+            if g_url.startswith(("http://", "https://")):
+                new_gallery.append(
+                    await self.mirror_url_to_cloud(
+                        g_url, folder="frames", tags="optique,frame,gallery", filename_prefix=f"{pid}_g{idx}"
+                    )
+                )
+            else:
+                new_gallery.append(g_url)
+        images["gallery"] = new_gallery
+
+        if frontend_public_dir is not None:
+            for candidate_key in (product.get("id"), product.get("external_id")):
+                if not candidate_key:
+                    continue
+                cutout_candidate = (frontend_public_dir / "cutouts" / f"{candidate_key}.png").resolve()
+                if cutout_candidate.is_file():
+                    try:
+                        uploaded = await self.cloud.upload_bytes(
+                            data=cutout_candidate.read_bytes(),
+                            filename=cutout_candidate.name,
+                            content_type="image/png",
+                            folder="frame-cutouts",
+                            tags="optique,frame,cutout",
+                        )
+                        images["tryon_asset"] = uploaded["url"]
+                        break
+                    except Exception as exc:
+                        logger.warning("Could not upload cutout %s to cloud storage: %s", cutout_candidate.name, exc)
+
+            primary_val = str(images.get("primary") or "")
+            if primary_val.startswith("/frames/"):
+                local_frame = (frontend_public_dir / primary_val.lstrip("/")).resolve()
+                if local_frame.is_file():
+                    suffix = local_frame.suffix.lower()
+                    ctype = "image/svg+xml" if suffix == ".svg" else ("image/png" if suffix == ".png" else "image/jpeg")
+                    try:
+                        uploaded_frame = await self.cloud.upload_bytes(
+                            data=local_frame.read_bytes(),
+                            filename=local_frame.name,
+                            content_type=ctype,
+                            folder="frames",
+                            tags="optique,frame,primary",
+                        )
+                        images["primary"] = uploaded_frame["url"]
+                    except Exception as exc:
+                        logger.warning("Could not upload local frame %s to cloud storage: %s", local_frame.name, exc)
+
+        return {**product, "images": images}

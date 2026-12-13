@@ -29,19 +29,29 @@ async def upload_face_selfie(
     rate_limiter.check(f"upload:{current_user['id']}", limit=container.settings.rate_limit_upload_per_min)
     raw = await file.read()
     clean_bytes, mime, ext, width, height = container.storage.validate_and_strip_image(raw, file.content_type)
-    object_key = container.storage.save_private_bytes(current_user["id"], "selfie", clean_bytes, ext)
+    object_key, cloud_url = await container.storage.save_private_media(
+        current_user["id"],
+        "selfie",
+        clean_bytes,
+        ext,
+        mime,
+        folder="face-analysis",
+        tags="optique,face-analysis",
+    )
     upload_doc = await container.session_repo.save_selfie_upload(
         user_id=current_user["id"],
         object_key=object_key,
         mime=mime,
         width=width,
         height=height,
+        cloud_url=cloud_url,
     )
     return {
         "selfie_id": upload_doc["id"],
         "width": width,
         "height": height,
-        "preview_url": container.storage.build_signed_url(current_user["id"], object_key),
+        "cloud_url": cloud_url,
+        "preview_url": container.storage.resolve_asset_url(current_user["id"], object_key, cloud_url),
     }
 
 
@@ -65,7 +75,11 @@ async def analyze_face(
         upload = await container.session_repo.get_selfie_upload(selfie_id)
         if not upload or upload.get("user_id") != user_id:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Selfie upload not found")
-        image_bytes = container.storage.read_private_bytes(user_id, upload["object_key"])
+        image_bytes = await container.storage.read_media_bytes(
+            user_id,
+            upload["object_key"],
+            fallback_url=upload.get("cloud_url"),
+        )
     else:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Provide either a selfie file or selfie_id")
 
